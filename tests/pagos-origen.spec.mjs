@@ -7,7 +7,7 @@
 //
 //   npx playwright test tests/pagos-origen.spec.mjs
 import { test, expect } from "@playwright/test";
-import { findPaymentRef, originLineFor, resolvePaymentOrigin } from "../app/lib/paymentOrigin.js";
+import { findPaymentRef, originLineFor, paymentOriginLine, resolvePaymentOrigin } from "../app/lib/paymentOrigin.js";
 import { findCalcOrigin, personHash } from "../app/lib/contactLog.js";
 import { previousWeek, summarizePayments, summaryText } from "../app/lib/weeklySummary.js";
 
@@ -181,6 +181,48 @@ test("si la búsqueda falla o no contesta, hay línea igualmente (el correo sale
   // Datos raros de Stripe: tampoco lanza.
   const odd = await resolvePaymentOrigin({ session: null, paymentIntent: "pi_123", paymentLink: 7, io: io() });
   expect(odd.line).toContain("sin referencia");
+});
+
+test("correo de pago: 6 s para toda la búsqueda (Stripe y almacén); agotados, «no se ha podido buscar»", async () => {
+  const NOT_SEARCHED = "Origen del cliente: sin referencia (no se ha podido buscar)";
+  const session = { payment_intent: "pi_3UicMe2LAlOs0o3g0oJuCig2", payment_link: "plink_1", metadata: {} };
+  const never = () => new Promise(() => {});
+  const stripeOk = {
+    getPaymentIntent: async (id) => ({ id, metadata: { ref_whatsapp: "JX-W9YT3I" } }),
+    getPaymentLink: async (id) => ({ id, metadata: {} }),
+  };
+  // Dentro de plazo: lee el PaymentIntent y el Payment Link y resuelve.
+  expect(await paymentOriginLine({ session, email: "x@example.com", when: PAID, io: { ...stripeOk, ...io() } })).toBe(
+    "Origen del cliente: Google Ads · ES · traducción jurada español inglés (JX-W9YT3I, en «ref_whatsapp»)"
+  );
+  // Stripe no contesta.
+  let t0 = Date.now();
+  expect(
+    await paymentOriginLine({ session, email: "ana@example.com", when: PAID, io: { ...io(), getPaymentIntent: never, getPaymentLink: never }, budgetMs: 150 })
+  ).toBe(NOT_SEARCHED);
+  expect(Date.now() - t0).toBeLessThan(1500);
+  // Stripe contesta pero el almacén no.
+  t0 = Date.now();
+  expect(
+    await paymentOriginLine({ session, email: "ana@example.com", when: PAID, io: { ...stripeOk, loadRef: never, findCalcOrigin: never }, budgetMs: 150 })
+  ).toBe(NOT_SEARCHED);
+  expect(Date.now() - t0).toBeLessThan(1500);
+  // El plazo es de las dos cosas juntas: Stripe 100 ms + almacén 100 ms no caben en 150 ms.
+  const wait = (ms, value) => new Promise((r) => setTimeout(() => r(value), ms));
+  const slow = {
+    getPaymentIntent: (id) => wait(100, { id, metadata: { ref: "JX-W9YT3I" } }),
+    getPaymentLink: () => wait(100, null),
+    loadRef: (code) => wait(100, REFS[code]),
+  };
+  expect(await paymentOriginLine({ session, when: PAID, io: slow, budgetMs: 150 })).toBe(NOT_SEARCHED);
+  expect(await paymentOriginLine({ session, when: PAID, io: slow, budgetMs: 2000 })).toContain("Google Ads · ES");
+  // Si Stripe falla (sin colgarse), se sigue con lo que trae la sesión.
+  const failing = { ...io(), getPaymentIntent: async () => { throw new Error("stripe"); }, getPaymentLink: async () => { throw new Error("stripe"); } };
+  expect(await paymentOriginLine({ session: { ...session, metadata: { ref: "JX-AAAAA1" } }, when: PAID, io: failing })).toBe(
+    "Origen del cliente: ChatGPT (JX-AAAAA1)"
+  );
+  // Por defecto, 6 segundos.
+  expect(paymentOriginLine.toString()).toContain("budgetMs = 6000");
 });
 
 // ─── 3. Resumen semanal ─────────────────────────────────────────────────

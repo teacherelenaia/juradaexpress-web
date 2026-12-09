@@ -21,7 +21,9 @@
 // del Payment Link, de la sesión y del PaymentIntent y en
 // client_reference_id, en cualquier campo; y si no hay, se busca una
 // solicitud de la calculadora del mismo correo en los 30 días anteriores.
-// Si esa búsqueda falla o tarda, el correo sale igual con «sin referencia».
+// Toda esa búsqueda (leer de Stripe y del almacén) tiene 6 segundos en
+// conjunto; si falla o se agotan, el correo sale igual con «sin referencia
+// (no se ha podido buscar)». La función tiene 30 s (maxDuration).
 //
 // Requiere en Vercel: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (whsec_… del
 // endpoint creado en Stripe), RESEND_API_KEY, QUOTE_FROM_EMAIL y,
@@ -29,10 +31,13 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { ensurePaymentLinkRedirect } from "../../lib/paymentLinkRedirect.mjs";
-import { resolvePaymentOrigin } from "../../lib/paymentOrigin";
+import { paymentOriginLine, ORIGIN_NOT_SEARCHED } from "../../lib/paymentOrigin";
 import { loadRef, findCalcOrigin } from "../../lib/contactLog";
 
 export const runtime = "nodejs";
+// Margen para leer los conceptos, buscar el origen (6 s como mucho) y
+// mandar el correo.
+export const maxDuration = 30;
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -143,26 +148,24 @@ export async function POST(req) {
   // Origen del cliente: referencia JX (en la sesión, el Payment Link o el
   // PaymentIntent) → aviso guardado en refs/; si no, solicitud de la
   // calculadora del mismo correo (app/lib/paymentOrigin.js). Nada de esto
-  // puede parar el correo: sin respuesta en 8 s sale «sin referencia».
+  // puede parar el correo: leer de Stripe y buscar en el almacén tienen 6 s
+  // en conjunto; pasado ese tiempo sale «sin referencia (no se ha podido
+  // buscar)».
   const quick = { timeout: 5000, maxNetworkRetries: 0 };
-  const stripeObject = (value, fetchIt) =>
-    typeof value === "string" ? fetchIt(value).catch(() => null) : Promise.resolve(value || null);
-  let originLine = "Origen del cliente: sin referencia (no se ha podido buscar)";
+  let originLine = ORIGIN_NOT_SEARCHED;
   try {
-    const [paymentIntent, paymentLink] = await Promise.all([
-      stripeObject(session.payment_intent, (id) => stripe.paymentIntents.retrieve(id, {}, quick)),
-      stripeObject(session.payment_link, (id) => stripe.paymentLinks.retrieve(id, {}, quick)),
-    ]);
-    const resolved = await resolvePaymentOrigin({
+    originLine = await paymentOriginLine({
       session,
-      paymentIntent,
-      paymentLink,
       email,
       when: new Date((session.created || Date.now() / 1000) * 1000),
-      io: { loadRef, findCalcOrigin },
-      timeoutMs: 8000,
+      io: {
+        getPaymentIntent: (id) => stripe.paymentIntents.retrieve(id, {}, quick),
+        getPaymentLink: (id) => stripe.paymentLinks.retrieve(id, {}, quick),
+        loadRef,
+        findCalcOrigin,
+      },
+      budgetMs: 6000,
     });
-    originLine = resolved.line;
   } catch (err) {
     console.error("stripe-webhook origin error:", err?.message);
   }

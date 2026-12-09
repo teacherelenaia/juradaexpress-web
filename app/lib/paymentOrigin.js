@@ -150,3 +150,40 @@ export async function resolvePaymentOrigin({
     clearTimeout(timer);
   }
 }
+
+export const ORIGIN_NOT_SEARCHED = "Origen del cliente: sin referencia (no se ha podido buscar)";
+
+/**
+ * Línea «Origen del cliente» del correo de pago con un presupuesto de tiempo
+ * único para TODA la búsqueda: leer de Stripe el PaymentIntent y el Payment
+ * Link (io.getPaymentIntent / io.getPaymentLink, con el id) y buscar en el
+ * almacén (io.loadRef / io.findCalcOrigin). Nunca lanza: si algo falla sin
+ * remedio o se agotan `budgetMs`, devuelve «sin referencia (no se ha
+ * podido buscar)» y el correo sale igual.
+ */
+export async function paymentOriginLine({ session, email = "", when = new Date(), io = {}, budgetMs = 6000 } = {}) {
+  const stripeObject = (value, fetchIt) => {
+    if (typeof value !== "string") return Promise.resolve(value || null);
+    if (!fetchIt) return Promise.resolve(null);
+    return Promise.resolve()
+      .then(() => fetchIt(value))
+      .catch(() => null);
+  };
+  const work = (async () => {
+    const [paymentIntent, paymentLink] = await Promise.all([
+      stripeObject(session && session.payment_intent, io.getPaymentIntent),
+      stripeObject(session && session.payment_link, io.getPaymentLink),
+    ]);
+    const res = await resolvePaymentOrigin({ session, paymentIntent, paymentLink, email, when, io });
+    return res.line;
+  })().catch(() => ORIGIN_NOT_SEARCHED);
+  let timer;
+  const timeout = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(ORIGIN_NOT_SEARCHED), budgetMs);
+  });
+  try {
+    return await Promise.race([work, timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
