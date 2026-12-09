@@ -17,6 +17,11 @@
 // `ref` con una referencia JX, el correo dice de qué aviso viene
 // («Origen del cliente: Google Ads · EN · sworn translator spain»), con la
 // atribución guardada en refs/ (app/lib/paymentOrigin.js).
+// Desde el 09/12/2026 la referencia JX se busca en los datos adicionales
+// del Payment Link, de la sesión y del PaymentIntent y en
+// client_reference_id, en cualquier campo; y si no hay, se busca una
+// solicitud de la calculadora del mismo correo en los 30 días anteriores.
+// Si esa búsqueda falla o tarda, el correo sale igual con «sin referencia».
 //
 // Requiere en Vercel: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (whsec_… del
 // endpoint creado en Stripe), RESEND_API_KEY, QUOTE_FROM_EMAIL y,
@@ -24,8 +29,8 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { ensurePaymentLinkRedirect } from "../../lib/paymentLinkRedirect.mjs";
-import { paymentRef, originLineFor } from "../../lib/paymentOrigin";
-import { loadRef } from "../../lib/contactLog";
+import { resolvePaymentOrigin } from "../../lib/paymentOrigin";
+import { loadRef, findCalcOrigin } from "../../lib/contactLog";
 
 export const runtime = "nodejs";
 
@@ -135,18 +140,32 @@ export async function POST(req) {
   const paymentUrl = session.payment_intent
     ? `https://dashboard.stripe.com/payments/${session.payment_intent}`
     : `https://dashboard.stripe.com/checkout/sessions/${session.id}`;
-  // Origen del cliente (14/11/2026): `ref` de los datos adicionales → aviso
-  // guardado en refs/ (app/lib/contactLog.js).
-  const ref = paymentRef(session);
-  let refRecord = null;
-  if (/^jx-/i.test(ref)) {
-    try {
-      refRecord = await loadRef(ref.toUpperCase());
-    } catch {
-      refRecord = null;
-    }
+  // Origen del cliente: referencia JX (en la sesión, el Payment Link o el
+  // PaymentIntent) → aviso guardado en refs/; si no, solicitud de la
+  // calculadora del mismo correo (app/lib/paymentOrigin.js). Nada de esto
+  // puede parar el correo: sin respuesta en 8 s sale «sin referencia».
+  const quick = { timeout: 5000, maxNetworkRetries: 0 };
+  const stripeObject = (value, fetchIt) =>
+    typeof value === "string" ? fetchIt(value).catch(() => null) : Promise.resolve(value || null);
+  let originLine = "Origen del cliente: sin referencia (no se ha podido buscar)";
+  try {
+    const [paymentIntent, paymentLink] = await Promise.all([
+      stripeObject(session.payment_intent, (id) => stripe.paymentIntents.retrieve(id, {}, quick)),
+      stripeObject(session.payment_link, (id) => stripe.paymentLinks.retrieve(id, {}, quick)),
+    ]);
+    const resolved = await resolvePaymentOrigin({
+      session,
+      paymentIntent,
+      paymentLink,
+      email,
+      when: new Date((session.created || Date.now() / 1000) * 1000),
+      io: { loadRef, findCalcOrigin },
+      timeoutMs: 8000,
+    });
+    originLine = resolved.line;
+  } catch (err) {
+    console.error("stripe-webhook origin error:", err?.message);
   }
-  const originLine = originLineFor(ref, refRecord);
 
   const when = new Date((session.created || Date.now() / 1000) * 1000).toLocaleString("es-ES", {
     timeZone: "Europe/Madrid",

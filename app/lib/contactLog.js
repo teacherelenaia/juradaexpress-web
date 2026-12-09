@@ -19,6 +19,8 @@
 //     { canal, ref, fecha, origen, campana, palabraClave, persona }.
 //     `persona` es un hash corto del email (calculadora) para contar
 //     personas distintas sin guardar el email. Nada más del cliente.
+//     Con esa misma huella se casa un pago sin referencia con la solicitud
+//     de la calculadora del mismo correo (findCalcOrigin, 09/12/2026).
 //
 //   avisos/presupuesto/<hash>.json
 //     Huella de cada resumen de la calculadora ya enviado (envío doble).
@@ -171,4 +173,49 @@ export async function logContact({ canal, id, when = new Date(), record }) {
     fecha: when.toISOString(),
     ...record,
   });
+}
+
+// ─── Solicitud de la calculadora por correo ─────────────────────────────
+
+const CAMPAIGN_ORIGINS = new Set(["google_ads", "chatgpt"]);
+
+/**
+ * Solicitud de la calculadora hecha con ese correo en los `days` días
+ * anteriores a `before` (09/12/2026), para dar origen a un pago que no trae
+ * referencia JX. Se compara la huella del correo (`persona`): el correo no
+ * está guardado. Si hay varias, la más reciente que venga de un anuncio o
+ * de ChatGPT; si ninguna, la más reciente.
+ * `cache` (Map) evita releer los mismos días en el resumen semanal;
+ * `store` permite probarlo sin almacén.
+ * Devuelve el registro del contacto o null.
+ */
+export async function findCalcOrigin(
+  email,
+  { before = new Date(), days = 30, cache = null, store = { listAll, readJson } } = {}
+) {
+  const persona = personHash(email);
+  if (!persona) return null;
+  const end = before.getTime();
+  const start = end - days * 86400000;
+  const dayKeys = new Set();
+  for (let t = start; t <= end; t += 86400000) dayKeys.add(madridDate(new Date(t)));
+  dayKeys.add(madridDate(before));
+  const loadDay = (day) => {
+    if (cache && cache.has(day)) return cache.get(day);
+    const p = (async () => {
+      const blobs = await store.listAll(`contactos/${day}/calculadora-`);
+      const records = await Promise.all(blobs.map((b) => store.readJson(b.url || b.pathname)));
+      return records.filter(Boolean);
+    })();
+    if (cache) cache.set(day, p);
+    return p;
+  };
+  const all = (await Promise.all([...dayKeys].map(loadDay))).flat();
+  const mine = all
+    .filter((c) => c.persona === persona)
+    .map((c) => ({ c, t: Date.parse(c.fecha) }))
+    .filter((x) => Number.isFinite(x.t) && x.t >= start && x.t <= end)
+    .sort((a, b) => b.t - a.t);
+  if (!mine.length) return null;
+  return (mine.find((x) => CAMPAIGN_ORIGINS.has(x.c.origen)) || mine[0]).c;
 }
