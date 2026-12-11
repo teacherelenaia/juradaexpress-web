@@ -46,8 +46,41 @@ El brief pedía sustituir la foto de la bandera británica de la home por una im
 
 Origen de los archivos base: fotografías de stock con licencia libre incorporadas al repositorio en encargos anteriores (agosto de 2026 y anteriores). [[COMPLETAR: URL de origen en Unsplash/Pexels de `real-consejos.jpg`, `foto-firma.jpg`, `foto-documentos.jpg`, `post-property.jpg`, `academicos.jpg`, `mercantiles.jpg`, `docs-real.jpg`, `real-apostilla.jpg`, `proceso-despacho.jpg` y `post-escanear.jpg`, si Elena o el autor del rediseño de agosto las conservan]]
 
+## Blog: una foto por artículo (diciembre de 2026)
+
+Ninguna entrada del blog repite imagen. Cada artículo tiene su foto en `public/fotos/blog/<slug>.webp` (WebP, 1200 × 630, menos de 150 KB); la pareja ES/EN de un mismo artículo comparte archivo, con el slug español. `scripts/check-blog-images.mjs` lo comprueba antes de cada build. La carpeta `public/blog/` se ha eliminado.
+
+Fotos nuevas, todas de Unsplash (Unsplash License: uso comercial sin atribución obligatoria), descargadas y recortadas el 11/12/2026:
+
+| Archivo (`public/fotos/blog/`) | Autor | Foto en Unsplash |
+|---|---|---|
+| `buying-property-in-spain-documents-translation.webp` | [John Fornander](https://unsplash.com/@johnfo) | https://unsplash.com/photos/modern-white-villa-with-swimming-pool-tVzyDSV84w8 |
+| `como-escanear-bien-documentos-con-el-movil.webp` | [Kelly Sikkema](https://unsplash.com/@kellysikkema) | https://unsplash.com/photos/person-writing-on-white-paper-ia1p6fqftnQ |
+| `como-pedir-presupuesto-rapido.webp` | [Jakub Żerdzicki](https://unsplash.com/@jakubzerdzicki) | https://unsplash.com/photos/office-desk-with-smartphone-and-financial-charts-heiYgqp0Tsk |
+| `como-saber-si-una-traduccion-jurada-es-valida.webp` | [Markus Spiske](https://unsplash.com/@markusspiske) | https://unsplash.com/photos/rubber-stamp-on-legal-document-7PMGUqYQpYc |
+| `cuanto-tarda-una-traduccion-jurada.webp` | [Cabri Caldwell](https://unsplash.com/@minimizethenorganize) | https://unsplash.com/photos/an-open-planner-with-a-pen-on-a-wooden-desk-7ja5zM7PBu8 |
+| `documentos-indios-visado-espana-apostilla-mea.webp` | [Zoshua Colah](https://unsplash.com/@zoshuacolah) | https://unsplash.com/photos/grand-building-reflected-in-a-calm-pool-of-water-h3GRyo_jkzU |
+| `documentos-para-casarse-en-espana-con-extranjero.webp` | [Sandy Millar](https://unsplash.com/@sandym10) | https://unsplash.com/photos/two-gold-colored-rings-on-paper-YeJWDWeIZho |
+| `documentos-traducidos-nacionalidad-espanola-residencia.webp` | [JD-Photos](https://unsplash.com/@jd_photo) | https://unsplash.com/photos/a-large-beautiful-building-stands-on-a-street-FzutkBUDkZY |
+| `documentos-visado-nomada-digital-apostilla-traduccion-jurada.webp` | [Ostap Senyuk](https://unsplash.com/@kintecus) | https://unsplash.com/photos/macbook-pro-on-white-table-pPKBLaQ4iY8 |
+| `estudiar-en-reino-unido-traduccion-expediente.webp` | [Claire Smith](https://unsplash.com/@clairity12) | https://unsplash.com/photos/a-large-stone-building-with-a-clock-on-the-front-of-it-6Yk-snRJBCw |
+| `homologacion-titulo-universitario-extranjero-espana.webp` | [Josip Ivanković](https://unsplash.com/@piak) | https://unsplash.com/photos/stone-cloister-with-central-lawn-gNtmkFrDaQ4 |
+| `homologar-titulo-india-espana-apostilla-mea-traduccion-jurada.webp` | [Shashank Raghuvanshi](https://unsplash.com/@bleevious) | https://unsplash.com/photos/a-large-white-building-sitting-on-top-of-a-lush-green-field-PJHeL-Cy8rM |
+| `nacionalidad-espanola-residencia-documentos-reino-unido-eeuu-india.webp` | [Diego Allen](https://unsplash.com/@dalleng) | https://unsplash.com/photos/a-statue-of-a-man-on-a-horse-in-front-of-a-building-Q4u6tfETF_A |
+| `sworn-translation-nie-tie-spain.webp` | [Andreas Strandman](https://unsplash.com/@strandman) | https://unsplash.com/photos/white-concrete-building-during-daytime-GKar2kB3ZHk |
+| `traduccion-jurada-canada-ircc-express-entry-estudios-reagrupacion.webp` | [Benoit Debaix](https://unsplash.com/@benoit1974) | https://unsplash.com/photos/brown-concrete-building-under-cloudy-sky-during-daytime-ReUoz0CwfGo |
+| `traduccion-jurada-digital-firma-electronica.webp` | [Dose Media](https://unsplash.com/@dose) | https://unsplash.com/photos/person-holding-white-stylus-pen-3R3sNikjVnA |
+| `traduccion-jurada-o-certificada-uscis-espana.webp` | [Pierre Blaché](https://unsplash.com/@pierre9x6) | https://unsplash.com/photos/statue-of-liberty-and-manhattan-skyline-VMNG8BYFQfs |
+| `traduccion-jurada-para-irse-de-espana-reino-unido-irlanda-canada-australia.webp` | [Johny Goerend](https://unsplash.com/@johnygoerend) | https://unsplash.com/photos/white-and-black-airplane-wing-over-white-clouds-during-daytime-KB9r_hTzyeQ |
+| `traduccion-jurada-permiso-conducir.webp` | [Tim Foster](https://unsplash.com/@timberfoster) | https://unsplash.com/photos/person-driving-car-near-vehicle-under-nimbus-cloudes-TW-rxLXqJUs |
+| `traduccion-jurada-tramites-extranjeria.webp` | [Global Residence Index](https://unsplash.com/@globalresidenceindex) | https://unsplash.com/photos/passport-with-many-travel-stamps-LPdaW746WAw |
+| `traduccion-jurada-visado-reino-unido.webp` | [Liliana Moraru](https://unsplash.com/@liliana_mv) | https://unsplash.com/photos/a-large-building-with-a-flag-on-top-VoJCFqBKy00 |
+| `traduccion-jurada-vs-traduccion-certificada.webp` | [Waldemar Brandt](https://unsplash.com/@waldemarbrandt67w) | https://unsplash.com/photos/open-dictionary-U3Ptj3jafX8 |
+
+Dos artículos conservan su foto de antes, que no se repetía en ningún otro sitio, convertida al formato nuevo: `cuanto-cuesta-traducir-titulo-universitario.webp` (antes `public/blog/real-academico.jpg`) y `que-es-la-apostilla-de-la-haya.webp` (antes `public/blog/real-apostilla.jpg`). Su URL de origen sigue pendiente, como las del resto de fotos base de arriba.
+
 ## Cómo sustituir una imagen
 
 1. Descarga la foto nueva de Unsplash o Pexels (licencia libre) y anota aquí su URL.
 2. Recorta y comprime con `node scripts/crop-image.mjs <entrada> <salida.jpg> <x> <y> <ancho> <alto> <anchoSalida> [calidad]` o con la herramienta que prefieras (< 150 KB).
-3. Sustituye el archivo en `public/fotos/` o `public/blog/` manteniendo el nombre, o cambia la ruta en `content/servicios/*.js` (`image.src`), `content/posts*.js` (`image`) y `app/(es)/page.js` / `app/en/page.js`.
+3. Sustituye el archivo en `public/fotos/` manteniendo el nombre, o cambia la ruta en `content/servicios/*.js` (`image.src`) y `app/(es)/page.js` / `app/en/page.js`. Las fotos del blog van en `public/fotos/blog/<slug>.webp` (1200 × 630, WebP): `node scripts/check-blog-images.mjs` avisa si falta alguna, si se repite o si no cumple el formato.
