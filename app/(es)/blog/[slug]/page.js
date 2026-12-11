@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
             {
               url: `${BASE}${post.image}`,
               width: 1200,
-              height: 675,
+              height: 630,
               alt: post.alt || post.title,
             },
           ]
@@ -157,8 +157,8 @@ export default function BlogPostPage({ params }) {
           src={post.image}
           alt={post.alt || post.title}
           width="1200"
-          height="675"
-          className="mt-6 aspect-video w-full rounded-xl object-cover shadow"
+          height="630"
+          className="mt-6 aspect-[1200/630] w-full rounded-xl object-cover shadow"
         />
       )}
 

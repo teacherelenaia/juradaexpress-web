@@ -24,8 +24,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["reino-unido", "extranjeria"],
     readingTime: "5 min",
-    image: "/blog/post-nie.jpg",
-    alt: "Passport and travel documents — NIE and TIE application paperwork in Spain",
+    image: "/fotos/blog/sworn-translation-nie-tie-spain.webp",
+    alt: "Cobbled lane between whitewashed houses in the old town of Altea, on Spain's Costa Blanca, where many British residents apply for a NIE or TIE",
     html: `
       <p>If you're British and settling in Spain, the NIE and the TIE are your first serious encounter with Spanish bureaucracy. The offices are strict about paperwork, and the phrase you'll keep meeting is <strong>"traducción jurada"</strong> — sworn translation. Here's what your file will actually need, based on the applications I prepare every week.</p>
 
@@ -71,8 +71,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["reino-unido", "consejos"],
     readingTime: "5 min",
-    image: "/blog/post-property.jpg",
-    alt: "Handshake between buyer and agent — completing a property purchase in Spain",
+    image: "/fotos/blog/buying-property-in-spain-documents-translation.webp",
+    alt: "Modern white villa with a terrace and swimming pool, the kind of property foreign buyers purchase in Spain",
     html: `
       <p>Buying a home in Spain involves a notary, a bank, the tax office and sometimes a land registry — and each of them has opinions about paperwork. The good news: far fewer documents need a sworn translation than buyers fear. The trick is knowing which ones do. Here's the honest map, from the purchases I've translated for.</p>
 
@@ -118,8 +118,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["nomada-digital", "extranjeria", "apostilla"],
     readingTime: "6 min",
-    image: "/blog/post-digital-nomad-visa.jpg",
-    alt: "Hands checking an official form on a folder of documents for a digital nomad visa file",
+    image: "/fotos/blog/documentos-visado-nomada-digital-apostilla-traduccion-jurada.webp",
+    alt: "Laptop on a balcony table with the sea in the distance, working remotely from Spain on a digital nomad visa",
     html: `
       <p>Spain's digital nomad visa (the international remote work residence permit created by Law 28/2022) is the file with the most documents I translate. They come from two or three countries, they are issued by public bodies, employers, banks and universities, and almost all of them have to reach the consulate or the UGE in Spanish. This guide goes document by document: which needs an apostille, which needs a <a href="/en/sworn-translation-spain-digital-nomad-visa">sworn translation</a>, and the order in which everything is prepared.</p>
 
@@ -175,8 +175,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["uscis", "validez", "estados-unidos"],
     readingTime: "6 min",
-    image: "/blog/post-sworn-vs-certified.jpg",
-    alt: "Official certificates stacked on a desk, ready for sworn or certified translation",
+    image: "/fotos/blog/traduccion-jurada-o-certificada-uscis-espana.webp",
+    alt: "Statue of Liberty with the Lower Manhattan skyline behind it, for certified translations filed with USCIS",
     html: `
       <p>Every week I get two similar questions from opposite sides of the Atlantic. From the United States: <em>"Is your sworn translation valid for USCIS?"</em>. From Spain: <em>"I had a certified translation done in New York, will the immigration office accept it?"</em>. The answer to both is that they are different documents, for different authorities, and it pays to know which one you need before ordering anything.</p>
 
@@ -239,8 +239,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["india", "extranjeria", "apostilla"],
     readingTime: "6 min",
-    image: "/blog/post-indian-documents.jpg",
-    alt: "Wax seal and stamp on an envelope, like the seals and apostilles on official Indian documents",
+    image: "/fotos/blog/documentos-indios-visado-espana-apostilla-mea.webp",
+    alt: "Secretariat Building in New Delhi reflected in water, seat of the Indian government whose MEA apostilles documents for Spain",
     html: `
       <p>After the United Kingdom and the United States, India is the country I receive most enquiries from: students heading to a master's degree in Spain, engineers with a contract, families reuniting and, increasingly, remote workers applying for the <a href="/en/sworn-translation-spain-digital-nomad-visa">digital nomad visa</a>. They all meet the same chain of steps: attestation, MEA apostille and sworn translation into Spanish. This guide explains the chain in order and which documents go through it.</p>
 
@@ -298,8 +298,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["emigrating", "united-kingdom", "ireland", "canada", "australia", "apostille"],
     readingTime: "7 min",
-    image: "/blog/post-leaving-spain.jpg",
-    alt: "Passport and travel documents laid out on a table before a move abroad",
+    image: "/fotos/blog/traduccion-jurada-para-irse-de-espana-reino-unido-irlanda-canada-australia.webp",
+    alt: "Aircraft wing above a sea of clouds seen from the cabin window, on the way to a new life outside Spain",
     html: `
       <p>Most of my clients are coming to Spain. But every week I also translate in the other direction: Spaniards and residents of Spain leaving to work, study or live in the United Kingdom, Ireland, Canada or Australia who need their documents in English. All four countries speak English, all four ask for translations, and none of them has the same sworn translator system as Spain. This guide summarises what each one requires of a translation done from here, with the official source linked, and the order in which to do everything.</p>
 
@@ -362,8 +362,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["validez", "consejos"],
     readingTime: "7 min",
-    image: "/blog/post-sworn-vs-certified.jpg",
-    alt: "Sworn translation with the translator's stamp and digital signature",
+    image: "/fotos/blog/como-saber-si-una-traduccion-jurada-es-valida.webp",
+    alt: "Wooden-handled rubber stamp on a printed legal text, like the stamp that makes a sworn translation valid",
     html: `
       <p>A sworn translation is valid in Spain when it has been produced and signed by a <strong>sworn translator-interpreter appointed by Spain's Ministry of Foreign Affairs, European Union and Cooperation (MAEC)</strong> for that language, and it carries the translator's <strong>certification, signature, stamp and date</strong>, with a copy of the source document attached. That is the whole test. Headed paper does not make it valid, nor does an agency logo, a notary or the word "certified". If any of those pieces is missing, the receiving office can reject it, and it does so more often than people think. I am Elena Peñaranda, sworn translator of English no. 7310, and this article shows you how to check in five minutes whether the translation in front of you will pass.</p>
 
@@ -468,8 +468,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["extranjeria", "apostilla", "reino-unido", "estados-unidos", "india"],
     readingTime: "8 min",
-    image: "/blog/post-nie.jpg",
-    alt: "Passport and certificates prepared for a Spanish citizenship application",
+    image: "/fotos/blog/nacionalidad-espanola-residencia-documentos-reino-unido-eeuu-india.webp",
+    alt: "Casa de la Panadería and the equestrian statue in Madrid's Plaza Mayor, for foreign nationals applying for Spanish citizenship by residence",
     html: `
       <p>For Spanish citizenship by residence you need, at a minimum, two documents from your home country with an <strong>apostille and a sworn translation</strong>: your <a href="/traduccion-jurada-partida-nacimiento">birth certificate</a> and your <a href="/traduccion-jurada-certificado-penales">criminal record certificate</a>. If you are married, almost always your <a href="/traduccion-jurada-certificado-matrimonio">marriage certificate</a> too. The sworn translation of each of these certificates costs <strong>from €35</strong> and is delivered <strong>the same day</strong> as a digitally signed PDF, valid for the online application. I am Elena Peñaranda, sworn translator of English no. 7310 appointed by Spain's Ministry of Foreign Affairs, and I prepare these files every week for British, American and Indian clients; this guide is what I tell them before we start.</p>
 
@@ -580,8 +580,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["academico", "reino-unido", "precios"],
     readingTime: "8 min",
-    image: "/blog/post-ucas.jpg",
-    alt: "Student working in a library — applications to universities in the United Kingdom",
+    image: "/fotos/blog/estudiar-en-reino-unido-traduccion-expediente.webp",
+    alt: "Ivy-covered stone building at Christ Church, Oxford, for students applying to UK universities from Spain",
     html: `
       <p>To study in the UK you need a <em>certified translation</em> into English of every academic or identity document issued in Spanish: for an <strong>undergraduate degree</strong>, the Bachillerato diploma and the Bachillerato and EBAU grades; for a <strong>master's</strong>, the <a href="/traduccion-jurada-titulo-universitario">university degree certificate</a> and the academic transcript; for an <strong>exchange or Erasmus stay</strong>, almost nothing, because Spanish universities issue those records in English; and for the <strong>Student visa</strong>, the financial evidence too if it is in Spanish. A Spanish sworn translation meets the British requirements for a certified translation and then some. A degree certificate costs <strong>${eur("titulo-universitario")}</strong> and is delivered the same day; a transcript is quoted once I see it. I am Elena Peñaranda, sworn translator of English no. 7310 appointed by Spain's Ministry of Foreign Affairs, and every summer I translate the files of students heading to the UK. This is what I tell them before we start.</p>
 
@@ -701,8 +701,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["reino-unido", "extranjeria", "validez"],
     readingTime: "9 min",
-    image: "/blog/post-visado-uk.jpg",
-    alt: "Hands checking an official form on a folder of documents for a UK visa application",
+    image: "/fotos/blog/traduccion-jurada-visado-reino-unido.webp",
+    alt: "Victoria Tower at the Palace of Westminster in London, for certified translations submitted to the UK Home Office",
     html: `
       <p>The Home Office <strong>does not require a sworn translation</strong>: it asks for a <em>certified translation</em>, that is, a complete translation accompanied by the translator's confirmation that it is accurate, with their name, signature, date and contact details. A Spanish sworn translation meets those requirements and goes further, because it is signed by a translator appointed by Spain's Ministry of Foreign Affairs whose number any caseworker can verify. A sworn translation is worth choosing when the same document will also be used in Spain, when a solicitor or a court asks for one, or when you want nobody to question who signed the translation. The usual certificates (birth, marriage, criminal record) cost <strong>from €${MIN_PRICE}</strong> and are delivered the same day (up to 10 pages). I am Elena Peñaranda, sworn translator of English no. 7310, and this guide explains which Spanish documents get translated for a visa, for <em>settled status</em> and for British citizenship, and when a certified translation is enough.</p>
 
@@ -820,8 +820,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["canada", "extranjeria", "validez"],
     readingTime: "9 min",
-    image: "/blog/post-leaving-spain.jpg",
-    alt: "Passport and documents prepared for a Canadian immigration application",
+    image: "/fotos/blog/traduccion-jurada-canada-ircc-express-entry-estudios-reagrupacion.webp",
+    alt: "Canada's Parliament in Ottawa with the Peace Tower beyond a lawn, for translations required by IRCC",
     html: `
       <p>Immigration, Refugees and Citizenship Canada (<strong>IRCC</strong>) accepts documents in English or French. Anything in Spanish is submitted with a <strong>complete translation</strong> and, if the person who signs it is not a Canadian <em>certified translator</em> (a member in good standing of a provincial translators' association), with the translator's <strong>affidavit</strong> swearing to their proficiency in both languages and to the accuracy of the translation, plus a copy of the original document. My sworn translation into English carries the certification of accuracy, my name, my signature, my stamp as sworn translator no. 7310 appointed by Spain's Ministry of Foreign Affairs, the date and my contact details as standard; what I cannot guarantee is that your IRCC office will treat an official appointment by the Spanish State as equivalent to Canadian membership, so if your programme requires the affidavit we sort it out before I start. The usual certificates (criminal record, birth, marriage) cost <strong>from €${MIN_PRICE}</strong> and are delivered the same day (up to 10 pages). I am Elena Peñaranda, sworn translator of English, and this guide is what I explain to anyone preparing Express Entry, a study permit or a family sponsorship from Spain.</p>
 
@@ -934,8 +934,8 @@ export const postsEn = [
     author: "Elena Peñaranda Ortega",
     tags: ["india", "academico", "apostilla"],
     readingTime: "9 min",
-    image: "/blog/post-indian-documents.jpg",
-    alt: "Indian university degree with MEA apostille prepared for recognition in Spain",
+    image: "/fotos/blog/homologar-titulo-india-espana-apostilla-mea-traduccion-jurada.webp",
+    alt: "University campus building in India behind a wide lawn, for getting an Indian degree recognised in Spain",
     html: `
       <p>For an Indian university degree to be valid in Spain you apply either for its <strong>homologación</strong> (if it gives access to a regulated profession, such as medicine, nursing, engineering or architecture) or for its <strong>equivalencia</strong> to bachelor's or master's level (for everything else), before the Spanish ministry responsible for universities, with three documents apostilled by India's <strong>Ministry of External Affairs (MEA)</strong> and translated into Spanish by a sworn translator: the <a href="/traduccion-jurada-titulo-universitario">degree certificate</a>, the complete transcript (<em>consolidated marksheet</em>) and, for homologación, the syllabus. The sworn translation of the degree certificate costs <strong>${eur("titulo-universitario")}</strong> and is delivered the same day; the transcript is quoted once I see it. I am Elena Peñaranda, sworn translator of English no. 7310, and every month I translate files from Indian universities for this procedure; this is the guide I give my clients before we start.</p>
 
