@@ -23,10 +23,10 @@ const PATH_EN = "/en/sworn-translations-spanish-visas";
 // Packs que se muestran en la página (ids de content/packs.js).
 const PACK_IDS = ["visa", "visa-family", "nomad"];
 
-// «N reseñas de cinco estrellas en Google y Trustpilot»: recuento y
+// «N reseñas en Google y Trustpilot · 5,0 en Google»: recuento y
 // texto de content/reviews.js (REVIEW_STATS); enlaza a /#opiniones.
-const reviewsEn = REVIEW_TEXT.en.totalLong;
-const reviewsEs = REVIEW_TEXT.es.totalLong;
+const reviewsEn = REVIEW_TEXT.en.total;
+const reviewsEs = REVIEW_TEXT.es.total;
 
 const CONSULADOS_URL = "https://www.exteriores.gob.es/Consulados/";
 

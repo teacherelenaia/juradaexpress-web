@@ -228,7 +228,7 @@ function offerCatalog(locale) {
 function reviews(locale) {
   if (!(TOTAL_REVIEWS > 0)) return undefined;
   const r = REVIEW_TEXT[locale] || REVIEW_TEXT.es;
-  return { text: r.totalLong, href: r.href };
+  return { text: r.total, href: r.href };
 }
 
 const maecLink = (label) =>

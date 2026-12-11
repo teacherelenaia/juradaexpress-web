@@ -23,10 +23,10 @@ const PATH_EN = "/en/acro-police-certificate-translation-spain";
 
 const PRICE = DOCUMENTS.find((d) => d.id === "antecedentes-penales").price;
 
-// «N reseñas de cinco estrellas en Google y Trustpilot»: recuento y
+// «N reseñas en Google y Trustpilot · 5,0 en Google»: recuento y
 // texto de content/reviews.js (REVIEW_STATS); enlaza a /#opiniones.
-const reviewsEn = REVIEW_TEXT.en.totalLong;
-const reviewsEs = REVIEW_TEXT.es.totalLong;
+const reviewsEn = REVIEW_TEXT.en.total;
+const reviewsEs = REVIEW_TEXT.es.total;
 
 const CONSULADOS_URL = "https://www.exteriores.gob.es/Consulados/";
 const ACRO_URL = "https://www.acro.police.uk/police-certificates";

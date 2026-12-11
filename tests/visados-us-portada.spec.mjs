@@ -78,7 +78,7 @@ test("/en: FBI, non-lucrative, enlaces, FAQ y reseñas", async ({ request }) => 
   expect(findKey(blocks, "sameAs").flat()).toContain(
     "https://es.trustpilot.com/review/juradaexpress.es"
   );
-  expect(html).toContain(`${REVIEW_COUNT} five-star reviews on Google and Trustpilot`);
+  expect(html).toContain(`${REVIEW_COUNT} reviews on Google and Trustpilot · 5.0 on Google`);
   expect(html).toContain('href="/en#opiniones"');
   expect(html).toContain('id="opiniones"');
 
