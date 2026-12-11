@@ -7,10 +7,30 @@
 // recientes salen SIEMPRE de content/documents.js (eur(id) / MIN_PRICE),
 // para que nunca se desincronicen del catálogo.
 import { DOCUMENTS, MIN_PRICE } from "./documents";
+import {
+  getPack,
+  SAME_DAY_MAX_PAGES,
+  SAME_DAY_CUTOFF,
+  OVER_LIMIT_HOURS,
+  OVER_LIMIT_MAX_PAGES,
+  MIN_DOC_PRICE,
+} from "./site";
+import { PRICE_PER_PAGE, FIXED_PRICE_MAX_PAGES, URGENCY_SURCHARGE } from "./pricing";
+import {
+  FILE_PER_PAGE,
+  FILE_MID_CAP,
+  FILE_MID_MIN_PAGES,
+  FILE_MID_MAX_PAGES,
+  FILE_PER_PAGE_MIN,
+  FILE_PER_PAGE_MAX,
+  filePrice,
+} from "./expediente";
 
 const priceOf = (id) => DOCUMENTS.find((d) => d.id === id)?.price ?? null;
 const eur = (id) =>
   priceOf(id) != null ? `${priceOf(id)} €` : "presupuesto cerrado en menos de 2 h";
+const pack = (id) => getPack(id);
+const URGENCY_PCT = Math.round(URGENCY_SURCHARGE * 100);
 
 export const posts = [
   {
@@ -1450,6 +1470,784 @@ export const posts = [
       {
         q: "¿Cuánto cuesta traducir el título y el transcript para la homologación?",
         a: `El título universitario de una página cuesta ${eur("titulo-universitario")} y se entrega en el día. El transcript o consolidated marksheet depende del número de páginas y asignaturas, así que te doy precio cerrado en menos de 2 horas al verlo. Con el lote completo, un único precio y una única fecha.`,
+      },
+    ],
+  },
+  {
+    slug: "visado-no-lucrativo-espana-documentos-apostilla-traduccion-jurada",
+    metaDescription:
+      "Visado no lucrativo para España: qué documentos llevan apostilla y traducción jurada, cuáles no y los plazos de validez que marca cada consulado.",
+    translationOf: "spain-non-lucrative-visa-apostille-sworn-translation",
+    title: "Visado no lucrativo para España: qué documentos llevan apostilla y traducción jurada",
+    excerpt:
+      "Antecedentes penales, certificado médico, extractos bancarios y seguro: qué hay que apostillar, qué hay que traducir y qué acepta cada consulado sin traducción. Con los plazos de validez que publican Londres, Washington, Los Ángeles, Miami y Boston.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["extranjeria", "apostilla", "estados-unidos", "reino-unido"],
+    readingTime: "7 min",
+    image: "/fotos/blog/visado-no-lucrativo-espana-documentos-apostilla-traduccion-jurada.webp",
+    alt: "Plaza de Sevilla con una fuente y naranjos, el tipo de vida que busca quien pide el visado no lucrativo para España",
+    html: `
+      <p>El visado de residencia no lucrativa es el que piden quienes quieren vivir en España sin trabajar aquí: jubilados británicos, parejas estadounidenses con ahorros, familias que se toman un año. La lista de documentos es corta, pero casi todos los rechazos que veo vienen de lo mismo: un certificado sin apostillar, una traducción hecha antes de la apostilla o un papel que ha caducado mientras se preparaba el resto. Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y traduzco expedientes de este visado cada semana. Aquí explico qué lleva apostilla, qué lleva traducción jurada y qué puedes ahorrarte.</p>
+      <p>La lista completa, documento por documento, la tienes en mi <a href="/documentos-visado-no-lucrativo-espana">guía de documentos para el visado no lucrativo</a>. Este artículo se centra en la apostilla y la traducción.</p>
+
+      <h2>La regla que aplican todos los consulados</h2>
+      <p>Los consulados de España en Nueva York, Londres y Los Ángeles la publican con las mismas palabras: «Todos los documentos extranjeros deben presentarse legalizados o apostillados, y en caso de estar confeccionados en idioma distinto al español, acompañados de la correspondiente traducción». De ahí salen dos preguntas para cada papel: si es un documento público extranjero, necesita apostilla; si está en inglés, necesita traducción. Luego cada consulado añade sus excepciones, y ahí está el ahorro.</p>
+
+      <h2>Antecedentes penales: apostilla y traducción siempre</h2>
+      <p>Es el documento que no admite atajos. En Estados Unidos los consulados piden el certificado del FBI. Nueva York lo dice así: «son válidos los registros emitidos por el FBI. No se aceptarán verificaciones de antecedentes de la policía local ni de la policía estatal». Washington tampoco acepta los estatales. Al ser un documento federal, la apostilla la pone el Departamento de Estado, y Los Ángeles avisa de que una apostilla local no vale. En Reino Unido, el consulado de Londres pide el certificado ACRO.</p>
+      <p>En cuanto al plazo, Londres, Los Ángeles, Washington, Miami y Boston coinciden: el certificado no puede tener más de seis meses. Y todos exigen traducción al español. El orden correcto lo explico en el artículo sobre <a href="/blog/antecedentes-penales-fbi-visado-espana-apostilla-traduccion">el certificado del FBI, su apostilla y su traducción</a>.</p>
+
+      <h2>Certificado médico: depende de cómo lo redactes</h2>
+      <p>Tiene que decir que no padeces enfermedades con repercusiones graves para la salud pública según el Reglamento Sanitario Internacional de 2005, y los consulados que he consultado lo quieren con menos de tres meses (90 días en Los Ángeles y Washington). Con la traducción hay margen. Washington y Los Ángeles publican un modelo bilingüe y dicen expresamente que, si lo usas, no hace falta traducirlo. Londres pide traducción jurada y, además, la apostilla de La Haya sobre el certificado. En las páginas de los consulados de Estados Unidos no he encontrado que exijan apostilla para el certificado médico.</p>
+      <p>El texto exacto y los errores habituales están en <a href="/blog/certificado-medico-visado-espana-que-debe-decir-traduccion">qué tiene que decir el certificado médico</a>.</p>
+
+      <h2>Medios económicos: lo que más varía</h2>
+      <p>Hay que acreditar el 400 % del IPREM para el titular y un 100 % más por cada familiar. El consulado de Washington publica la cuenta para 2026: con un IPREM de 600 € al mes, son 28.800 € al año para el solicitante y 7.200 € por cada familiar a cargo.</p>
+      <p>Con la traducción de los extractos bancarios cada consulado va por su lado. Washington pide los de los últimos tres meses de todas las cuentas y aclara que no hace falta traducirlos; lo que sí quiere traducido es el certificado del banco y los documentos de la pensión o de los ingresos periódicos. Boston tampoco pide traducir los extractos. Londres y Miami no publican ninguna excepción, así que allí rige la regla general. Lo cuento con detalle en <a href="/blog/extractos-bancarios-nominas-declaraciones-renta-visado-traduccion">extractos bancarios, nóminas y declaraciones de la renta</a>.</p>
+
+      <h2>Seguro médico</h2>
+      <p>Si contratas el seguro con una aseguradora española, el certificado viene en español y no hay nada que traducir. Si la póliza es extranjera y el certificado está en inglés, se le aplica la regla general. Los consulados de Estados Unidos exigen que el seguro no tenga copagos ni franquicias; Londres acepta también el formulario S1 de los pensionistas británicos una vez registrado.</p>
+
+      <h2>Partidas de matrimonio y de nacimiento</h2>
+      <p>Solo hacen falta si te acompañan tu cónyuge o tus hijos. Llevan apostilla y traducción jurada, y aquí la trampa es la fecha: Los Ángeles y Miami las quieren expedidas en los últimos seis meses; Boston, en los últimos doce, salvo la de nacimiento. Una partida de matrimonio de hace veinte años, por muy original que sea, puede no servir. Pide una copia certificada nueva antes de apostillar.</p>
+
+      <h2>¿Se traduce la apostilla?</h2>
+      <p>Washington, Miami y Boston lo resuelven en una frase: la traducción no necesita apostilla y la apostilla no necesita traducción. Londres dice que no hay que traducirla si uno de los idiomas en que está expedida es el español. No he visto ningún consulado que la exija traducida, pero si tu oficina te la pide, la incluyo. En los documentos con precio fijo no cambia el importe.</p>
+      <p>Otro detalle de Londres: la apostilla tiene que legalizar la firma de quien expide el certificado (el médico colegiado, el funcionario de policía), no la de un notario o un solicitor que haya compulsado una copia.</p>
+
+      <h2>El orden que evita repetir trabajo</h2>
+      <ol>
+        <li>Pide los certificados con fecha reciente.</li>
+        <li>Apostilla cada uno en el país que lo emitió.</li>
+        <li>Mándame los documentos ya apostillados, escaneados por las dos caras.</li>
+        <li>Presenta el original con su apostilla y mi traducción jurada.</li>
+      </ol>
+      <p>Si traduces antes de apostillar y luego el consulado quiere la apostilla en la traducción, hay que ampliarla. Un caso habitual: una pareja de Florida traduce sus certificados del FBI en cuanto los recibe y pide la apostilla después; cuando llega, cinco semanas más tarde, el certificado médico está a punto de cumplir los tres meses. Empezar por la apostilla federal, que es lo más lento, y dejar el médico para el final suele cuadrar mejor las fechas.</p>
+
+      <h2>Cuánto cuesta traducir el expediente</h2>
+      <p>El lote típico de un solicitante (antecedentes, certificado médico y partida de nacimiento o matrimonio) entra en el Spain Visa Pack: hasta ${pack("visa").documents} documentos y ${pack("visa").pages} páginas por ${pack("visa").price} €. Para dos adultos está el Family Pack, ${pack("visa-family").price} €. Si los documentos sueltos suman menos, pagas la suma. Y si además hay que traducir extractos o pólizas largas, lo presupuesto como <a href="/traduccion-jurada-expediente-completo-visado">expediente completo</a>. Hasta ${SAME_DAY_MAX_PAGES} páginas lo entrego en el día.</p>
+      <p><a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20estoy%20preparando%20el%20visado%20no%20lucrativo%20y%20quiero%20presupuesto%20para%20la%20traducci%C3%B3n%20jurada">Escríbeme por WhatsApp</a> con los documentos y el consulado donde tienes la cita, o mira antes la página de <a href="/traduccion-jurada-visados-espana">traducción jurada para visados de España</a>.</p>
+    `,
+    faq: [
+      {
+        q: "¿Qué documentos del visado no lucrativo necesitan apostilla?",
+        a: "Los documentos públicos extranjeros: el certificado de antecedentes penales y, si te acompaña la familia, las partidas de matrimonio y de nacimiento. El consulado de Londres también exige la apostilla en el certificado médico. Los extractos bancarios no son documentos públicos; consulta en tu consulado cómo los quiere.",
+      },
+      {
+        q: "¿Hay que traducir los extractos bancarios?",
+        a: "Depende del consulado. Washington y Boston publican que los extractos de los últimos tres meses no necesitan traducción. Londres y Miami no hacen esa excepción, así que se aplica la regla general de traducir lo que no esté en español.",
+      },
+      {
+        q: "¿Cuánto tiempo valen los antecedentes penales para el visado?",
+        a: "Los consulados de Londres, Los Ángeles, Washington, Miami y Boston piden que el certificado no tenga más de seis meses en el momento de presentar la solicitud. El certificado médico es más corto: tres meses.",
+      },
+      {
+        q: "¿Puede traducir los documentos un traductor de mi país?",
+        a: "Los consulados de Los Ángeles y Washington remiten al buscador de traductores-intérpretes jurados del Ministerio de Asuntos Exteriores español. Una traducción jurada firmada por un traductor nombrado por ese Ministerio es válida en España por sí misma, también para la renovación posterior en la oficina de extranjería.",
+      },
+      {
+        q: "¿En cuánto tiempo tengo las traducciones?",
+        a: `Hasta ${SAME_DAY_MAX_PAGES} páginas, en el día si recibo los documentos antes de las ${SAME_DAY_CUTOFF.es}. De ${SAME_DAY_MAX_PAGES + 1} a ${OVER_LIMIT_MAX_PAGES} páginas, en ${OVER_LIMIT_HOURS} horas.`,
+      },
+    ],
+  },
+  {
+    slug: "antecedentes-penales-fbi-visado-espana-apostilla-traduccion",
+    metaDescription:
+      "Certificado del FBI para un visado español: primero el certificado, después la apostilla del Departamento de Estado y al final la traducción jurada.",
+    translationOf: "fbi-background-check-spanish-visa-apostille-translation-order",
+    title: "Antecedentes penales del FBI para un visado español: apostilla del Departamento de Estado y traducción jurada, en qué orden",
+    excerpt:
+      "El certificado del FBI es un documento federal: lo apostilla el Departamento de Estado, no la Secretary of State de tu estado. El orden correcto, lo que tarda cada paso según las páginas oficiales y cómo encajarlo en los seis meses de validez.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["estados-unidos", "extranjeria", "apostilla"],
+    readingTime: "6 min",
+    image: "/fotos/blog/antecedentes-penales-fbi-visado-espana-apostilla-traduccion.webp",
+    alt: "Huella dactilar en blanco y negro, como las que se toman para pedir el certificado de antecedentes penales del FBI",
+    html: `
+      <p>El orden es este: primero pides el certificado al FBI, después lo apostilla el Departamento de Estado en Washington y, con la apostilla ya puesta, se hace la traducción jurada al español. Cambiar el orden es el error que más veo en expedientes de visado de clientes estadounidenses, y casi siempre cuesta semanas. Soy Elena Peñaranda, traductora jurada de inglés nº 7310. Te cuento cada paso con los datos que publican el FBI, el Departamento de Estado y los consulados de España, consultados en diciembre de 2026.</p>
+
+      <h2>Por qué el del FBI y no el de tu estado</h2>
+      <p>Porque lo dicen los consulados. El de Nueva York: «son válidos los registros emitidos por el FBI. No se aceptarán verificaciones de antecedentes de la policía local ni de la policía estatal». El de Washington tampoco admite certificados estatales o locales. El documento se llama Identity History Summary y es el que hay que presentar para el visado no lucrativo, el de nómada digital, el de estudios de larga duración y la reagrupación.</p>
+      <p>Washington, Miami y Boston añaden algo que se olvida a menudo: si en los últimos cinco años has vivido seis meses o más en otro país, también piden el certificado de ese país.</p>
+
+      <h2>Paso 1: pedir el certificado</h2>
+      <p>El FBI ofrece tres vías: por internet, por correo o a través de un <em>channeler</em> autorizado. La tasa es de 18 dólares por persona y el propio FBI avisa de que no se puede pagar más por ir más rápido. Si lo pides por internet y te toman las huellas electrónicamente en una oficina de correos participante, el resultado llega en unas 48 horas. Si mandas la tarjeta de huellas por correo, el FBI habla de hasta 15 días desde que la recibe.</p>
+      <p>Los channelers solo pueden tramitar solicitudes de ciudadanos estadounidenses o residentes permanentes que estén en Estados Unidos, y pueden cobrar un suplemento. Si ya vives fuera, tu vía es la del FBI directamente.</p>
+
+      <h2>Paso 2: la apostilla federal</h2>
+      <p>Aquí está la confusión. Una partida de nacimiento de Texas la apostilla la Secretary of State de Texas. El certificado del FBI lo emite el Departamento de Justicia, es un documento federal, y la apostilla la pone la Office of Authentications del Departamento de Estado. El consulado de Los Ángeles lo deja claro: tiene que llevar la apostilla federal y una apostilla local no es válida.</p>
+      <p>El FBI no apostilla. Lo que dice en su página es que puedes enviar el documento autenticado por el FBI al Departamento de Estado para pedir la apostilla. Se solicita con el formulario DS-4194 y cuesta 20 dólares por documento. Los plazos que publica hoy el Departamento de Estado: cinco semanas desde que lo reciben si lo mandas por correo y siete días hábiles si lo entregas en persona en su oficina de Washington, de lunes a jueves a primera hora y sin cita. Esos plazos cambian a lo largo del año, así que míralos en su página antes de calcular fechas.</p>
+      <p>Dos avisos oficiales más. El Departamento de Estado pide que no lleves el original a un notario. Y el consulado de Washington no acepta el certificado si está alterado o dañado, y pone un ejemplo muy concreto: el daño de quitarle las grapas. Cuando te llegue con la apostilla grapada, no lo desmontes para escanearlo. Hazle una foto página a página.</p>
+      <p>Qué documentos van al Departamento de Estado y cuáles a cada estado lo explico en <a href="/blog/apostilla-estados-unidos-secretary-of-state-departamento-de-estado">apostilla en Estados Unidos: Secretary of State o Departamento de Estado</a>.</p>
+
+      <h2>Paso 3: la traducción jurada</h2>
+      <p>Con el certificado apostillado en la mano, me lo envías escaneado o fotografiado completo. Lo traduzco al español, lo certifico con mi firma y sello y te lo devuelvo en PDF con firma electrónica. El certificado del FBI tiene precio fijo: ${eur("antecedentes-penales")}, y lo entrego en el día si llega antes de las ${SAME_DAY_CUTOFF.es}.</p>
+      <p>Sobre si hay que traducir también la apostilla: Washington, Miami y Boston publican que la apostilla no necesita traducción. Si tu consulado o, más adelante, tu oficina de extranjería la quiere traducida, la incluyo y el precio fijo no cambia.</p>
+      <p>Hay quien me pregunta si puede traducir primero para ganar tiempo. Se puede, pero no lo recomiendo. La traducción jurada va unida a una copia del documento que se ha traducido; si ese documento todavía no lleva la apostilla, mi certificación se refiere a un documento distinto del que vas a presentar.</p>
+
+      <h2>Cómo encajarlo en los seis meses</h2>
+      <p>Los consulados de Londres, Los Ángeles, Washington, Miami y Boston piden que el certificado de antecedentes no tenga más de seis meses al presentar la solicitud. El reloj empieza el día que el FBI lo emite, no el día de la apostilla. Si la apostilla por correo tarda cinco semanas, has gastado más de un mes de esos seis antes de tener nada que presentar.</p>
+      <p>Un caso habitual: una profesora de Ohio que pide el certificado en enero «para ir adelantando», deja la apostilla para marzo y consigue cita consular en julio. El certificado cumple los seis meses unos días antes de la cita y hay que empezar de nuevo. Lo razonable es pedir el certificado cuando ya tengas una idea de la fecha de la cita, mandarlo a apostillar el mismo día que llega y dejar la traducción, que es cuestión de horas, para el final.</p>
+
+      <h2>Si el visado es para toda la familia</h2>
+      <p>Cada adulto necesita su certificado, su apostilla y su traducción. Dos certificados del FBI, los certificados médicos y el certificado de matrimonio entran en el Spain Visa Family Pack (${pack("visa-family").price} €, hasta ${pack("visa-family").documents} documentos y ${pack("visa-family").pages} páginas). Una sola persona con antecedentes, certificado médico y partida suele encajar en el Spain Visa Pack, ${pack("visa").price} €.</p>
+      <p>En la página de <a href="/traduccion-jurada-antecedentes-fbi">traducción jurada del certificado del FBI</a> tienes un ejemplo de cómo queda la traducción, y en la de <a href="/traduccion-jurada-visados-espana">visados de España</a>, el resto de documentos. Cuando tengas el certificado apostillado, <a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20tengo%20mi%20certificado%20del%20FBI%20apostillado%20y%20necesito%20la%20traducci%C3%B3n%20jurada">mándamelo por WhatsApp</a> o súbelo en <a href="/documentos">la página de documentos</a>.</p>
+    `,
+    faq: [
+      {
+        q: "¿Quién apostilla el certificado del FBI?",
+        a: "La Office of Authentications del Departamento de Estado de EE. UU., porque es un documento federal. La Secretary of State de tu estado no puede apostillarlo, y los consulados de España no aceptan una apostilla estatal sobre este certificado.",
+      },
+      {
+        q: "¿Puedo presentar un certificado de la policía estatal en lugar del FBI?",
+        a: "Los consulados de Nueva York y Washington publican que no aceptan certificados de la policía estatal ni local. Piden el del FBI.",
+      },
+      {
+        q: "¿Cuánto tarda la apostilla del Departamento de Estado?",
+        a: "Según su página, a diciembre de 2026: cinco semanas desde la recepción si se envía por correo y siete días hábiles si se entrega en persona en Washington. Compruébalo antes de planificar, porque los plazos cambian.",
+      },
+      {
+        q: "¿Qué validez tiene el certificado del FBI para el visado?",
+        a: "Los consulados consultados (Londres, Los Ángeles, Washington, Miami y Boston) piden que el certificado de antecedentes penales no tenga más de seis meses en la fecha de la solicitud.",
+      },
+      {
+        q: "¿Cuánto cuesta la traducción jurada del certificado del FBI?",
+        a: `${eur("antecedentes-penales")}, IVA incluido, con la apostilla incluida si hay que traducirla. Se entrega en el día si lo recibo antes de las ${SAME_DAY_CUTOFF.es}.`,
+      },
+    ],
+  },
+  {
+    slug: "certificado-medico-visado-espana-que-debe-decir-traduccion",
+    metaDescription:
+      "Certificado médico para el visado español: la frase exacta sobre el Reglamento Sanitario Internacional de 2005, quién lo firma y cuándo hay que traducirlo.",
+    translationOf: "medical-certificate-spanish-visa-wording-translation",
+    title: "Certificado médico para el visado español: qué tiene que decir y cómo se traduce",
+    excerpt:
+      "La frase que exigen los consulados, quién puede firmarlo, cuánto tiempo vale y en qué casos te ahorras la traducción con el modelo bilingüe. Con el texto literal que publican Londres, Washington y Miami.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["extranjeria", "estados-unidos", "reino-unido"],
+    readingTime: "6 min",
+    image: "/fotos/blog/certificado-medico-visado-espana-que-debe-decir-traduccion.webp",
+    alt: "Estetoscopio junto a un cuaderno con notas manuscritas en la mesa de un médico, para el certificado médico del visado español",
+    html: `
+      <p>El certificado médico es el documento más corto del expediente de visado y el que más veces hay que repetir. Ocupa media página, pero si no dice exactamente lo que el consulado espera, no sirve. Me llegan cada mes certificados perfectamente correctos desde el punto de vista médico («el paciente goza de buena salud») que el consulado no admite porque les falta una frase. Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y esto es lo que tiene que decir, quién lo firma y cuándo hay que traducirlo.</p>
+
+      <h2>La frase que no puede faltar</h2>
+      <p>Los consulados de España piden un certificado médico que acredite que el solicitante «no padece enfermedades que puedan tener repercusiones graves para la salud pública de conformidad con el Reglamento Sanitario Internacional de 2005». La referencia al Reglamento Sanitario Internacional de 2005 es lo que el funcionario busca. Un certificado que diga que estás sano, que no tienes enfermedades contagiosas o que eres apto para viajar no la sustituye.</p>
+      <p>El consulado de Londres publica el texto en los dos idiomas:</p>
+      <ul>
+        <li>En inglés: «This health certificate states that Mr./Mrs. (…) does not suffer from any of the diseases that may have serious public health repercussions in accordance with what is stipulated by the International Health Regulations of 2005».</li>
+        <li>En español: «Este certificado médico acredita que el Sr./Sra. (…) no padece ninguna de las enfermedades que pueden tener repercusiones para la salud pública graves, de conformidad con lo dispuesto en el reglamento sanitario internacional de 2005».</li>
+      </ul>
+      <p>Miami y Washington usan una redacción casi idéntica. Mi consejo es que lleves a la consulta la frase impresa, tal como la publica tu consulado, y le pidas al médico que la copie sin cambiar nada. Los médicos tienden a mejorar el texto, y cada mejora es un riesgo.</p>
+
+      <h2>Quién lo firma y qué debe llevar</h2>
+      <p>Tiene que firmarlo un médico. El consulado de Washington lo precisa: un Doctor (Physician), no un Nurse Practitioner ni un Physician Assistant. Londres pide un médico colegiado (registered medical practitioner). En Estados Unidos es un punto delicado, porque en muchas consultas quien te atiende y firma los papeles es precisamente un nurse practitioner.</p>
+      <p>El certificado debe ir en papel con membrete o llevar el sello del centro, con la firma del médico. En el modelo bilingüe de Washington son obligatorios el sello del centro médico, la firma y el número de licencia del médico, y avisan de que sin sello el modelo no es válido.</p>
+
+      <h2>Cuánto tiempo vale</h2>
+      <p>Poco. Londres lo quiere expedido dentro de los tres meses anteriores a la solicitud; Los Ángeles y Washington, dentro de los 90 días; Miami y Boston, con no más de tres meses. Es bastante menos que los seis meses de los antecedentes penales, así que el certificado médico debería ser lo último que pidas. He visto expedientes con todo listo en los que el certificado médico caducó esperando la apostilla de otro documento.</p>
+
+      <h2>¿Hay que traducirlo?</h2>
+      <p>Depende de cómo esté redactado y de tu consulado.</p>
+      <p>Si usas el modelo bilingüe del consulado, no. Los Ángeles y Washington publican un modelo en inglés y español y dicen expresamente que, si se usa, no hace falta traducción. Miami enlaza uno parecido. Es la opción más barata y la que recomiendo cuando tu médico acepta rellenarlo.</p>
+      <p>Si el médico lo expide en inglés en su propio papel, sí. Los Ángeles: si está en inglés, se requiere traducción al español. Miami pide que lo traduzca un traductor jurado o certificado. Londres exige traducción jurada al español y no ofrece modelo, solo el texto.</p>
+      <p>Hay médicos que no firman un texto en un idioma que no entienden, y hacen bien. En ese caso el certificado sale en inglés, con la frase exacta, y yo lo traduzco. Un certificado médico de una página cuesta ${MIN_DOC_PRICE} € y lo entrego el mismo día. Tienes más detalles en la ficha de <a href="/traduccion-jurada-certificado-medico">traducción jurada de certificado médico</a>.</p>
+
+      <h2>¿Y la apostilla?</h2>
+      <p>Aquí Londres va por libre: exige que el certificado médico lleve la apostilla de La Haya (salvo los expedidos en España) y solo admite certificados emitidos en el Reino Unido o en España. La apostilla, además, tiene que legalizar la firma del médico, no la de un notario que haya compulsado una copia.</p>
+      <p>En las páginas del visado no lucrativo de Los Ángeles, Washington, Miami y Boston no aparece ninguna exigencia de apostilla para el certificado médico. No puedo asegurarte que ningún consulado de Estados Unidos la pida, así que confírmalo en la página del tuyo o por correo antes de la cita.</p>
+
+      <h2>Los errores que más se repiten</h2>
+      <ul>
+        <li>Falta la mención al Reglamento Sanitario Internacional de 2005.</li>
+        <li>Lo firma un nurse practitioner o un physician assistant.</li>
+        <li>No lleva sello ni membrete, o falta el número de licencia en el modelo bilingüe.</li>
+        <li>Se pidió demasiado pronto y supera los tres meses el día de la cita.</li>
+        <li>El médico rellena solo la parte inglesa del modelo bilingüe y tacha la española.</li>
+        <li>El nombre no coincide con el del pasaporte: falta el segundo nombre o se usa el apellido de casada.</li>
+      </ul>
+      <p>Un caso habitual: una jubilada de Arizona que trae un certificado de su médico de siempre, en papel con membrete, que dice que «está en excelente estado de salud y no presenta enfermedades transmisibles». El consulado se lo devuelve. No hace falta otra revisión, solo que el médico vuelva a emitirlo con la frase del Reglamento. Y como es un documento nuevo, también hay que traducirlo de nuevo, salvo que esta vez use el modelo bilingüe.</p>
+
+      <h2>Para qué visados se pide</h2>
+      <p>Para el no lucrativo, el de estudios de larga duración, el de reagrupación familiar y el de familiares de españoles, entre otros. El resto de documentos de cada uno están en la página de <a href="/traduccion-jurada-visados-espana">traducción jurada para visados de España</a>, y si el tuyo es el no lucrativo, en <a href="/blog/visado-no-lucrativo-espana-documentos-apostilla-traduccion-jurada">qué documentos llevan apostilla y traducción jurada</a>.</p>
+      <p>Si ya tienes el certificado, <a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20necesito%20la%20traducci%C3%B3n%20jurada%20de%20un%20certificado%20m%C3%A9dico%20para%20un%20visado">mándame una foto por WhatsApp</a> antes de ir al consulado. Le echo un vistazo y te digo si lleva la frase, sin compromiso. Si prefieres subirlo con el resto del expediente, hazlo en <a href="/documentos">la página de documentos</a>.</p>
+    `,
+    faq: [
+      {
+        q: "¿Qué tiene que decir el certificado médico para el visado de España?",
+        a: "Que el solicitante no padece ninguna enfermedad que pueda tener repercusiones graves para la salud pública de conformidad con el Reglamento Sanitario Internacional de 2005. Sin esa referencia, los consulados no lo admiten.",
+      },
+      {
+        q: "¿Puedo evitar la traducción del certificado médico?",
+        a: "Sí, si tu consulado publica un modelo bilingüe y tu médico lo rellena. Los Ángeles y Washington indican que con su modelo no hace falta traducción. Londres no ofrece modelo y pide traducción jurada.",
+      },
+      {
+        q: "¿Cuánto tiempo es válido el certificado médico?",
+        a: "Tres meses o 90 días antes de la solicitud, según el consulado (Londres, Los Ángeles, Washington, Miami y Boston). Pídelo al final, cuando el resto del expediente esté listo.",
+      },
+      {
+        q: "¿El certificado médico necesita apostilla?",
+        a: "El consulado de Londres la exige para los certificados expedidos en el Reino Unido. En las páginas del visado no lucrativo de los consulados de Estados Unidos que he consultado no se menciona. Confírmalo con tu consulado.",
+      },
+      {
+        q: "¿Cuánto cuesta traducir un certificado médico?",
+        a: `Un certificado de una página cuesta ${MIN_DOC_PRICE} €, IVA incluido, y se entrega en el día. Si forma parte de un expediente de visado, suele salir mejor dentro del Spain Visa Pack.`,
+      },
+    ],
+  },
+  {
+    slug: "extractos-bancarios-nominas-declaraciones-renta-visado-traduccion",
+    metaDescription:
+      "Extractos bancarios, nóminas y tax returns para un visado español: qué consulados los aceptan sin traducir y cuándo basta una traducción jurada parcial.",
+    translationOf: "bank-statements-payslips-tax-returns-spanish-visa-translation",
+    title: "Extractos bancarios, nóminas y declaraciones de la renta para un visado: ¿hay que traducirlo todo?",
+    excerpt:
+      "Los documentos económicos son los más largos del expediente y los que más encarecen la traducción. Qué consulados aceptan los extractos en inglés, qué quieren traducido de verdad y cómo funciona una traducción jurada parcial.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["extranjeria", "precios", "nomada-digital", "estados-unidos"],
+    readingTime: "7 min",
+    image: "/fotos/blog/extractos-bancarios-nominas-declaraciones-renta-visado-traduccion.webp",
+    alt: "Formularios 1040 de la declaración de la renta estadounidense junto a un móvil con la calculadora, documentos económicos de un visado español",
+    html: `
+      <p>No, no siempre hay que traducirlo todo. Depende del consulado, y la diferencia en dinero es grande: tres meses de extractos de dos cuentas pueden ser cuarenta páginas, y una declaración de la renta estadounidense completa, otras tantas. Antes de presupuestar un expediente con mucha documentación económica siempre pregunto lo mismo: en qué consulado presentas. Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y aquí explico lo que publican los consulados, a diciembre de 2026, y cómo decidir qué traducir.</p>
+
+      <h2>La regla general y sus excepciones</h2>
+      <p>La norma de partida es la misma en todas partes: los documentos extranjeros que no estén en español se presentan con traducción. Lo que cambia es que algunos consulados eximen expresamente a los extractos bancarios y a las declaraciones de impuestos, y otros no dicen nada, con lo que la regla general se les aplica.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Consulado (visado)</th><th>Extractos bancarios</th><th>Otros documentos económicos</th></tr></thead>
+        <tbody>
+          <tr><td>Washington (no lucrativo)</td><td>Últimos 3 meses de todas las cuentas. No hace falta traducirlos.</td><td>Certificado del banco y documentos de pensión o ingresos periódicos: con traducción oficial o jurada. Última declaración de impuestos: sin traducción.</td></tr>
+          <tr><td>Boston (no lucrativo)</td><td>Últimos 3 meses. No hace falta traducirlos.</td><td>Para no jubilados, declaraciones del IRS de los últimos 3 años, sin traducción.</td></tr>
+          <tr><td>Los Ángeles (no lucrativo)</td><td>Últimos 3 meses. Sin excepción publicada.</td><td>Última declaración de impuestos. Se aplica la regla general de traducción.</td></tr>
+          <tr><td>Los Ángeles (estudios)</td><td>Tres últimos extractos mensuales. No hace falta traducirlos.</td><td></td></tr>
+          <tr><td>Londres y Miami (no lucrativo)</td><td>Sin excepción publicada: regla general.</td><td>Londres pide documentos originales y sellados.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Dos advertencias sobre esta tabla. La primera: la página de Boston dice en un sitio que los extractos no necesitan traducción y en otro que todos los requisitos obligatorios, incluidos los medios económicos, deben estar traducidos. Si presentas allí, pregunta por correo y guarda la respuesta. La segunda: estas páginas se actualizan sin avisar. Mira la de tu consulado la semana en que vayas a encargar la traducción.</p>
+
+      <h2>Lo que casi siempre hay que traducir</h2>
+      <p>Aunque los extractos se libren, hay documentos económicos que el consulado sí lee, y los quiere en español:</p>
+      <ul>
+        <li>El certificado del banco. Washington pide uno con el nombre y la dirección del banco, la identificación de la cuenta, la fecha de apertura, el saldo a 31 de diciembre y el saldo medio de los últimos doce meses, y lo exige con traducción oficial o jurada. Es una página. Compensa mucho más que traducir los extractos.</li>
+        <li>La carta de la pensión o de la Seguridad Social, y cualquier documento de rentas periódicas.</li>
+        <li>El certificado de la empresa o el contrato, en el visado de teletrabajo. Washington lo pide en español o acompañado de traducción.</li>
+      </ul>
+
+      <h2>Nóminas</h2>
+      <p>Para el visado de teletrabajo de carácter internacional (el de nómada digital) hay que acreditar ingresos de al menos el 200 % del salario mínimo. El consulado de Washington publica la cuenta para 2026: con un salario mínimo de 1.221 €, son 2.442 € al mes, más 916 € por el primer familiar y 306 € por cada uno de los siguientes. Londres admite cualquier medio de prueba: contrato, extractos, nóminas.</p>
+      <p>Ninguna de las páginas que he consultado da una regla específica sobre la traducción de las nóminas, así que les corresponde la general. Lo que suelo proponer es traducir el certificado de la empresa, que recoge el puesto, la antigüedad y el salario anual, y las tres últimas nóminas. Si pides el visado ya en España, ante la Unidad de Grandes Empresas, toda la documentación en inglés va con traducción jurada; lo explico en la página del <a href="/traduccion-jurada-visado-nomada-digital">visado de nómada digital</a>.</p>
+
+      <h2>Declaraciones de la renta</h2>
+      <p>Washington pide copia de la última declaración y Boston las de los tres últimos años para quien no está jubilado; los dos dicen que no hace falta traducirlas. Los Ángeles pide la última y no publica excepción. Una declaración estadounidense completa, con sus anexos, puede pasar de treinta páginas. Antes de traducirla entera, pregunta al consulado si le basta el formulario 1040 principal. No he encontrado ninguna página oficial que lo resuelva, y por eso no te lo doy como regla.</p>
+
+      <h2>Cuándo basta una traducción parcial</h2>
+      <p>Una traducción jurada puede ser parcial: traduzco las páginas o los apartados que necesitas y lo hago constar en la certificación, con una nota que indica qué partes del documento no se han traducido. Lo que no puedo hacer es resumir, ni presentar como completa una traducción que no lo es.</p>
+      <p>Que el organismo la acepte es otra cuestión, y no hay ninguna norma publicada que lo garantice: ni las páginas de los consulados ni la orden que regula la firma de las traducciones juradas (Orden AUC/213/2025) hablan de traducciones parciales. Por eso mi criterio es este:</p>
+      <ul>
+        <li>Si el consulado dice que los extractos no se traducen, no los traduzcas.</li>
+        <li>Si no dice nada y son muchas páginas, pregunta por escrito si aceptan la traducción de las páginas de resumen (titular, número de cuenta, saldo inicial y final de cada mes) con los extractos completos adjuntos en inglés.</li>
+        <li>Si te dicen que no, o no contestan y la cita es pronto, se traduce todo. Un requerimiento cuesta más tiempo que la traducción.</li>
+      </ul>
+      <p>Un caso habitual: un matrimonio de Chicago con tres cuentas y una cartera de inversión, 62 páginas de extractos en total. Su consulado confirmó por correo que bastaba con el certificado del banco traducido y los extractos en inglés. Acabaron traduciendo cuatro páginas.</p>
+
+      <h2>Cuánto cuesta lo que sí hay que traducir</h2>
+      <p>Un certificado de empresa o una nómina tienen precio fijo: ${eur("certificado-empresa")}. Los extractos y las declaraciones van por página, a ${PRICE_PER_PAGE} €. Cuando el conjunto pasa de diez páginas lo presupuesto como expediente completo, que sale mejor: nunca más de ${FILE_MID_CAP} € hasta ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}. Los ejemplos están en <a href="/traduccion-jurada-expediente-completo-visado">expediente completo de visado</a> y el resto de tarifas, en <a href="/precios">precios</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20tengo%20extractos%20y%20documentos%20econ%C3%B3micos%20para%20un%20visado%20y%20no%20s%C3%A9%20qu%C3%A9%20hay%20que%20traducir">Mándame los documentos por WhatsApp</a> y dime el consulado. Te digo qué traduciría y qué no, con el precio cerrado de cada opción, antes de que decidas. También puedes subirlos en <a href="/documentos">la página de documentos</a>.</p>
+    `,
+    faq: [
+      {
+        q: "¿Hay que traducir los extractos bancarios para el visado no lucrativo?",
+        a: "Depende del consulado. Washington y Boston publican que los extractos de los últimos tres meses no necesitan traducción. Los Ángeles, Londres y Miami no publican esa excepción para el no lucrativo, así que se aplica la regla general de traducir lo que no está en español.",
+      },
+      {
+        q: "¿Cuántos meses de extractos piden?",
+        a: "Tres meses en todos los consulados que indican una cifra (Washington, Boston y Los Ángeles). Washington los pide de todas las cuentas.",
+      },
+      {
+        q: "¿Existe la traducción jurada parcial?",
+        a: "Sí. Traduzco solo las páginas o apartados que necesitas y la certificación indica que la traducción es parcial y qué se ha omitido. Si el organismo la acepta depende de él: conviene confirmarlo por escrito antes.",
+      },
+      {
+        q: "¿Tengo que traducir mi tax return completo?",
+        a: "Washington y Boston indican que las declaraciones de impuestos no necesitan traducción. Si tu consulado no dice nada, pregunta si le basta el formulario principal antes de traducir todos los anexos.",
+      },
+      {
+        q: "¿Cuánto cuesta traducir extractos bancarios?",
+        a: `${PRICE_PER_PAGE} € por página como documento suelto. Dentro de un expediente completo de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas, ${FILE_PER_PAGE} € por página; de ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas, precio cerrado que nunca pasa de ${FILE_MID_CAP} €.`,
+      },
+    ],
+  },
+  {
+    slug: "partida-nacimiento-literal-o-extracto-cual-pedir",
+    metaDescription:
+      "Partida de nacimiento literal o en extracto: diferencias, cuál pedir para España, USCIS, Reino Unido e Irlanda y cómo se traduce cada una.",
+    translationOf: "spanish-birth-certificate-literal-or-extract-which-one",
+    title: "Partida de nacimiento literal o en extracto: cuál pedir para España y para USCIS",
+    excerpt:
+      "El Registro Civil expide dos tipos de certificado de nacimiento y no sirven igual para todo. Qué dice cada uno, cuál piden fuera y cuál conviene traducir.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["certificados", "estados-unidos", "reino-unido", "consejos"],
+    readingTime: "7 min",
+    image: "/fotos/blog/partida-nacimiento-literal-o-extracto-cual-pedir.webp",
+    alt: "Pies de un recién nacido envueltos en una manta blanca, imagen para la guía sobre la partida de nacimiento literal o en extracto",
+    html: `
+      <p>Pide el literal. Si solo vas a leer una línea de este artículo, que sea esa. El extracto vale para algunos trámites, pero el literal vale para todos, se pide igual y traducirlo cuesta lo mismo. Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y traduzco partidas de nacimiento casi todas las semanas, en los dos sentidos: españolas que van a Estados Unidos, Reino Unido o Irlanda, y extranjeras que vienen a un registro o a una oficina de Extranjería en España.</p>
+
+      <h2>Qué diferencia hay</h2>
+      <p>El Ministerio de Justicia lo define así: el certificado literal es una copia literal de la inscripción de nacimiento, con todos los datos de identidad y del hecho del nacimiento. El certificado en extracto es un resumen de esa información.</p>
+      <p>El extracto, a su vez, puede ser de tres clases. El ordinario se expide en castellano. El bilingüe se expide en castellano y en la lengua cooficial de la comunidad autónoma. El internacional o plurilingüe se expide en el idioma oficial de los países que ratificaron el Convenio de Viena de 8 de septiembre de 1976.</p>
+      <p>Lo que hace distinto al literal son las notas marginales. Si te cambiaste el orden de los apellidos, si hubo una adopción o una rectificación, todo eso consta al margen de la inscripción, y el literal lo reproduce. Un resumen puede no recogerlo.</p>
+
+      <h2>Cómo se pide</h2>
+      <p>Los dos se piden igual: por internet en la sede electrónica del Ministerio de Justicia, en persona en el Registro Civil o por correo. Al pedirlo eliges el tipo. El certificado electrónico, con código seguro de verificación, solo está disponible cuando la inscripción es posterior a 1950 y el registro está informatizado; si no, te lo envían por correo y tarda más. Ese PDF con código de verificación lo puedo traducir directamente, sin esperar ningún papel.</p>
+
+      <h2>Para Estados Unidos y USCIS</h2>
+      <p>El Departamento de Estado, en su ficha de documentos civiles de España, dice que hay dos tipos de certificado de nacimiento del Registro Civil, el extracto y el literal, y que los dos son válidos porque los dos contienen la información exigida. No he encontrado en USCIS ninguna instrucción que exija uno u otro. Lo que sí exige es la traducción: cada certificado de nacimiento extranjero debe ir con una traducción certificada al inglés, y la norma (8 CFR 103.2(b)(3)) pide que sea completa, que el traductor certifique que es exacta y que declare su competencia en los dos idiomas.</p>
+      <p>Entonces, ¿por qué recomiendo el literal si el extracto vale? Porque la traducción tiene que ser completa en los dos casos y, si después te piden acreditar un cambio de apellidos o la filiación con más detalle, el literal ya lo trae. Un caso habitual: una clienta de Valencia casada con un estadounidense tenía en casa un extracto de 2011. El abogado de inmigración prefirió el literal porque ella había invertido el orden de sus apellidos y solo constaba en la nota marginal. Lo pidió por la sede electrónica y traduje ese.</p>
+      <p>La traducción para USCIS lleva su propia certificación en inglés, que no es exactamente la fórmula de la traducción jurada española. Lo explico en <a href="/traduccion-certificada-uscis">traducción certificada para USCIS</a> y en el artículo sobre <a href="/blog/traduccion-jurada-o-certificada-uscis-espana">traducción jurada o certificada</a>.</p>
+
+      <h2>Para Reino Unido e Irlanda</h2>
+      <p>En Reino Unido existen dos certificados propios: el corto, que solo lleva los datos del bebé, y el completo, que incluye los de los padres. Para un pasaporte británico, la oficina de pasaportes pide el completo. Si presentas una partida española en un trámite británico de nacionalidad o de pasaporte, el equivalente es el literal.</p>
+      <p>Ni Reino Unido, ni Irlanda, ni Estados Unidos son parte del convenio de los certificados plurilingües, así que yo no contaría con ese formato para ninguno de los tres. Irlanda tiene una ventaja distinta: como Estado miembro de la UE aplica el Reglamento 2016/1191, que suprime la apostilla para los certificados de nacimiento entre países de la Unión. Si vas a Irlanda, mira también la página de <a href="/traduccion-jurada-irlanda">traducción jurada para Irlanda</a>.</p>
+
+      <h2>Cuando el certificado es extranjero y el trámite es en España</h2>
+      <p>La pregunta se repite al revés. Estados Unidos y Reino Unido también tienen versiones cortas y largas, y para España conviene siempre la larga. En una reagrupación familiar o en una nacionalidad lo que la Administración necesita ver es la filiación, y en el certificado corto británico los padres no aparecen.</p>
+      <p>El resto de requisitos son los de cualquier documento extranjero. Para la nacionalidad por residencia, el Ministerio de Justicia pide la certificación de nacimiento "debidamente traducida y legalizada", que en países del Convenio de La Haya quiere decir con apostilla. En los visados, los consulados de Los Ángeles y Miami piden que los certificados civiles de los familiares se hayan expedido en los últimos seis meses. Explico la apostilla en <a href="/blog/que-es-la-apostilla-de-la-haya">qué es la apostilla de La Haya</a>.</p>
+
+      <h2>Cuánto cuesta traducirla</h2>
+      <p>Lo mismo en los dos casos: ${eur("partida-nacimiento")}, precio fijo por el documento completo con su apostilla, hasta ${FIXED_PRICE_MAX_PAGES} páginas. Una partida literal moderna ocupa una o dos. Las antiguas manuscritas, de libro, a veces son más largas o cuesta leerlas, y esas las miro antes de dar precio. Tienes el detalle en la ficha de <a href="/traduccion-jurada-partida-nacimiento">traducción jurada de partida de nacimiento</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20necesito%20traducir%20una%20partida%20de%20nacimiento">Envíame la partida por WhatsApp</a>, o una foto si todavía no tienes el PDF, y te confirmo si es la que te sirve antes de traducir nada. También puedes subirla en <a href="/documentos">la página de documentos</a>.</p>
+    `,
+    faq: [
+      {
+        q: "¿USCIS acepta la partida de nacimiento española en extracto?",
+        a: "Según la ficha de documentos civiles de España del Departamento de Estado, tanto el extracto como el literal son válidos. Aun así recomiendo el literal, porque recoge las notas marginales (cambios de apellidos, rectificaciones) y evita tener que pedir otro certificado más adelante.",
+      },
+      {
+        q: "¿El certificado plurilingüe me ahorra la traducción?",
+        a: "Está pensado para los países que ratificaron el Convenio de Viena de 1976. Estados Unidos, Reino Unido e Irlanda no son parte, así que para esos destinos pide el literal y tradúcelo.",
+      },
+      {
+        q: "¿Puedo traducir el certificado electrónico con CSV?",
+        a: "Sí. El PDF de la sede electrónica con código seguro de verificación es un certificado válido y lo traduzco a partir de ese archivo.",
+      },
+      {
+        q: "¿Cuánto cuesta la traducción jurada de una partida de nacimiento?",
+        a: `${eur("partida-nacimiento")}, sea literal o en extracto, con la apostilla incluida si la lleva, hasta ${FIXED_PRICE_MAX_PAGES} páginas.`,
+      },
+      {
+        q: "Mi partida es antigua y manuscrita. ¿Sirve?",
+        a: "Para traducirla, sí, siempre que se lea. Lo que puede exigir el organismo es que el certificado sea reciente: los consulados de Los Ángeles y Miami, por ejemplo, piden certificados civiles expedidos en los últimos seis meses.",
+      },
+    ],
+  },
+  {
+    slug: "apostilla-estados-unidos-secretary-of-state-departamento-de-estado",
+    metaDescription:
+      "Apostilla en Estados Unidos: qué documentos apostilla el Secretary of State de cada estado y cuáles el Departamento de Estado, con tasas y plazos.",
+    translationOf: "us-apostille-secretary-of-state-or-department-of-state",
+    title: "Apostilla en Estados Unidos: Secretary of State o Departamento de Estado según el documento",
+    excerpt:
+      "En Estados Unidos no hay una única oficina de apostillas. Depende de quién firmó el documento. Cómo saber adónde enviar cada papel, qué cuesta y qué errores retrasan un expediente.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["apostilla", "estados-unidos", "extranjeria"],
+    readingTime: "7 min",
+    image: "/fotos/blog/apostilla-estados-unidos-secretary-of-state-departamento-de-estado.webp",
+    alt: "Vista aérea del capitolio del estado de Washington en Olympia, sede de un Secretary of State que apostilla documentos estatales",
+    html: `
+      <p>La apostilla la pone la autoridad de quien firmó el documento. Con eso se resuelve casi todo: un documento firmado por un funcionario federal se apostilla en el Departamento de Estado, en Washington, y uno expedido por un estado, en ese estado. Enviarlo a la oficina equivocada es el error que más veo en expedientes que vienen de Estados Unidos, y cuesta semanas. Soy Elena Peñaranda, traductora jurada de inglés nº 7310. Traduzco cada semana documentos estadounidenses con apostilla y he visto bastantes devueltos por este motivo.</p>
+
+      <h2>Qué va al Departamento de Estado</h2>
+      <p>La Office of Authentications del Departamento de Estado apostilla documentos firmados por un funcionario federal, un cónsul estadounidense o un notario militar. Su página pone estos ejemplos:</p>
+      <ul>
+        <li>el certificado de antecedentes del FBI y los documentos de tribunales federales (Departamento de Justicia);</li>
+        <li>el certificado de naturalización (Seguridad Nacional);</li>
+        <li>el certificado de residencia fiscal del IRS;</li>
+        <li>documentos de la Seguridad Social, de la oficina de personal federal o de la oficina de patentes.</li>
+      </ul>
+      <p>Se pide con el formulario DS-4194 y cuesta 20 dólares por documento. Los plazos que publica: unas cinco semanas por correo desde que lo reciben, o siete días hábiles si lo entregas en persona en su oficina de Washington (600 19th Street NW), de lunes a jueves entre las 7:30 y las 9:00. Hay una vía de emergencia en el día para casos muy concretos. Una advertencia que repiten: no lleves el documento federal a un notario. Tiene que llegar con la firma original del organismo.</p>
+      <p>Para un visado español, el documento federal de casi todos los expedientes es el del FBI. Explico el orden completo en <a href="/blog/antecedentes-penales-fbi-visado-espana-apostilla-traduccion">antecedentes del FBI para un visado</a>.</p>
+
+      <h2>Qué va al estado</h2>
+      <p>Todo lo que expide un estado o un condado: partidas de nacimiento, certificados de matrimonio y de defunción, sentencias de divorcio de tribunales estatales, títulos y expedientes académicos legalizados ante notario, poderes y declaraciones juradas. El consulado de España en Miami lo resume igual: los documentos federales, en el Departamento de Estado; los estatales, en la Secretaría de Estado del estado que los emitió.</p>
+      <p>Cuenta el lugar donde se expidió el documento, no donde vives ahora. Si te casaste en Nevada y después te mudaste a Oregón, el certificado de matrimonio va a Nevada. Una familia que ha vivido en tres estados puede acabar tratando con tres oficinas, cada una con su formulario, su tasa y su dirección postal.</p>
+      <p>En la mayoría de estados la oficina es el Secretary of State. Hay excepciones que constan en el listado de autoridades de la Conferencia de La Haya: en Alaska, Hawái y Utah apostilla el Lieutenant Governor; en Georgia, la autoridad de los secretarios judiciales (GSCCCA); en Nueva Jersey, la División de Hacienda. En Washington D. C. se ocupa la oficina de notarios y autenticaciones del distrito.</p>
+      <p>Las tasas son bajas. Estas son las que publican cinco oficinas, a diciembre de 2026:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Oficina</th><th>Tasa por apostilla</th></tr></thead>
+        <tbody>
+          <tr><td>California</td><td>20 $ (más 6 $ de gestión si vas en persona)</td></tr>
+          <tr><td>Texas</td><td>15 $</td></tr>
+          <tr><td>Washington D. C.</td><td>15 $</td></tr>
+          <tr><td>Nueva York</td><td>10 $</td></tr>
+          <tr><td>Florida</td><td>10 $ (20 $ si el documento lo certifica un tribunal)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>El paso previo que nadie espera</h2>
+      <p>Algunos estados no apostillan directamente la firma de un registrador local. Antes hay que pasar por el condado.</p>
+      <p>En California, una partida de nacimiento o de defunción firmada por el responsable de salud del condado o por el registrador local necesita primero la certificación del secretario del condado. En Nueva York ocurre lo mismo con los certificados expedidos por registros locales. Los de la ciudad de Nueva York son el caso más enrevesado: la partida de nacimiento o de defunción se pide con una carta de ejemplificación y pasa por el secretario del condado de Nueva York antes de ir al Departamento de Estado del estado.</p>
+      <p>Un caso habitual: una clienta nacida en Brooklyn envió su partida directamente a Albany. Se la devolvieron tres semanas después porque le faltaban los dos pasos anteriores. Con la cita del consulado ya fijada, tuvo que pedir un certificado nuevo y empezar otra vez.</p>
+
+      <h2>Documentos firmados ante notario</h2>
+      <p>La copia de un título, una declaración jurada o un poder se apostillan en el estado donde el notario tiene su nombramiento, que no siempre coincide con el estado donde vives. La oficina de Washington D. C. lo advierte expresamente: los documentos notarizados van al estado del notario. En Nueva York, además, la firma del notario la certifica antes el secretario del condado.</p>
+
+      <h2>Lo que España espera recibir</h2>
+      <p>Como Estados Unidos y España son parte del Convenio de La Haya, la apostilla sustituye a la legalización consular: no hace falta ningún sello más. El consulado de Miami añade dos precisiones. La apostilla no caduca por sí misma, pero sigue la validez del documento que acompaña, de modo que un certificado del FBI de hace ocho meses está caducado para un visado aunque su apostilla sea perfecta. Y una fotocopia apostillada no sustituye al original.</p>
+      <p>Después va la traducción jurada, siempre en este orden: primero la apostilla, luego la traducción, porque traduzco el documento con su apostilla y las dos cosas quedan en el mismo PDF firmado. Los consulados de Washington, Miami y Boston lo dicen con una frase que conviene recordar: la traducción no necesita apostilla y la apostilla no necesita traducción aparte. La traducción de un traductor jurado nombrado por el Ministerio de Asuntos Exteriores es válida en España sin más trámites.</p>
+      <p>Si aún no sabes bien qué es una apostilla, empieza por <a href="/blog/que-es-la-apostilla-de-la-haya">qué es la apostilla de La Haya</a>. Si ya la tienes, en <a href="/traduccion-jurada-estados-unidos">traducción jurada de documentos de Estados Unidos</a> están los documentos que más traduzco y sus precios; una partida de nacimiento con su apostilla, por ejemplo, son ${eur("partida-nacimiento")}.</p>
+      <p><a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20tengo%20documentos%20de%20Estados%20Unidos%20con%20apostilla%20para%20traducir">Envíame los documentos por WhatsApp</a> cuando tengas las apostillas, o antes si quieres que te diga a qué oficina va cada uno. El presupuesto llega cerrado en menos de dos horas. También puedes subirlos en <a href="/documentos">la página de documentos</a>.</p>
+    `,
+    faq: [
+      {
+        q: "¿Quién apostilla el certificado de antecedentes del FBI?",
+        a: "El Departamento de Estado, en Washington, porque es un documento federal. Se solicita con el formulario DS-4194 y cuesta 20 dólares por documento. Un Secretary of State estatal no puede apostillarlo.",
+      },
+      {
+        q: "¿Dónde apostillo una partida de nacimiento de Estados Unidos?",
+        a: "En el estado que la expidió, normalmente en la oficina del Secretary of State. En California y Nueva York puede hacer falta antes la certificación del secretario del condado.",
+      },
+      {
+        q: "¿Cuánto tarda la apostilla del Departamento de Estado?",
+        a: "Su página indica unas cinco semanas por correo desde la recepción y siete días hábiles con entrega en persona en Washington. Conviene comprobar los plazos actuales antes de enviar nada.",
+      },
+      {
+        q: "¿La apostilla caduca?",
+        a: "No tiene fecha de caducidad propia, pero sigue la validez del documento. Si el consulado pide un certificado de antecedentes de menos de seis meses, cuenta la fecha del certificado.",
+      },
+      {
+        q: "¿Hay que traducir la apostilla?",
+        a: "Se traduce junto con el documento, dentro de la misma traducción jurada. No hace falta una traducción separada, y la traducción no lleva apostilla.",
+      },
+    ],
+  },
+  {
+    slug: "reagrupacion-familiar-tarjeta-familiar-ciudadano-ue-documentos-traducir",
+    metaDescription:
+      "Reagrupación familiar, familiares de españoles y tarjeta de familiar de ciudadano de la UE: qué documentos extranjeros hay que traducir y apostillar.",
+    translationOf: "family-reunification-eu-family-card-spain-documents-translation",
+    title: "Reagrupación familiar y tarjeta de familiar de ciudadano de la UE: qué documentos extranjeros hay que traducir",
+    excerpt:
+      "Tres procedimientos distintos para traer o regularizar a tu familia en España, y un requisito común: probar el parentesco con documentos extranjeros apostillados y traducidos. Qué pide cada uno.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["extranjeria", "certificados", "apostilla"],
+    readingTime: "8 min",
+    image: "/fotos/blog/reagrupacion-familiar-tarjeta-familiar-ciudadano-ue-documentos-traducir.webp",
+    alt: "Dos adultos y un niño caminan de espaldas por una pista de montaña, imagen para la guía de documentos de reagrupación familiar en España",
+    html: `
+      <p>En los tres procedimientos de familia de Extranjería lo que se traduce es, sobre todo, la prueba del parentesco: certificados de matrimonio, de nacimiento y, a veces, de antecedentes penales y médicos. Lo que cambia de uno a otro es quién es el familiar que ya está en España. De eso depende el formulario, la oficina y la lista de papeles. Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y este artículo ordena lo que publican el Ministerio de Inclusión y los consulados, a diciembre de 2026, sobre los documentos en inglés que acaban pasando por mis manos.</p>
+
+      <h2>Primero, saber cuál de los tres es el tuyo</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Quién vive ya en España</th><th>Procedimiento</th><th>Formulario</th></tr></thead>
+        <tbody>
+          <tr><td>Un extranjero no comunitario con residencia</td><td>Reagrupación familiar (Real Decreto 1155/2024, arts. 65 a 68)</td><td>EX-02</td></tr>
+          <tr><td>Un español</td><td>Residencia de familiares de personas con nacionalidad española (arts. 93 a 98)</td><td>EX-24</td></tr>
+          <tr><td>Un ciudadano de la UE, del EEE o de Suiza</td><td>Tarjeta de residencia de familiar de ciudadano de la Unión (Real Decreto 240/2007)</td><td>EX-19</td></tr>
+        </tbody>
+      </table></div>
+      <p>Un matiz que confunde a muchas parejas: el familiar de un español usa el EX-19 solo si ese español ha ejercido antes la libre circulación, es decir, si ha vivido en otro país de la Unión. Si no, le corresponde el EX-24.</p>
+
+      <h2>Reagrupación familiar</h2>
+      <p>Tiene dos fases. El residente presenta la solicitud en la Oficina de Extranjería de su provincia y, una vez concedida, el familiar pide el visado en el consulado en el plazo de dos meses. En el visado se aportan, según la hoja informativa del Ministerio, los originales que acreditan el vínculo familiar, un certificado de antecedentes penales de los países donde haya residido en los últimos cinco años (si es mayor de edad penal) y un certificado médico.</p>
+      <p>El consulado de Londres detalla qué entiende por prueba del vínculo: certificado de matrimonio, prueba del divorcio si hubo un matrimonio anterior, certificado de pareja registrada y partidas de nacimiento de los hijos.</p>
+
+      <h2>Familiares de españoles</h2>
+      <p>Es la figura nueva del reglamento de 2024. Cubre al cónyuge o pareja registrada, a la pareja estable no registrada que pueda acreditar al menos doce meses de convivencia y a los hijos menores de 26 años, entre otros. La autorización dura cinco años y el trámite es gratuito. Si el familiar está fuera de España pide un visado, y el consulado de Londres exige para él un certificado de antecedentes penales de los últimos seis meses (el de ACRO, en el caso británico) y un certificado médico de menos de tres meses.</p>
+
+      <h2>Tarjeta de familiar de ciudadano de la Unión</h2>
+      <p>Se pide ya en España, en la Oficina de Extranjería o en la comisaría de policía, dentro de los tres meses siguientes a la entrada. La documentación gira en torno al vínculo: el certificado de matrimonio o de pareja registrada, las partidas de nacimiento y, para los hijos mayores de 21 años y los ascendientes, la prueba de que viven a cargo del ciudadano de la Unión.</p>
+
+      <h2>La regla de traducción, con sus palabras</h2>
+      <p>Las hojas informativas del Ministerio de Inclusión repiten la misma fórmula. Los documentos de otros países deben estar traducidos al castellano o a la lengua cooficial del territorio donde se presente la solicitud, y legalizados o apostillados salvo que un convenio los exima. Sobre quién traduce, la hoja de reagrupación dice "traductor jurado", y la del régimen comunitario precisa que valen las traducciones de un traductor-intérprete jurado nombrado por el Ministerio de Asuntos Exteriores o las hechas o asumidas por un consulado. Una traducción hecha por un traductor no jurado, o por un servicio de traducción certificada extranjero, no entra en esa lista.</p>
+      <p>Para documentos de Estados Unidos o de Reino Unido hace falta la apostilla de La Haya. Para los de otro Estado miembro de la UE, no: el Reglamento (UE) 2016/1191 suprimió la apostilla en los certificados de nacimiento, matrimonio y defunción entre países de la Unión y creó unos impresos multilingües que los acompañan. Irlanda entra en ese grupo. Reino Unido, desde el Brexit, no.</p>
+
+      <h2>Qué suelo traducir en estos expedientes</h2>
+      <ul>
+        <li>Certificado de matrimonio, con su apostilla. Es el documento central cuando se reagrupa al cónyuge.</li>
+        <li>Partidas de nacimiento de los hijos, en versión completa, porque lo que se prueba es la filiación. Lo explico en <a href="/blog/partida-nacimiento-literal-o-extracto-cual-pedir">partida literal o extracto</a>.</li>
+        <li>Sentencia de divorcio o certificado de defunción del cónyuge anterior, si hubo otro matrimonio.</li>
+        <li>Certificado de antecedentes penales. El del FBI tiene su propio recorrido, que cuento en <a href="/blog/antecedentes-penales-fbi-visado-espana-apostilla-traduccion">este artículo</a>.</li>
+        <li>Certificado médico, cuando lo pide el visado.</li>
+        <li>Pruebas de dependencia económica de hijos mayores o de padres: transferencias, certificados de ingresos.</li>
+      </ul>
+      <p>Un caso habitual: una enfermera estadounidense con residencia en Madrid reagrupa a su marido y a dos hijos. Certificado de matrimonio de Ohio, dos partidas de nacimiento y el certificado del FBI del marido, todo apostillado. Son cuatro documentos de una o dos páginas, a ${eur("certificado-matrimonio")} cada uno: ${4 * priceOf("certificado-matrimonio")} € en total.</p>
+
+      <h2>Lo que no he podido confirmar</h2>
+      <p>Las hojas informativas no fijan una antigüedad máxima para los certificados de matrimonio y de nacimiento en estos tres procedimientos. Algunas oficinas la aplican en la práctica y algunos consulados la publican para otros visados, así que pregunta en la tuya antes de pedir los certificados. Si te contestan por escrito, mejor.</p>
+
+      <h2>Precios y plazos</h2>
+      <p>Un certificado de matrimonio o una partida de nacimiento con su apostilla cuestan ${eur("certificado-matrimonio")} cada uno, y el de antecedentes penales, ${eur("antecedentes-penales")}. Si el expediente tiene muchas páginas, lo presupuesto como <a href="/traduccion-jurada-expediente-completo-visado">expediente completo</a>. Las traducciones de hasta ${SAME_DAY_MAX_PAGES} páginas las entrego el mismo día si me llegan antes de las ${SAME_DAY_CUTOFF.es}. Hay más contexto sobre estos trámites en <a href="/blog/traduccion-jurada-tramites-extranjeria">traducción jurada para trámites de extranjería</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20estoy%20preparando%20un%20expediente%20de%20familia%20para%20Extranjer%C3%ADa%20y%20necesito%20traducir%20documentos">Escríbeme por WhatsApp</a> con los documentos y el procedimiento que vas a pedir. Te digo cuáles necesitan traducción y te paso un precio cerrado. También puedes subirlos en <a href="/documentos">la página de documentos</a>.</p>
+    `,
+    faq: [
+      {
+        q: "¿Qué documentos hay que traducir para la reagrupación familiar?",
+        a: "Los que prueban el parentesco (certificado de matrimonio, partidas de nacimiento, sentencia de divorcio si hubo matrimonio anterior) y, en la fase de visado, el certificado de antecedentes penales y el certificado médico, cuando no estén en castellano.",
+      },
+      {
+        q: "¿Vale una traducción certificada hecha en Estados Unidos o Reino Unido?",
+        a: "Las hojas informativas del Ministerio de Inclusión admiten la traducción de un traductor-intérprete jurado nombrado por el Ministerio de Asuntos Exteriores o la realizada o asumida por un consulado. Una traducción certificada extranjera no está en esa lista.",
+      },
+      {
+        q: "¿Mi certificado de matrimonio necesita apostilla?",
+        a: "Si es de un país del Convenio de La Haya que no pertenece a la UE, como Estados Unidos o Reino Unido, sí. Entre Estados miembros de la UE, el Reglamento 2016/1191 la suprime para los certificados de matrimonio, nacimiento y defunción.",
+      },
+      {
+        q: "Soy española y mi marido es estadounidense. ¿EX-19 o EX-24?",
+        a: "El EX-24, salvo que hayas ejercido la libre circulación viviendo en otro país de la UE. En ese caso se aplica el régimen comunitario y el EX-19.",
+      },
+      {
+        q: "¿Cuánto cuesta traducir los documentos de una familia?",
+        a: `Un certificado de matrimonio, una partida de nacimiento o un certificado de antecedentes penales, ${eur("certificado-matrimonio")} cada uno, con su apostilla, hasta ${FIXED_PRICE_MAX_PAGES} páginas. Los expedientes de más de diez páginas tienen precio de expediente completo.`,
+      },
+    ],
+  },
+  {
+    slug: "herencias-internacionales-testamentos-certificados-defuncion-traduccion-jurada",
+    metaDescription:
+      "Herencias con bienes o herederos en el extranjero: qué testamentos, certificados de defunción y declaraciones de herederos necesitan traducción jurada.",
+    translationOf: "cross-border-inheritance-spain-wills-death-certificates-translation",
+    title: "Herencias con bienes o herederos en el extranjero: testamentos, certificados de defunción y declaraciones de herederos",
+    excerpt:
+      "Cuando el fallecido, los herederos o los bienes están en países distintos, la herencia se tramita con documentos de dos sistemas jurídicos. Cuáles hay que traducir, en qué sentido y con qué formalidades.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["certificados", "apostilla", "reino-unido", "estados-unidos"],
+    readingTime: "8 min",
+    image: "/fotos/blog/herencias-internacionales-testamentos-certificados-defuncion-traduccion-jurada.webp",
+    alt: "Antiguo libro de registro encuadernado con una pluma encima, imagen para la guía de traducción jurada de testamentos y documentos de herencia",
+    html: `
+      <p>En una herencia internacional se traduce en los dos sentidos. Si el fallecido era extranjero y dejó un piso o una cuenta en España, el notario español necesita en castellano el certificado de defunción y el título sucesorio de su país. Si era español y dejó bienes o herederos fuera, son el testamento y la declaración de herederos españoles los que viajan en inglés. Soy Elena Peñaranda, traductora jurada de inglés nº 7310. De los encargos que recibo, estos son los que llegan en peor momento para el cliente, así que procuro que al menos el papeleo esté claro.</p>
+
+      <h2>Los documentos españoles de toda herencia</h2>
+      <p>Antes de repartir nada, en España se piden dos certificados al Ministerio de Justicia. El de actos de última voluntad dice si la persona otorgó testamento y ante qué notario. El de contratos de seguros de cobertura de fallecimiento dice si tenía seguros de vida. Los puede pedir cualquier persona interesada, con el modelo 790 y una tasa de 3,86 € cada uno, pero no antes de quince días hábiles desde el fallecimiento.</p>
+      <p>Aquí aparece la primera traducción. Si la persona murió fuera de España, el Ministerio pide el certificado de defunción extranjero "debidamente legalizado y traducido". En la práctica: un <em>death certificate</em> británico o estadounidense, con su apostilla y su traducción jurada.</p>
+      <p>Si no hay testamento, los herederos se determinan con una declaración de herederos abintestato, que se tramita ante notario con el certificado de defunción, el de últimas voluntades, el libro de familia y dos testigos.</p>
+
+      <h2>Qué ley se aplica</h2>
+      <p>Desde el 17 de agosto de 2015 rige el Reglamento (UE) 650/2012. Su regla general es que la herencia se rige por la ley del país donde el fallecido tenía su residencia habitual. La excepción: cualquier persona puede elegir en vida la ley de su nacionalidad, y tiene que hacerlo de forma expresa en un testamento u otra disposición por causa de muerte. Por eso los testamentos de británicos residentes en España suelen incluir una cláusula de elección de ley, y esa cláusula hay que traducirla con cuidado.</p>
+      <p>El reglamento creó también el certificado sucesorio europeo, que acredita a herederos y albaceas en los demás Estados miembros. Dinamarca e Irlanda quedaron fuera y Reino Unido no participó, de modo que para bienes en Irlanda o en Reino Unido no sirve. Tampoco regula los impuestos.</p>
+
+      <h2>Fallecido extranjero con bienes en España</h2>
+      <p>Lo que suelo traducir al castellano para la notaría, el banco o el Registro de la Propiedad:</p>
+      <ul>
+        <li>el certificado de defunción;</li>
+        <li>el testamento extranjero, si lo hay;</li>
+        <li>el documento que en su país acredita quién administra o recibe la herencia. En Inglaterra y Gales es el <em>grant of probate</em> si hay testamento y las <em>letters of administration</em> si no lo hay. En Estados Unidos lo expide un tribunal de sucesiones (<em>probate court</em>);</li>
+        <li>a veces, certificados de matrimonio o de nacimiento que prueban el parentesco de los herederos.</li>
+      </ul>
+      <p>No he encontrado una página oficial que enumere los requisitos de cada uno de estos documentos. Se les aplica la regla general de cualquier documento público extranjero que se presenta en España: apostilla del país de origen y traducción al castellano. Qué documentos exactos quiere ver lo decide el notario que lleva la herencia, y conviene preguntárselo antes de pedir copias y apostillas, porque varía según el caso.</p>
+      <p>Un caso habitual: dos hermanos de Leeds heredan de su madre un apartamento en la Costa Blanca. La notaría les pidió el certificado de defunción, el testamento inglés y el <em>grant of probate</em>, los tres con apostilla. Eran catorce páginas, que entran en el tramo de expediente con precio cerrado.</p>
+
+      <h2>Fallecido español con bienes o herederos fuera</h2>
+      <p>En sentido contrario traduzco al inglés el certificado de defunción, el de últimas voluntades, la copia autorizada del testamento, el acta de declaración de herederos y, cuando ya se ha firmado, la escritura de aceptación y adjudicación de herencia. Los documentos notariales los apostilla el colegio notarial, y los certificados del Registro Civil o del Ministerio siguen su propia vía de apostilla. Lo explico en <a href="/blog/escrituras-poderes-notariales-espanoles-eeuu-reino-unido">escrituras y poderes españoles para Estados Unidos o Reino Unido</a>.</p>
+      <p>Para Reino Unido tengo un dato concreto: los formularios de <em>probate</em> publicados en GOV.UK indican que un certificado de defunción extranjero debe presentarse traducido, y el de solicitud con testamento (PA1P) habla de una traducción oficial. La traducción jurada lleva mi certificación, mi firma y mi sello, y si el despacho británico necesita una fórmula adicional en inglés, la añado.</p>
+
+      <h2>Los plazos que aprietan</h2>
+      <p>El impuesto no espera a que terminen las traducciones. Para los no residentes, la Agencia Tributaria fija el plazo del modelo 650 en seis meses desde el fallecimiento. Si la herencia tributa en una comunidad autónoma, consulta su plazo con tu gestor o tu abogado. Con apostillas extranjeras de por medio, seis meses pasan rápido. Yo empezaría por pedir los certificados y las apostillas la misma semana en que la notaría te confirme la lista.</p>
+
+      <h2>Cuánto cuesta</h2>
+      <p>Un certificado de defunción con su apostilla ocupa una o dos páginas y cuesta el mínimo por documento, ${MIN_DOC_PRICE} €. Los testamentos, los <em>grants</em> y las escrituras van por página, a ${PRICE_PER_PAGE} €, y cuando el conjunto pasa de diez páginas aplico el precio de expediente completo: nunca más de ${FILE_MID_CAP} € hasta ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}. Tienes más detalle en la ficha de <a href="/traduccion-jurada-testamento-herencia">testamentos y documentos de herencia</a> y en <a href="/precios">precios</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20necesito%20traducir%20documentos%20de%20una%20herencia">Envíame los documentos por WhatsApp</a>, o reenvíame la lista que te ha dado la notaría, y te digo el precio cerrado y el plazo. También puedes subirlos en <a href="/documentos">la página de documentos</a>.</p>
+    `,
+    faq: [
+      {
+        q: "¿Hay que traducir un certificado de defunción extranjero para una herencia en España?",
+        a: "Sí. Para pedir el certificado de actos de última voluntad, el Ministerio de Justicia exige el certificado de defunción extranjero debidamente legalizado y traducido, y la notaría lo pedirá igual.",
+      },
+      {
+        q: "¿Sirve en España un testamento otorgado en Reino Unido o Estados Unidos?",
+        a: "El Reglamento (UE) 650/2012 permite que la herencia se rija por la ley de la nacionalidad si el testador la eligió expresamente. Para usarlo ante un notario español, el testamento y el documento sucesorio de su país se presentan con apostilla y traducción jurada. Qué documentos concretos hacen falta lo decide el notario.",
+      },
+      {
+        q: "¿El certificado sucesorio europeo vale en Reino Unido o en Irlanda?",
+        a: "No. Irlanda y Dinamarca quedaron fuera del reglamento y Reino Unido no participó. Para bienes en esos países hay que seguir su procedimiento propio, con los documentos españoles traducidos.",
+      },
+      {
+        q: "¿Cuánto tiempo hay para presentar el impuesto de sucesiones?",
+        a: "Para no residentes, la Agencia Tributaria fija seis meses desde el fallecimiento para el modelo 650. Consulta con tu asesor el plazo de tu caso.",
+      },
+      {
+        q: "¿Cuánto cuesta traducir los documentos de una herencia?",
+        a: `Un certificado de defunción, ${MIN_DOC_PRICE} €. Testamentos y escrituras, ${PRICE_PER_PAGE} € por página, con precio de expediente completo a partir de ${FILE_MID_MIN_PAGES} páginas (máximo ${FILE_MID_CAP} € hasta ${FILE_MID_MAX_PAGES} páginas).`,
+      },
+    ],
+  },
+  {
+    slug: "escrituras-poderes-notariales-espanoles-eeuu-reino-unido",
+    metaDescription:
+      "Escrituras y poderes notariales españoles para Estados Unidos o Reino Unido: copia autorizada, apostilla del colegio notarial y traducción al inglés.",
+    translationOf: "spanish-notarial-deeds-powers-of-attorney-us-uk",
+    title: "Escrituras y poderes notariales españoles para usar en Estados Unidos o Reino Unido",
+    excerpt:
+      "Un poder o una escritura firmados ante notario en España necesitan tres cosas para servir fuera: la copia correcta, la apostilla y una traducción al inglés que el destinatario acepte. En qué orden y con qué pegas.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["apostilla", "reino-unido", "estados-unidos", "consejos"],
+    readingTime: "7 min",
+    image: "/fotos/blog/escrituras-poderes-notariales-espanoles-eeuu-reino-unido.webp",
+    alt: "Manos de una mujer presionando un sello notarial de relieve sobre un documento, imagen para la guía de escrituras y poderes españoles en el extranjero",
+    html: `
+      <p>El orden es este: copia autorizada, apostilla, traducción jurada. Quien se salta el primero paga los otros dos dos veces. Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y traduzco al inglés poderes, escrituras de compraventa, de herencia y de constitución de sociedades para personas que tienen que presentarlos ante un banco, un abogado o un registro de Estados Unidos o de Reino Unido.</p>
+
+      <h2>Copia autorizada, no copia simple</h2>
+      <p>De cada escritura el notario puede expedir dos tipos de copia. La copia autorizada es un documento público: va firmada por el notario y tiene el mismo valor que la escritura original, que se queda en su protocolo. La copia simple no lleva firma y solo sirve para informarse del contenido.</p>
+      <p>Fuera de España necesitas la autorizada. Es la que acredita un poder, según el Consejo General del Notariado, y es la única que se puede apostillar, porque la apostilla certifica una firma y la copia simple no la tiene. Me llegan copias simples para traducir con bastante frecuencia. Puedo traducirlas, pero aviso siempre: si el destinatario pide el documento apostillado, habrá que repetir la traducción sobre la copia autorizada, que lleva otro pie, otros sellos y la apostilla.</p>
+
+      <h2>La apostilla la pone el colegio notarial</h2>
+      <p>Estados Unidos y Reino Unido son parte del Convenio de La Haya, así que basta la apostilla, sin legalización consular. El Ministerio de Justicia indica que la apostilla de los documentos notariales corresponde únicamente a los colegios notariales, de modo que no hay que ir al Tribunal Superior ni al Ministerio. Lo habitual es que la notaría la tramite si se lo pides al firmar. Cualquier destinatario puede comprobar una apostilla española en el registro electrónico del Ministerio (eregister.justicia.es) con el código que figura en ella.</p>
+      <p>Después traduzco el conjunto: la escritura y su apostilla en una sola traducción jurada, firmada electrónicamente. Si necesitas la base, está en <a href="/blog/que-es-la-apostilla-de-la-haya">qué es la apostilla de La Haya</a>.</p>
+
+      <h2>¿Aceptarán fuera una traducción jurada española?</h2>
+      <p>Ni Estados Unidos ni Reino Unido tienen traductores jurados. Tampoco he encontrado ninguna autoridad de esos países que mencione por su nombre a los traductores nombrados por el Ministerio de Asuntos Exteriores español. Lo que sí publican es qué debe llevar una traducción para que la acepten, y la traducción jurada lo cumple.</p>
+      <p>En Reino Unido, la guía del Gobierno sobre traducciones certificadas pide que el traductor confirme por escrito que es una traducción fiel y exacta del documento original, con la fecha, su nombre completo y sus datos de contacto. El Registro de la Propiedad de Inglaterra y Gales, en su guía sobre poderes, pide una traducción certificada cuando el poder está en otro idioma.</p>
+      <p>En Estados Unidos no existe una norma única. Para inmigración, el reglamento federal (8 CFR 103.2(b)(3)) exige una traducción completa al inglés con una certificación del traductor sobre su exactitud y su competencia. Los bancos, las aseguradoras y los tribunales estatales tienen cada uno su criterio. Mi certificación incluye mi nombre, mi número de traductora jurada, la fecha, la firma y el sello, y puedo añadir la fórmula en inglés que te pidan. Para USCIS uso directamente la suya; está explicado en <a href="/traduccion-certificada-uscis">traducción certificada para USCIS</a>.</p>
+      <p>Mi consejo es práctico: pregunta al destinatario, por correo, qué requisitos tiene la traducción, y reenvíame su respuesta. Un caso habitual: una clienta de Alicante tenía que cerrar la cuenta de su padre en un banco de Florida. El banco pedía el poder con apostilla y una traducción con declaración de exactitud firmada. Como lo supimos antes de empezar, salió bien a la primera.</p>
+
+      <h2>El poder consular no es un atajo para Reino Unido</h2>
+      <p>Los cónsules españoles ejercen funciones notariales, y un español residente fuera puede otorgar en el consulado un poder para usarlo en España. Al revés no funciona. El consulado de España en Londres lo advierte en mayúsculas en su página: los poderes otorgados en el consulado no tienen validez en Reino Unido. Si el poder va a usarse allí, lo normal es otorgarlo ante un notario español y apostillarlo, o ante un profesional británico con sus propias formalidades. Tu abogado británico te dirá cuál prefiere.</p>
+
+      <h2>Y cuando el documento viene de allí</h2>
+      <p>El camino inverso es más frecuente de lo que parece: un poder firmado en Estados Unidos para vender un piso en España. Según los consulados españoles, puede otorgarse en inglés ante un notario estadounidense, pero debe apostillarlo el Secretary of State del estado donde ese notario está nombrado y hay que traducirlo al español. En <a href="/blog/apostilla-estados-unidos-secretary-of-state-departamento-de-estado">la guía de la apostilla en Estados Unidos</a> explico a qué oficina va cada documento. El notario español que vaya a usar el poder puede tener exigencias propias sobre su contenido, así que enséñale el borrador antes de firmar.</p>
+
+      <h2>Cuánto cuesta la traducción</h2>
+      <p>Las escrituras van por página: ${PRICE_PER_PAGE} € por página, con un mínimo de ${MIN_DOC_PRICE} € por documento. Un poder con su apostilla suele ocupar varias páginas. Una escritura de compraventa o de herencia puede pasar de veinte, y entonces aplico el precio de expediente completo: ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas. Si el plazo aprieta, la urgencia añade un ${URGENCY_PCT} %. El detalle está en la ficha de <a href="/traduccion-jurada-contrato-escritura">contratos y escrituras</a> y en <a href="/precios">precios</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20necesito%20traducir%20al%20ingl%C3%A9s%20una%20escritura%20o%20un%20poder%20notarial">Envíame la escritura por WhatsApp</a>, aunque sea la copia simple, para darte el precio cerrado mientras la notaría prepara la copia autorizada y la apostilla. También puedes subirla en <a href="/documentos">la página de documentos</a>.</p>
+    `,
+    faq: [
+      {
+        q: "¿Puedo apostillar una copia simple de una escritura?",
+        a: "No. La apostilla certifica la firma del notario y la copia simple no va firmada. Hay que pedir una copia autorizada.",
+      },
+      {
+        q: "¿Quién apostilla una escritura o un poder notarial español?",
+        a: "El colegio notarial. El Ministerio de Justicia indica que la apostilla de documentos notariales corresponde únicamente a los colegios de notarios. La notaría suele encargarse si se lo pides.",
+      },
+      {
+        q: "¿Aceptan en Reino Unido o Estados Unidos una traducción jurada española?",
+        a: "Ninguno de los dos países tiene traductores jurados, y cada organismo fija sus requisitos. La guía del Gobierno británico pide una declaración de fidelidad con fecha, nombre y datos de contacto del traductor, y USCIS una certificación de exactitud y competencia. La traducción jurada incluye esos datos; conviene confirmar con el destinatario si quiere una fórmula concreta.",
+      },
+      {
+        q: "¿Sirve en Reino Unido un poder otorgado en el consulado de España en Londres?",
+        a: "No. El propio consulado advierte de que los poderes otorgados allí no tienen validez en Reino Unido: son para surtir efecto en España.",
+      },
+      {
+        q: "¿Cuánto cuesta traducir un poder notarial al inglés?",
+        a: `${PRICE_PER_PAGE} € por página, con un mínimo de ${MIN_DOC_PRICE} € por documento. Las escrituras largas, de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas, salen a ${FILE_PER_PAGE} € por página.`,
+      },
+    ],
+  },
+  {
+    slug: "cuanto-cuesta-traduccion-jurada-ingles-2027",
+    metaDescription: `Precio de una traducción jurada de inglés en 2027: desde ${MIN_PRICE} € por documento, packs de visado desde ${pack("visa").price} € y expedientes a ${FILE_PER_PAGE} € por página.`,
+    translationOf: "sworn-english-translation-cost-spain-2027",
+    title: "Cuánto cuesta una traducción jurada de inglés en 2027: precio por documento, packs y expedientes completos",
+    excerpt:
+      "Mis tarifas tal como las publico: precio fijo por documento, precio por página para los largos, packs por trámite y expedientes completos de visado. Con ejemplos de lo que acaba pagando un cliente.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["precios", "consejos"],
+    readingTime: "6 min",
+    image: "/fotos/blog/cuanto-cuesta-traduccion-jurada-ingles-2027.webp",
+    alt: "Billetes de euro sobre una calculadora, junto a un teclado: calcular el precio de una traducción jurada de inglés",
+    html: `
+      <p>La pregunta que más me hacen por WhatsApp es cuánto cuesta. La respuesta corta: una traducción jurada de inglés cuesta desde <strong>${MIN_PRICE} € por documento</strong>, IVA incluido, y el precio de un encargo concreto depende de qué documento sea y de cuántas páginas tenga. Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y aquí van mis tarifas como las aplico, sin letra pequeña. Son las mismas que aparecen en la <a href="/precios">página de precios</a>; si alguna cambia durante 2027, la cifra que vale es la de esa página.</p>
+
+      <h2>Documentos con precio fijo</h2>
+      <p>Los certificados que traduzco a diario tienen un precio cerrado por documento, no por palabra ni por página:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Documento</th><th>Precio, IVA incluido</th></tr></thead>
+        <tbody>
+          <tr><td>Partida de nacimiento</td><td>${eur("partida-nacimiento")}</td></tr>
+          <tr><td>Certificado de matrimonio</td><td>${eur("certificado-matrimonio")}</td></tr>
+          <tr><td>Certificado de antecedentes penales</td><td>${eur("antecedentes-penales")}</td></tr>
+          <tr><td>Permiso de conducir</td><td>${eur("permiso-conducir")}</td></tr>
+          <tr><td>Certificado de empresa o nómina</td><td>${eur("certificado-empresa")}</td></tr>
+          <tr><td>Título universitario de una página</td><td>${eur("titulo-universitario")}</td></tr>
+        </tbody>
+      </table></div>
+      <p>Ese precio cubre el documento completo hasta ${FIXED_PRICE_MAX_PAGES} páginas, con la apostilla incluida si la lleva. Cuando pasa de ahí, cada página de más son ${PRICE_PER_PAGE} €. Una partida de nacimiento británica con su apostilla, que son dos caras, cuesta ${eur("partida-nacimiento")}. Una partida literal española de cuatro páginas, ${priceOf("partida-nacimiento") + 2 * PRICE_PER_PAGE} €.</p>
+
+      <h2>Documentos largos: precio por página</h2>
+      <p>Contratos, escrituras, expedientes académicos, sentencias, extractos bancarios o informes médicos no tienen precio fijo porque no hay dos iguales. Van a <strong>${PRICE_PER_PAGE} € por página</strong>, con un mínimo de ${MIN_DOC_PRICE} € por documento. Una página es una cara del original, tenga mucho o poco texto. Un contrato de alquiler de 12 páginas sale por ${12 * PRICE_PER_PAGE} €.</p>
+      <p>Antes de aceptar nada te doy el precio cerrado por escrito. Me mandas el documento escaneado o en foto, cuento las páginas y en menos de 2 horas tienes la cifra y la fecha de entrega. Si luego resulta que el documento tenía más texto del que parecía, el precio no se mueve.</p>
+
+      <h2>Packs por trámite</h2>
+      <p>Quien prepara un visado no traduce un documento, traduce cuatro o cinco. Para esos casos tengo paquetes con precio cerrado:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Pack</th><th>Qué cubre</th><th>Precio</th></tr></thead>
+        <tbody>
+          <tr><td>Spain Visa Pack</td><td>Hasta ${pack("visa").documents} documentos y ${pack("visa").pages} páginas</td><td>${pack("visa").price} €</td></tr>
+          <tr><td>Spain Visa Family Pack</td><td>Hasta ${pack("visa-family").documents} documentos y ${pack("visa-family").pages} páginas, dos adultos</td><td>${pack("visa-family").price} €</td></tr>
+          <tr><td>Digital Nomad Visa Pack</td><td>Hasta ${pack("nomad").documents} documentos y ${pack("nomad").pages} páginas</td><td>${pack("nomad").price} €</td></tr>
+          <tr><td>Pack Irlanda / Reino Unido</td><td>Hasta ${pack("ireland-uk").documents} documentos y ${pack("ireland-uk").pages} páginas</td><td>${pack("ireland-uk").price} €</td></tr>
+          <tr><td>Driving Licence Pack</td><td>Hasta ${pack("driving").documents} documentos y ${pack("driving").pages} páginas</td><td>${pack("driving").price} €</td></tr>
+        </tbody>
+      </table></div>
+      <p>El Spain Visa Pack está pensado para el certificado del FBI o de antecedentes, el certificado médico y la partida de nacimiento o de matrimonio. Por separado, esos documentos pueden llegar a ${pack("visa").separately.upTo} €. Y hay una regla que aplico siempre: si tus documentos sueltos suman menos que el pack, pagas la suma. El pack nunca te sale más caro. En la página de <a href="/traduccion-jurada-visados-espana">traducción jurada para visados de España</a> explico cada paquete documento a documento.</p>
+
+      <h2>Expedientes completos de visado</h2>
+      <p>Hay expedientes que no caben en un pack: el del nómada digital con contrato, extractos de tres meses y título, o el de una familia con tres hijos. Para esos el precio se calcula por el expediente entero:</p>
+      <ul>
+        <li>De ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas: precio cerrado, nunca más de ${FILE_MID_CAP} €.</li>
+        <li>De ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas: ${FILE_PER_PAGE} € por página. Son ${filePrice(20)} € por 20 páginas, ${filePrice(25)} € por 25 y ${filePrice(30)} € por 30.</li>
+        <li>Más de ${FILE_PER_PAGE_MAX} páginas: precio cerrado por todo el expediente, que te doy en menos de 2 horas.</li>
+      </ul>
+      <p>La diferencia con la tarifa de documento suelto se nota. Treinta páginas a ${PRICE_PER_PAGE} € serían ${30 * PRICE_PER_PAGE} €; como expediente completo son ${filePrice(30)} €. Los detalles y varios ejemplos están en la página de <a href="/traduccion-jurada-expediente-completo-visado">expediente completo de visado</a>.</p>
+
+      <h2>Qué incluye el precio y qué va aparte</h2>
+      <p>El precio incluye la traducción, mi certificación con firma y sello, la copia del original unida a la traducción y el PDF con firma electrónica, que es lo que hoy aceptan la mayoría de organismos. También el IVA. Se paga con tarjeta a través de Stripe.</p>
+      <p>Van aparte dos cosas. La primera es la copia en papel: si el organismo la exige, te la mando por mensajería y el coste del envío aparece en el presupuesto antes de que aceptes. La segunda es la urgencia. El plazo normal no lleva recargo: en el día hasta ${SAME_DAY_MAX_PAGES} páginas si recibo el documento antes de las ${SAME_DAY_CUTOFF.es}, y en ${OVER_LIMIT_HOURS} horas de ${SAME_DAY_MAX_PAGES + 1} a ${OVER_LIMIT_MAX_PAGES} páginas. Si necesitas un expediente largo antes de ese plazo, puede llevar un recargo de hasta el ${URGENCY_PCT} %, que te confirmo por escrito antes de empezar. Los plazos por tipo de documento están en <a href="/blog/cuanto-tarda-una-traduccion-jurada">cuánto tarda una traducción jurada</a>.</p>
+      <p>La apostilla no la tramito yo ni está en el precio: la pone la autoridad del país que emitió el documento. Lo que sí hago es traducirla cuando acompaña al documento.</p>
+
+      <h2>Tres encargos y lo que cuestan</h2>
+      <p>Un caso habitual es el de una pareja estadounidense que pide el visado no lucrativo con dos certificados del FBI, dos certificados médicos y el certificado de matrimonio, cada uno con su apostilla. Son cinco documentos para dos adultos, que es justo lo que cubre el Spain Visa Family Pack: ${pack("visa-family").price} € como máximo. Si al contar páginas la suma de los documentos sueltos queda por debajo, pagan la suma.</p>
+      <p>Otro: una enfermera española que se va a Irlanda y necesita en inglés el título, el expediente académico, los antecedentes penales, el certificado de delitos de naturaleza sexual y dos referencias de sus hospitales. Para eso está el Pack Irlanda / Reino Unido, ${pack("ireland-uk").price} €.</p>
+      <p>Y el más sencillo: un británico que canjea su permiso en la DGT y solo necesita el carné por las dos caras. ${eur("permiso-conducir")}, entregado el mismo día. Si además le piden el certificado de la DVLA, el Driving Licence Pack cubre los dos por ${pack("driving").price} €.</p>
+
+      <h2>Cómo saber tu precio hoy</h2>
+      <p>Mándame los documentos por <a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20quiero%20saber%20cu%C3%A1nto%20cuesta%20la%20traducci%C3%B3n%20jurada%20de%20mis%20documentos">WhatsApp</a> o súbelos en <a href="/documentos">la página de documentos</a>, y dime para qué organismo son. Atiendo todos los días de 9:00 a 23:00 y respondo en menos de 2 horas con precio cerrado y fecha. Si me escribes de noche, tienes la respuesta antes de las 9:00.</p>
+    `,
+    faq: [
+      {
+        q: "¿La traducción jurada se cobra por palabra?",
+        a: `No. Los certificados habituales tienen precio fijo por documento (desde ${MIN_PRICE} €) y los documentos largos van a ${PRICE_PER_PAGE} € por página, con un mínimo de ${MIN_DOC_PRICE} € por documento. Antes de aceptar tienes el precio cerrado por escrito.`,
+      },
+      {
+        q: "¿Traducir la apostilla se paga aparte?",
+        a: `En los documentos con precio fijo, no: el precio cubre el documento completo con su apostilla hasta ${FIXED_PRICE_MAX_PAGES} páginas. En los documentos que van por página, la apostilla cuenta como una página más si hay que traducirla.`,
+      },
+      {
+        q: "¿Cuesta más del español al inglés que del inglés al español?",
+        a: "No. La tarifa es la misma en los dos sentidos.",
+      },
+      {
+        q: "¿Hay recargo por urgencia?",
+        a: `En el plazo normal no: hasta ${SAME_DAY_MAX_PAGES} páginas se entregan en el día sin recargo. Solo si necesitas un volumen grande antes del plazo normal puede aplicarse un recargo de hasta el ${URGENCY_PCT} %, que te confirmo por escrito antes de empezar.`,
+      },
+      {
+        q: "¿El precio incluye el IVA y la copia en papel?",
+        a: "El IVA sí está incluido. La entrega normal es un PDF con firma electrónica. Si necesitas la traducción en papel, el coste de la mensajería se indica en el presupuesto.",
       },
     ],
   },

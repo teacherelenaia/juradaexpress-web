@@ -6,10 +6,31 @@
 // quoted in recent posts ALWAYS come from content/documents.js
 // (eur(id) / MIN_PRICE) so they never drift from the catalogue.
 import { DOCUMENTS, MIN_PRICE } from "./documents";
+import {
+  getPack,
+  SAME_DAY_MAX_PAGES,
+  SAME_DAY_CUTOFF,
+  OVER_LIMIT_HOURS,
+  OVER_LIMIT_MAX_PAGES,
+  MIN_DOC_PRICE,
+} from "./site";
+import { PRICE_PER_PAGE, FIXED_PRICE_MAX_PAGES, URGENCY_SURCHARGE } from "./pricing";
+import {
+  FILE_PER_PAGE,
+  FILE_MID_CAP,
+  FILE_MID_MIN_PAGES,
+  FILE_MID_MAX_PAGES,
+  FILE_PER_PAGE_MIN,
+  FILE_PER_PAGE_MAX,
+  filePrice,
+} from "./expediente";
+import { toUsd } from "./usd";
 
 const priceOf = (id) => DOCUMENTS.find((d) => d.id === id)?.price ?? null;
 const eur = (id) =>
   priceOf(id) != null ? `€${priceOf(id)}` : "fixed quote within 2 hours";
+const pack = (id) => getPack(id);
+const URGENCY_PCT = Math.round(URGENCY_SURCHARGE * 100);
 
 export const postsEn = [
   {
@@ -1023,6 +1044,789 @@ export const postsEn = [
       {
         q: "How much does it cost to translate the degree and transcript for recognition?",
         a: `A one-page degree certificate costs ${eur("titulo-universitario")} and is delivered the same day. The transcript or consolidated marksheet depends on the number of pages and subjects, so I give you a fixed price within 2 hours once I see it. With the complete set, a single price and a single date.`,
+      },
+    ],
+  },
+  {
+    slug: "spain-non-lucrative-visa-apostille-sworn-translation",
+    metaDescription:
+      "Spain non-lucrative visa: which documents need an apostille and a sworn translation, which don't, and the validity windows each consulate sets.",
+    translationOf: "visado-no-lucrativo-espana-documentos-apostilla-traduccion-jurada",
+    title: "Spain non-lucrative visa: which documents need an apostille and a sworn translation",
+    excerpt:
+      "Police check, medical certificate, bank statements and insurance: what must be apostilled, what must be translated and what some consulates accept in English, with the validity windows published by London, Washington, Los Angeles, Miami and Boston.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["extranjeria", "apostilla", "estados-unidos", "reino-unido"],
+    readingTime: "7 min",
+    image: "/fotos/blog/visado-no-lucrativo-espana-documentos-apostilla-traduccion-jurada.webp",
+    alt: "A square in Seville with a fountain and orange trees, the kind of life people apply for Spain's non-lucrative visa to have",
+    html: `
+      <p>The non-lucrative visa is the route most American and British retirees use to live in Spain without working here. The document list is short. What trips people up is the paperwork around it: a certificate with no apostille, a translation done before the apostille arrived, or a document that went out of date while the rest was being gathered. I'm Elena Peñaranda, a sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310), and I translate these files every week. This is what needs an apostille, what needs a sworn translation, and what you can skip.</p>
+      <p>For the full list, document by document, see my <a href="/en/spain-non-lucrative-visa-documents-checklist">non-lucrative visa documents checklist</a>. This article is only about apostilles and translations.</p>
+
+      <h2>The rule every consulate starts from</h2>
+      <p>Spanish consulates word it almost identically. Foreign documents must be legalised or apostilled and, where applicable, submitted with an official translation into Spanish. So ask two questions of each paper. Is it a public document issued outside Spain? Then it needs an apostille. Is it in English? Then it needs a translation. After that, each consulate publishes its own exceptions, and those exceptions are where you save money.</p>
+
+      <h2>Police check: apostille and translation, no exceptions</h2>
+      <p>In the United States the consulates want the FBI Identity History Summary. Washington states that it does not accept state or local police background checks, and New York says the same. Because the FBI check is a federal document, the apostille comes from the U.S. Department of State. Los Angeles spells it out: a local apostille is not valid. In the UK, the London consulate asks for the ACRO Police Certificate.</p>
+      <p>On timing, London, Los Angeles, Washington, Miami and Boston all say the same thing: the certificate cannot be more than six months old. All of them require a Spanish translation. I cover the sequence in <a href="/en/blog/fbi-background-check-spanish-visa-apostille-translation-order">FBI check, apostille and translation: the right order</a>, and British applicants can go straight to the <a href="/en/acro-police-certificate-translation-spain">ACRO certificate page</a>.</p>
+
+      <h2>Medical certificate: it depends how it is written</h2>
+      <p>It has to say you do not suffer from any disease that could have serious public health repercussions under the International Health Regulations of 2005, and it must be recent: within 90 days for Los Angeles and Washington, three months for London, Miami and Boston. Translation is where consulates differ. Washington and Los Angeles publish a bilingual template and state that if you use it, no Spanish translation is needed. London requires a sworn translation and also wants the Hague apostille on the certificate. I have not found a US consulate page that asks for an apostille on the medical certificate.</p>
+      <p>The exact wording and the usual mistakes are in <a href="/en/blog/medical-certificate-spanish-visa-wording-translation">what the medical certificate must say</a>.</p>
+
+      <h2>Proof of funds: the part that varies most</h2>
+      <p>You must show 400% of Spain's IPREM index for yourself plus 100% for each family member. The Washington consulate does the sum for 2026: with the IPREM at €600 a month, that is €28,800 a year for the applicant and €7,200 for each dependant, which it rounds to $32,000 and $8,000.</p>
+      <p>Washington asks for the last three months of statements from all accounts and says translation into Spanish is not necessary. It does want a translated bank certificate and translated pension or income documents. Boston does not ask for statements to be translated either. London and Miami publish no such exception, so the general rule applies there. More detail in <a href="/en/blog/bank-statements-payslips-tax-returns-spanish-visa-translation">bank statements, payslips and tax returns</a>.</p>
+
+      <h2>Health insurance</h2>
+      <p>If you buy the policy from a Spanish insurer, the certificate comes in Spanish and there is nothing to translate. A certificate in English falls under the general rule. US consulates require a policy with no deductible and no copay, and travel insurance is not accepted. London also accepts a registered S1 form from UK state pensioners.</p>
+
+      <h2>Marriage and birth certificates</h2>
+      <p>You only need these if your spouse or children are coming with you. They need an apostille and a sworn translation, and the catch is the issue date. Los Angeles and Miami want them issued in the last six months. Boston says twelve months, except for birth certificates. The original certificate from your wedding day may not be accepted, however well kept. Order a fresh certified copy from the state or the General Register Office before you apostille anything.</p>
+
+      <h2>Does the apostille itself get translated?</h2>
+      <p>Washington, Miami and Boston answer in one sentence: the translation does not need an apostille and the apostille does not need a translation. London says the apostille need not be translated if one of its languages is Spanish. I have not seen a consulate that requires it, but if your office asks, I include it. On fixed-price documents that does not change the price.</p>
+      <p>One London detail worth knowing. The apostille must legalise the signature of the person who issued the certificate (the registered doctor, the police officer), not the signature of a notary or solicitor who certified a copy.</p>
+
+      <h2>The order that avoids paying twice</h2>
+      <ol>
+        <li>Request each certificate with a recent date.</li>
+        <li>Get each one apostilled in the country or state that issued it.</li>
+        <li>Send me the apostilled documents, scanned on both sides.</li>
+        <li>Submit the original with its apostille and my sworn translation.</li>
+      </ol>
+      <p>A common situation: a couple in Florida has their FBI checks translated the day they arrive and sends them for the federal apostille afterwards. By the time the apostilles come back, the medical certificates are close to their three-month limit. Start with the federal apostille, which is the slowest step, and leave the doctor's appointment for last.</p>
+
+      <h2>What the translations cost</h2>
+      <p>One applicant's usual set (police check, medical certificate, birth or marriage certificate) fits the Spain Visa Pack: up to ${pack("visa").documents} documents and ${pack("visa").pages} pages for €${pack("visa").price}, about $${toUsd(pack("visa").price)}. For two adults there is the Family Pack at €${pack("visa-family").price}. If your documents cost less one by one, you pay the lower amount. If statements or long policies also need translating, I quote the lot as a <a href="/en/full-visa-file-sworn-translation-spain">full visa file</a>. Up to ${SAME_DAY_MAX_PAGES} pages are delivered the same day.</p>
+      <p><a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%27m%20preparing%20a%20non-lucrative%20visa%20application%20and%20need%20a%20quote%20for%20sworn%20translations">Message me on WhatsApp</a> with your documents and the consulate you are applying through, or read the <a href="/en/sworn-translations-spanish-visas">sworn translations for Spanish visas</a> page first.</p>
+    `,
+    faq: [
+      {
+        q: "Which non-lucrative visa documents need an apostille?",
+        a: "Foreign public documents: the police check and, if family members are applying with you, marriage and birth certificates. The London consulate also requires an apostille on the medical certificate. Bank statements are not public documents, so check how your consulate wants them presented.",
+      },
+      {
+        q: "Do my bank statements have to be translated into Spanish?",
+        a: "It depends on the consulate. Washington and Boston state that the last three months of statements do not need translating. London and Miami make no exception, so the general rule of translating anything not in Spanish applies.",
+      },
+      {
+        q: "How old can the FBI or ACRO certificate be?",
+        a: "London, Los Angeles, Washington, Miami and Boston require a certificate no more than six months old when you apply. The medical certificate has a shorter window of three months.",
+      },
+      {
+        q: "Can I use a translator in the US or UK?",
+        a: "Check your consulate's page. Los Angeles and Washington link to the Spanish Foreign Ministry's register of sworn translators. A translation signed by a translator on that register is valid in Spain in its own right, which also helps when you renew at the immigration office after you arrive.",
+      },
+      {
+        q: "How quickly can you deliver?",
+        a: `Up to ${SAME_DAY_MAX_PAGES} pages the same day if the documents reach me before ${SAME_DAY_CUTOFF.en} Madrid time. From ${SAME_DAY_MAX_PAGES + 1} to ${OVER_LIMIT_MAX_PAGES} pages, within ${OVER_LIMIT_HOURS} hours.`,
+      },
+    ],
+  },
+  {
+    slug: "fbi-background-check-spanish-visa-apostille-translation-order",
+    metaDescription:
+      "FBI background check for a Spanish visa: get the check, then the U.S. Department of State apostille, then the sworn translation. Timings and fees.",
+    translationOf: "antecedentes-penales-fbi-visado-espana-apostilla-traduccion",
+    title: "FBI background check for a Spanish visa: Department of State apostille and sworn translation, in the right order",
+    excerpt:
+      "The FBI check is a federal document, so your state's Secretary of State cannot apostille it. The correct sequence, how long each step takes according to the official pages, and how to fit it all inside the six-month validity window.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["estados-unidos", "extranjeria", "apostilla"],
+    readingTime: "6 min",
+    image: "/fotos/blog/antecedentes-penales-fbi-visado-espana-apostilla-traduccion.webp",
+    alt: "Black-and-white fingerprint, like the prints taken for an FBI Identity History Summary background check",
+    html: `
+      <p>The order is: FBI check first, federal apostille second, sworn translation last. Getting that sequence wrong is the most common problem I see in visa files from American clients, and it usually costs weeks. I'm Elena Peñaranda, a sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310). Below is each step, using what the FBI, the Department of State and the Spanish consulates publish as of December 2026.</p>
+
+      <h2>Why the FBI check and not your state's</h2>
+      <p>Because the consulates say so. Washington: "We do not accept State or Local Police Background Check". New York says FBI records are valid and local or state police checks will not be accepted. The document is the Identity History Summary, and you need it for the non-lucrative visa, the digital nomad visa, long-stay study visas and family reunification.</p>
+      <p>Washington, Miami and Boston add a point people miss. If you have lived in another country for six months or more during the last five years, they want that country's certificate as well.</p>
+
+      <h2>Step 1: request the check</h2>
+      <p>The FBI offers three routes: online, by mail, or through an FBI-approved channeler. The fee is $18 per person, and the FBI states that you cannot pay extra for faster service. Apply online and have your fingerprints taken electronically at a participating Post Office, and results come within about 48 hours. Mail in a fingerprint card and the FBI quotes up to 15 days from receipt.</p>
+      <p>Channelers can only process requests for U.S. citizens or lawful permanent residents who are in the United States, and they may charge their own fee. If you already live abroad, go to the FBI directly.</p>
+
+      <h2>Step 2: the federal apostille</h2>
+      <p>This is where people go wrong. Your Texas birth certificate is apostilled by the Texas Secretary of State. The FBI check is issued by the Department of Justice, which makes it a federal document, and only the Department of State's Office of Authentications can apostille it. The Los Angeles consulate is blunt about it: the check must carry the federal apostille issued in Washington D.C., and "a local Apostille is not valid".</p>
+      <p>The FBI does not issue apostilles. Its own FAQ says you can send documents authenticated by the FBI to the Department of State to request one. You apply with Form DS-4194 and pay $20 per document. Current processing times on the Department of State's site: within five weeks of receipt by mail, or within seven business days if you drop the documents off in person in Washington (Monday to Thursday, early morning, no appointment). These figures move during the year, so check the page before you plan around them.</p>
+      <p>Two more official warnings. The Department of State says not to notarize your original document. And the Washington consulate will not accept a check that has been altered or damaged in any way, "including damage caused by removing staples". When the check comes back with the apostille stapled to it, leave the staple alone. Photograph it page by page instead of feeding it through a scanner.</p>
+      <p>For which documents go to the Department of State and which go to a state office, see <a href="/en/blog/us-apostille-secretary-of-state-or-department-of-state">US apostilles: Secretary of State or Department of State</a>.</p>
+
+      <h2>Step 3: the sworn translation</h2>
+      <p>Once you have the apostilled check, send me a scan or clear photos of every page. I translate it into Spanish, certify it with my signature and stamp, and return a digitally signed PDF. The FBI check has a flat price of ${eur("antecedentes-penales")} (about $${toUsd(priceOf("antecedentes-penales"))}), and I deliver the same day if it reaches me before ${SAME_DAY_CUTOFF.en} Madrid time, which is noon on the East Coast.</p>
+      <p>Does the apostille need translating too? Washington, Miami and Boston state that the apostille does not need a translation. If your consulate, or later your immigration office in Spain, wants it translated, I include it and the flat price stays the same.</p>
+      <p>A note on who can translate. The Los Angeles consulate asks for a translation into Spanish and links to the Spanish Foreign Ministry's register of sworn translators. Washington and Miami also mention translators certified by the American Translators Association. A sworn translation from someone on the Ministry's register has one practical advantage: it is valid in its own right before any Spanish authority, so you can reuse it when you renew your residence permit in Spain.</p>
+      <p>People ask whether they can translate first to save time. You can, but I advise against it. A sworn translation is bound to a copy of the document it translates. If that copy has no apostille yet, my certification refers to a different document from the one you will hand in.</p>
+
+      <h2>Fitting it into six months</h2>
+      <p>London, Los Angeles, Washington, Miami and Boston all require a criminal record certificate no more than six months old when you apply. The clock starts the day the FBI issues the check, not the day of the apostille. If the apostille takes five weeks by mail, you have used more than a month of your six before you have anything to submit.</p>
+      <p>A typical case: a teacher in Ohio requests her check in January "to get ahead", sends it for the apostille in March and gets a consulate appointment in July. The check turns six months old a few days before the appointment and she has to start again. Request the check once you have a rough appointment date, send it for the apostille the day it arrives, and leave the translation, which takes hours, for the end.</p>
+
+      <h2>If the whole family is applying</h2>
+      <p>Each adult needs their own check, apostille and translation. Two FBI checks, two medical certificates and a marriage certificate fit the Spain Visa Family Pack (€${pack("visa-family").price}, up to ${pack("visa-family").documents} documents and ${pack("visa-family").pages} pages). A single applicant with a check, a medical certificate and a birth certificate usually fits the Spain Visa Pack at €${pack("visa").price}.</p>
+      <p>The <a href="/en/fbi-background-check-translation-spain">FBI background check translation page</a> shows what the finished translation looks like, and the <a href="/en/sworn-translations-spanish-visas">Spanish visas page</a> covers the other documents. When your apostilled check arrives, <a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%20have%20my%20apostilled%20FBI%20background%20check%20and%20need%20a%20sworn%20translation">send it on WhatsApp</a> or upload it on the <a href="/en/documentos">documents page</a>.</p>
+    `,
+    faq: [
+      {
+        q: "Who apostilles an FBI background check?",
+        a: "The U.S. Department of State's Office of Authentications, because it is a federal document. Your state's Secretary of State cannot apostille it, and Spanish consulates do not accept a state apostille on an FBI check.",
+      },
+      {
+        q: "Will a state police check do instead?",
+        a: "The Spanish consulates in New York and Washington state that they do not accept state or local police background checks. They ask for the FBI one.",
+      },
+      {
+        q: "How long does the Department of State apostille take?",
+        a: "According to its website in December 2026: within five weeks of receipt by mail, or within seven business days for in-person drop-off in Washington. Check the page before you plan, because the times change.",
+      },
+      {
+        q: "How long is the FBI check valid for a Spanish visa?",
+        a: "The consulates I checked (London, Los Angeles, Washington, Miami and Boston) require the criminal record certificate to be no more than six months old on the application date.",
+      },
+      {
+        q: "What does the sworn translation cost?",
+        a: `${eur("antecedentes-penales")}, VAT included, with the apostille included if it has to be translated. Delivered the same day if it reaches me before ${SAME_DAY_CUTOFF.en} Madrid time.`,
+      },
+    ],
+  },
+  {
+    slug: "medical-certificate-spanish-visa-wording-translation",
+    metaDescription:
+      "Medical certificate for a Spanish visa: the exact International Health Regulations 2005 wording, who can sign it and when you need a translation.",
+    translationOf: "certificado-medico-visado-espana-que-debe-decir-traduccion",
+    title: "Medical certificate for a Spanish visa: what it must say and how it is translated",
+    excerpt:
+      "The sentence Spanish consulates insist on, who is allowed to sign, how long the certificate lasts and when the bilingual template saves you a translation, with the wording published by London, Washington and Miami.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["extranjeria", "estados-unidos", "reino-unido"],
+    readingTime: "6 min",
+    image: "/fotos/blog/certificado-medico-visado-espana-que-debe-decir-traduccion.webp",
+    alt: "Stethoscope beside a notebook of handwritten notes on a doctor's desk, for the medical certificate required for a Spanish visa",
+    html: `
+      <p>The medical certificate is the shortest document in a Spanish visa file and the one people most often have to redo. It is half a page long. If it does not say what the consulate expects, word for word, it is refused. Every month I receive certificates that are medically fine ("the patient is in good health") and useless for the visa because one sentence is missing. I'm Elena Peñaranda, a sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310). Here is what the certificate must say, who signs it and when it needs translating.</p>
+
+      <h2>The sentence that has to be there</h2>
+      <p>Spanish consulates ask for a medical certificate stating that the applicant does not suffer from any disease that could have serious public health repercussions under the International Health Regulations of 2005. The reference to the International Health Regulations of 2005 is what the visa officer looks for. "Fit to travel", "free from contagious diseases" and "in good general health" are not substitutes.</p>
+      <p>The London consulate publishes the wording in both languages:</p>
+      <ul>
+        <li>English: "This health certificate states that Mr./Mrs. (…) does not suffer from any of the diseases that may have serious public health repercussions in accordance with what is stipulated by the International Health Regulations of 2005".</li>
+        <li>Spanish: "Este certificado médico acredita que el Sr./Sra. (…) no padece ninguna de las enfermedades que pueden tener repercusiones para la salud pública graves, de conformidad con lo dispuesto en el reglamento sanitario internacional de 2005".</li>
+      </ul>
+      <p>Washington's template reads: "This is to certify that Mr./ Ms. … does not suffer from any disease that could cause serious repercussions to public health according to the specifications of the International Health Regulations of 2005." Miami's version is close to that. Print the sentence exactly as your own consulate gives it and ask your doctor to copy it unchanged. Doctors like to improve the wording, and every improvement is a risk.</p>
+
+      <h2>Who signs it, and what it needs</h2>
+      <p>A doctor has to sign. Washington is specific: it "must be signed by a Doctor (Physician), not by a Nurse Practitioner or a Physician Assistant". London asks for a registered medical practitioner. This matters in the US, where the person who sees you at many practices and signs the paperwork is a nurse practitioner. Say so when you book.</p>
+      <p>The certificate goes on letterhead or carries the practice stamp, with the doctor's signature. On Washington's bilingual template the medical centre stamp, the doctor's signature and the licence number are mandatory, and the consulate warns that without the stamp the template is not valid.</p>
+
+      <h2>How long it lasts</h2>
+      <p>Not long. London wants it issued within three months before the application. Los Angeles and Washington say within 90 days. Miami and Boston say no older than three months. That is half the six months you get for the police check, so the medical certificate should be the last thing you request. I have seen complete files where the medical certificate expired while another document was waiting for its apostille.</p>
+
+      <h2>Does it need a translation?</h2>
+      <p>That depends on how it is written and on your consulate.</p>
+      <p>If you use the consulate's bilingual template, no. Los Angeles and Washington publish an English and Spanish form and state that when it is used, no Spanish translation is needed. Miami links a similar one. It is the cheapest route and the one I recommend when your doctor is willing to complete it.</p>
+      <p>If the doctor issues it in English on their own letterhead, yes. Los Angeles: if issued in English, a Spanish translation is required. Miami asks for a translation by a sworn or certified translator. London requires a sworn translation into Spanish and offers no template, only the wording.</p>
+      <p>Some doctors will not sign text in a language they cannot read, which is reasonable. Then the certificate is issued in English with the exact sentence and I translate it. A one-page medical certificate costs €${MIN_DOC_PRICE} (about $${toUsd(MIN_DOC_PRICE)}) and I deliver it the same day.</p>
+
+      <h2>What about an apostille?</h2>
+      <p>London stands apart here. It requires the Hague apostille on medical certificates (except those issued in Spain) and only accepts certificates issued in the UK or Spain. The apostille has to legalise the doctor's own signature, not that of a notary or solicitor who certified a copy.</p>
+      <p>The non-lucrative visa pages for Los Angeles, Washington, Miami and Boston do not mention an apostille for the medical certificate. I cannot promise that no US consulate asks for one, so confirm on your consulate's page or by email before your appointment.</p>
+
+      <h2>The mistakes I see most</h2>
+      <ul>
+        <li>No reference to the International Health Regulations of 2005.</li>
+        <li>Signed by a nurse practitioner or physician assistant.</li>
+        <li>No stamp or letterhead, or no licence number on the bilingual template.</li>
+        <li>Requested too early, so it is over three months old on appointment day.</li>
+        <li>The doctor fills in the English half of the bilingual form and strikes through the Spanish half.</li>
+        <li>The name does not match the passport: a missing middle name, or a married name the passport does not show.</li>
+      </ul>
+      <p>A typical case: a retiree in Arizona brings a letter from her long-standing family doctor saying she is "in excellent health with no communicable diseases". The consulate hands it back. She does not need another check-up, only a reissued letter with the Regulations sentence in it. Because that is a new document, it needs a new translation too, unless this time the doctor uses the bilingual template.</p>
+
+      <h2>Which visas ask for it</h2>
+      <p>The non-lucrative visa, long-stay study visas, family reunification and the visa for family members of Spanish nationals, among others. The other documents for each are on the <a href="/en/sworn-translations-spanish-visas">sworn translations for Spanish visas</a> page. For the non-lucrative route, see <a href="/en/blog/spain-non-lucrative-visa-apostille-sworn-translation">which documents need an apostille and a sworn translation</a>, and for students the <a href="/en/sworn-translation-spain-student-visa">student visa page</a>.</p>
+      <p>If you already have the certificate, <a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%20need%20a%20sworn%20translation%20of%20a%20medical%20certificate%20for%20a%20Spanish%20visa">send me a photo on WhatsApp</a> before you go to the consulate. I will tell you whether the sentence is there, at no charge. To send it with the rest of your file, use the <a href="/en/documentos">documents page</a>.</p>
+    `,
+    faq: [
+      {
+        q: "What must the medical certificate for a Spanish visa say?",
+        a: "That the applicant does not suffer from any disease that could have serious public health repercussions in accordance with the International Health Regulations of 2005. Without that reference, consulates do not accept it.",
+      },
+      {
+        q: "Can I avoid translating the medical certificate?",
+        a: "Yes, if your consulate publishes a bilingual template and your doctor completes it. Los Angeles and Washington state that no translation is needed with their template. London offers no template and requires a sworn translation.",
+      },
+      {
+        q: "Can a nurse practitioner sign it?",
+        a: "The Washington consulate says no: it must be signed by a doctor (physician), not by a nurse practitioner or physician assistant. London asks for a registered medical practitioner.",
+      },
+      {
+        q: "How long is the certificate valid?",
+        a: "Three months or 90 days before the application, depending on the consulate (London, Los Angeles, Washington, Miami and Boston). Request it last, once the rest of the file is ready.",
+      },
+      {
+        q: "How much does the translation cost?",
+        a: `A one-page medical certificate costs €${MIN_DOC_PRICE}, VAT included, delivered the same day. As part of a visa file it is usually better value inside the Spain Visa Pack.`,
+      },
+    ],
+  },
+  {
+    slug: "bank-statements-payslips-tax-returns-spanish-visa-translation",
+    metaDescription:
+      "Bank statements, payslips and tax returns for a Spanish visa: which consulates accept them in English and when a partial sworn translation is enough.",
+    translationOf: "extractos-bancarios-nominas-declaraciones-renta-visado-traduccion",
+    title: "Bank statements, payslips and tax returns for a Spanish visa: do you have to translate everything?",
+    excerpt:
+      "Financial documents are the longest part of a visa file and the costliest to translate. Which consulates take statements in English, what they do want in Spanish, and how a partial sworn translation works.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["extranjeria", "precios", "nomada-digital", "estados-unidos"],
+    readingTime: "7 min",
+    image: "/fotos/blog/extractos-bancarios-nominas-declaraciones-renta-visado-traduccion.webp",
+    alt: "US Form 1040 tax return sheets beside a phone calculator, the kind of financial documents filed with a Spanish visa application",
+    html: `
+      <p>No, not always. It depends on the consulate, and the difference in cost is real: three months of statements from two accounts can run to forty pages, and a full US tax return with schedules can match that. Before I quote any file with a lot of financial paperwork, I ask one question: which consulate are you applying through? I'm Elena Peñaranda, a sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310). This is what the consulates publish as of December 2026 and how to decide what to translate.</p>
+
+      <h2>The general rule and its exceptions</h2>
+      <p>The starting point is the same everywhere: foreign documents not in Spanish are submitted with a translation. Some consulates then exempt bank statements and tax returns in so many words. Others say nothing, which leaves the general rule in force.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Consulate (visa)</th><th>Bank statements</th><th>Other financial documents</th></tr></thead>
+        <tbody>
+          <tr><td>Washington (non-lucrative)</td><td>Last 3 months from all accounts. "Translation into Spanish is not necessary."</td><td>Bank certificate and pension or periodic income documents: official or sworn translation required. Latest tax return: no translation needed.</td></tr>
+          <tr><td>Boston (non-lucrative)</td><td>Last 3 months, "no need to be translated into Spanish".</td><td>Non-retired applicants: last 3 years of complete IRS returns, no translation needed.</td></tr>
+          <tr><td>Los Angeles (non-lucrative)</td><td>Last three months. No published exception.</td><td>Copy of the last tax return. General translation rule applies.</td></tr>
+          <tr><td>Los Angeles (student)</td><td>Three most recent monthly statements, which "do not need to be translated into Spanish".</td><td></td></tr>
+          <tr><td>London and Miami (non-lucrative)</td><td>No published exception: general rule.</td><td>London asks for original, stamped documents.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Two cautions. Boston's page says in one place that statements need no translation and in another that all mandatory requirements, financial means included, must be translated. If Boston is your consulate, ask by email and keep the reply. And these pages change without notice, so reread yours the week you order translations.</p>
+
+      <h2>What nearly always needs translating</h2>
+      <p>Even where statements are exempt, there are financial documents the consulate reads closely and wants in Spanish:</p>
+      <ul>
+        <li>The bank certificate. Washington asks for one showing the bank's name and address, the account ID, the opening date, the balance at 31 December and the 12-month average balance, with an official or sworn translation. It is one page, and far better value than translating statements.</li>
+        <li>Your pension award letter or Social Security benefit letter, and any document proving regular income.</li>
+        <li>The employer's certificate or contract for the telework visa. Washington wants it in Spanish or accompanied by a translation.</li>
+      </ul>
+
+      <h2>Payslips</h2>
+      <p>For the international telework visa (the digital nomad visa) you must show income of at least 200% of Spain's minimum wage. Washington does the sum for 2026: with the minimum wage at €1,221, that is €2,442 a month, plus €916 for the first family member and €306 for each additional one. London accepts "any means of proof": work contract, bank statements, payslips.</p>
+      <p>None of the pages I checked gives a specific rule on translating payslips or pay stubs, so the general rule covers them. What I usually suggest is translating the employer's certificate, which states your role, start date and annual salary, plus the last three payslips. If you apply from inside Spain through the Large Companies Unit (UGE) instead of a consulate, everything in English goes in with a sworn translation. The <a href="/en/sworn-translation-spain-digital-nomad-visa">digital nomad visa page</a> covers that route.</p>
+
+      <h2>Tax returns</h2>
+      <p>Washington asks for a copy of the latest return and Boston for the last three years if you are not retired, and both say no translation is needed. Los Angeles asks for the last return and publishes no exception. A complete US return with schedules and state filings can pass thirty pages, and a UK SA302 with a tax year overview is much shorter. Before translating a full return, ask the consulate whether the main Form 1040 is enough. I have not found an official page that settles this, which is why I am not giving it to you as a rule.</p>
+
+      <h2>When a partial translation is enough</h2>
+      <p>A sworn translation can be partial. I translate the pages or sections you need and say so in the certification, with a note listing what was left untranslated. What I cannot do is summarise, or present a partial translation as a complete one.</p>
+      <p>Whether the office accepts it is a separate question, and no published rule guarantees it. Neither the consulate pages nor the Spanish order on sworn translators' signatures (Orden AUC/213/2025) mentions partial translations. So this is how I approach it:</p>
+      <ul>
+        <li>If the consulate says statements need no translation, do not translate them.</li>
+        <li>If it says nothing and there are many pages, ask in writing whether it will accept a translation of the summary pages (account holder, account number, opening and closing balance for each month) with the full statements attached in English.</li>
+        <li>If the answer is no, or there is no answer and your appointment is close, translate everything. A request for further documents costs more time than the translation does.</li>
+      </ul>
+      <p>A typical case: a couple from Chicago with three accounts and a brokerage portfolio, 62 pages of statements in all. Their consulate confirmed by email that a translated bank certificate plus the statements in English would do. They ended up translating four pages.</p>
+
+      <h2>What the necessary part costs</h2>
+      <p>An employment certificate or a payslip has a flat price: ${eur("certificado-empresa")}. Statements and tax returns go by the page at €${PRICE_PER_PAGE}. Once the set passes ten pages I quote it as a full file, which works out cheaper: never more than €${FILE_MID_CAP} up to ${FILE_MID_MAX_PAGES} pages, and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}. Examples are on the <a href="/en/full-visa-file-sworn-translation-spain">full visa file page</a> and the other rates on the <a href="/en/precios">prices page</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%20have%20bank%20statements%20and%20financial%20documents%20for%20a%20Spanish%20visa%20and%20I%27m%20not%20sure%20what%20needs%20translating">Send me the documents on WhatsApp</a> and name your consulate. I will tell you what I would translate and what I would leave, with a closed price for each option, before you decide. You can also upload them on the <a href="/en/documentos">documents page</a>.</p>
+    `,
+    faq: [
+      {
+        q: "Do bank statements need translating for the non-lucrative visa?",
+        a: "It depends on the consulate. Washington and Boston state that the last three months of statements need no translation. Los Angeles, London and Miami publish no such exception for the non-lucrative visa, so the general rule of translating anything not in Spanish applies.",
+      },
+      {
+        q: "How many months of statements are required?",
+        a: "Three months at every consulate that gives a figure (Washington, Boston and Los Angeles). Washington wants them from all your accounts.",
+      },
+      {
+        q: "Is a partial sworn translation allowed?",
+        a: "Yes. I translate only the pages or sections you need, and the certification states that the translation is partial and what was omitted. Whether the office accepts it is up to the office, so get confirmation in writing first.",
+      },
+      {
+        q: "Do I have to translate my whole tax return?",
+        a: "Washington and Boston state that tax returns need no translation. If your consulate is silent, ask whether the main form is enough before translating every schedule.",
+      },
+      {
+        q: "What does it cost to translate bank statements?",
+        a: `€${PRICE_PER_PAGE} per page as a single document. Inside a full file of ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages, €${FILE_PER_PAGE} per page; for ${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages, a closed price that never exceeds €${FILE_MID_CAP}.`,
+      },
+    ],
+  },
+  {
+    slug: "spanish-birth-certificate-literal-or-extract-which-one",
+    metaDescription:
+      "Spanish birth certificate: literal or extracto? What each contains, which one to order for USCIS, the UK or Ireland, and how each is translated.",
+    translationOf: "partida-nacimiento-literal-o-extracto-cual-pedir",
+    title: "Spanish birth certificate: literal or extracto, and which one to order for USCIS",
+    excerpt:
+      "Spain's Civil Registry issues two kinds of birth certificate, and they are not equally useful. What each one shows, which one foreign authorities expect and which is worth translating.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["certificados", "estados-unidos", "reino-unido", "consejos"],
+    readingTime: "7 min",
+    image: "/fotos/blog/partida-nacimiento-literal-o-extracto-cual-pedir.webp",
+    alt: "A newborn's feet wrapped in a white blanket, illustrating a guide to the literal and extracto versions of a Spanish birth certificate",
+    html: `
+      <p>Order the literal. If you read one line of this article, make it that one. The extracto works for some purposes, but the literal works for all of them, you request it the same way, and it costs the same to translate. I'm Elena Peñaranda, a sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310). Birth certificates cross my desk most weeks, in both directions: Spanish ones bound for the US, the UK or Ireland, and American or British ones going to a Spanish registry or immigration office.</p>
+
+      <h2>The difference between the two</h2>
+      <p>Spain's Ministry of Justice describes the <em>certificado literal</em> as a word-for-word copy of the birth entry in the Civil Registry, with all the identity details and the facts of the birth. The <em>certificado en extracto</em> is a summary of that entry.</p>
+      <p>If you know the UK system, think full certificate and short certificate. If you are American, think long form and abstract. The comparison is not exact, but it gets you close.</p>
+      <p>The extracto comes in three versions: ordinary (in Spanish), bilingual (Spanish plus the co-official language of the region, such as Catalan or Basque), and international or multilingual, issued under the Vienna Convention of 8 September 1976 for use in the countries that ratified it.</p>
+      <p>What sets the literal apart is the margin. Spanish registrars record later events as marginal notes on the original entry: a change in the order of surnames, an adoption, a correction. The literal reproduces them. A summary may not.</p>
+
+      <h2>How to order one</h2>
+      <p>Both are requested the same way: online through the Ministry of Justice's electronic office, in person at the Civil Registry, or by post. You choose the type when you apply. An electronic certificate with a secure verification code (CSV) is only available when the birth was registered after 1950 and the registry is digitised. Otherwise it arrives by post and takes longer. I can translate directly from that PDF, so nothing needs to be mailed to me.</p>
+
+      <h2>For USCIS and other US uses</h2>
+      <p>The State Department's reciprocity schedule for Spain says: "There are two different kinds of birth certificates from the Civil Registry - 'Extracto' and 'Literal'; both are valid as both contain the required information." I have not found any USCIS instruction that demands one or the other. What it does require is the translation. The USCIS Policy Manual says each foreign birth certificate must include a certified English translation, and the regulation (8 CFR 103.2(b)(3)) asks for a full translation that the translator certifies as complete and accurate, along with a statement of competence in both languages.</p>
+      <p>So why recommend the literal when the extracto is valid? Because the translation has to be complete either way, and if someone later needs proof of a name change or more detail on parentage, the literal already has it. A typical case: a client from Valencia married to a US citizen had a 2011 extracto in a drawer. Her immigration attorney preferred the literal because she had reversed the order of her two surnames, and that only showed in the marginal note. She ordered it online and I translated that one.</p>
+      <p>A US passport application is a separate matter with its own evidence rules: the State Department wants a birth certificate that lists the parents' full names. That points to the literal too.</p>
+      <p>The translation for USCIS carries its own certification in English, which differs slightly from the Spanish sworn translation formula. See <a href="/en/certified-translation-spanish-birth-certificate-uscis">certified translation of a Spanish birth certificate for USCIS</a> and my post on <a href="/en/blog/sworn-vs-certified-translation-uscis-spain">sworn versus certified translation</a>.</p>
+
+      <h2>For the UK and Ireland</h2>
+      <p>GOV.UK distinguishes the short birth certificate, with the baby's details only, from the full one, which includes the parents. HM Passport Office asks for the full certificate. If you are submitting a Spanish certificate for a British passport or nationality matter, the literal is the equivalent.</p>
+      <p>The UK, Ireland and the US are not parties to the multilingual certificate convention, so I would not count on that format for any of them. Ireland has a different advantage: as an EU Member State it applies Regulation (EU) 2016/1191, which removes the apostille requirement for birth certificates moving between EU countries. More on Irish paperwork on the <a href="/en/sworn-translation-ireland-spain">Ireland page</a>.</p>
+
+      <h2>When the certificate is foreign and the procedure is in Spain</h2>
+      <p>The same question comes up in reverse. For Spain, always get the long version of your own certificate. In a family reunification or a nationality file, what the Spanish authorities need to see is parentage, and a UK short certificate does not show the parents at all.</p>
+      <p>Otherwise the usual rules for foreign documents apply. For nationality by residence, the Ministry of Justice asks for the applicant's birth certificate "duly translated and legalised", which for Hague Convention countries such as the US and the UK means an apostille. For visas, the Los Angeles and Miami consulates want family members' civil certificates issued within the last six months, so a certified copy from years ago may not do. If you are putting a visa file together, start with <a href="/en/sworn-translations-spanish-visas">sworn translations for Spanish visas</a>.</p>
+
+      <h2>What the translation costs</h2>
+      <p>The same either way: ${eur("partida-nacimiento")} (about $${toUsd(priceOf("partida-nacimiento"))}), a flat price for the whole document including its apostille, up to ${FIXED_PRICE_MAX_PAGES} pages. A modern literal runs to one or two. Old handwritten entries copied from the registry book can be longer or hard to read, and I look at those before quoting. All rates are on the <a href="/en/precios">prices page</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%20need%20a%20birth%20certificate%20translated">Send me the certificate on WhatsApp</a>, or a phone photo if you do not have the PDF yet, and I will confirm it is the right one before translating anything. You can also upload it on the <a href="/en/documentos">documents page</a>.</p>
+    `,
+    faq: [
+      {
+        q: "Does USCIS accept a Spanish extracto birth certificate?",
+        a: "The State Department's reciprocity schedule for Spain says both the extracto and the literal are valid. I still recommend the literal, because it reproduces the marginal notes (surname changes, corrections) and saves you ordering a second certificate later.",
+      },
+      {
+        q: "Does the multilingual certificate save me a translation?",
+        a: "It is designed for the countries that ratified the 1976 Vienna Convention. The US, the UK and Ireland are not parties, so for those destinations order the literal and have it translated.",
+      },
+      {
+        q: "Can you translate the electronic certificate with a CSV code?",
+        a: "Yes. The PDF issued by the Ministry of Justice's electronic office with a secure verification code is a valid certificate, and I translate from that file.",
+      },
+      {
+        q: "How much is a certified translation of a Spanish birth certificate?",
+        a: `${eur("partida-nacimiento")}, literal or extracto, apostille included if there is one, up to ${FIXED_PRICE_MAX_PAGES} pages.`,
+      },
+      {
+        q: "My certificate is old and handwritten. Is it usable?",
+        a: "For translation, yes, as long as it is legible. The receiving office may want a recent issue date, though: the Los Angeles and Miami consulates, for example, ask for civil certificates issued within the last six months.",
+      },
+    ],
+  },
+  {
+    slug: "us-apostille-secretary-of-state-or-department-of-state",
+    metaDescription:
+      "US apostille for Spain: which documents go to your Secretary of State and which to the US Department of State, with fees, timelines and common mistakes.",
+    translationOf: "apostilla-estados-unidos-secretary-of-state-departamento-de-estado",
+    title: "US apostille for Spain: Secretary of State or Department of State, document by document",
+    excerpt:
+      "The US has no single apostille office. Where a document goes depends on who signed it. How to route each paper, what it costs and the mistakes that set a Spanish visa file back by weeks.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["apostilla", "estados-unidos", "extranjeria"],
+    readingTime: "7 min",
+    image: "/fotos/blog/apostilla-estados-unidos-secretary-of-state-departamento-de-estado.webp",
+    alt: "Aerial view of the Washington State Capitol in Olympia, home to a Secretary of State's office that issues apostilles for state documents",
+    html: `
+      <p>The apostille comes from the authority behind the signature. That one idea settles most cases: a document signed by a federal official is apostilled by the US Department of State in Washington, and a document issued by a state is apostilled by that state. Sending a paper to the wrong office is the mistake I see most often in files arriving from the US, and it costs weeks. I'm Elena Peñaranda, a sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310). I translate apostilled American documents every week and have seen plenty that bounced for this reason.</p>
+
+      <h2>What goes to the Department of State</h2>
+      <p>The Office of Authentications handles documents signed by a US federal official, an American consular officer or a military notary. Its own examples:</p>
+      <ul>
+        <li>FBI background checks and federal court documents (Department of Justice);</li>
+        <li>certificates of naturalization (Homeland Security);</li>
+        <li>IRS tax residency certification;</li>
+        <li>documents from the Social Security Administration, the Office of Personnel Management or the Patent and Trademark Office.</li>
+      </ul>
+      <p>You apply on form DS-4194 and pay $20 per document. Published processing times are within five weeks of receipt by mail, or seven business days if you drop the documents off in person at 600 19th Street NW, Monday to Thursday between 7:30 and 9:00 am. There is a same-day emergency route for narrow cases. One instruction the office repeats: "Do not notarize your original document." A federal document must arrive with the agency's own signature.</p>
+      <p>For a Spanish visa, the federal document in nearly every file is the FBI check. The full sequence is in my post on the <a href="/en/blog/fbi-background-check-spanish-visa-apostille-translation-order">FBI background check for a Spanish visa</a>.</p>
+
+      <h2>What goes to the state</h2>
+      <p>Anything issued by a state or county: birth, marriage and death certificates, divorce decrees from state courts, notarised copies of diplomas and transcripts, powers of attorney, affidavits. Spain's consulate in Miami puts it the same way: federal documents go to the Department of State, and state documents to the Secretary of State of the state that issued them.</p>
+      <p>What counts is where the document was issued, never where you live now. If you married in Nevada and have since moved to Oregon, the marriage certificate goes to Nevada. A family that has lived in three states can easily end up dealing with three offices, each with its own form, fee and mailing address.</p>
+      <p>In most states the office is the Secretary of State. The Hague Conference's list of US authorities shows the exceptions: the Lieutenant Governor in Alaska, Hawaii and Utah; the Georgia Superior Court Clerks' Cooperative Authority in Georgia; the Division of Revenue in New Jersey. In the District of Columbia it is the Office of Notary Commissions and Authentications.</p>
+      <p>Fees are modest. These are the ones five offices publish as of December 2026:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Office</th><th>Fee per apostille</th></tr></thead>
+        <tbody>
+          <tr><td>California</td><td>$20 (plus $6 special handling in person)</td></tr>
+          <tr><td>Texas</td><td>$15</td></tr>
+          <tr><td>District of Columbia</td><td>$15</td></tr>
+          <tr><td>New York</td><td>$10</td></tr>
+          <tr><td>Florida</td><td>$10 ($20 for court-certified documents)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>The extra step nobody expects</h2>
+      <p>Some states will not apostille a local registrar's signature directly. The county comes first.</p>
+      <p>In California, a birth or death certificate signed by a county health officer or local registrar needs the county clerk's certification before the Secretary of State will touch it. New York applies the same logic to certificates from local registrars. New York City records are the fiddliest: a birth or death certificate has to be ordered with a Letter of Exemplification and certified by the New York County Clerk before it goes to the state's Department of State.</p>
+      <p>A typical case: a client born in Brooklyn mailed her birth certificate straight to Albany. It came back three weeks later because the two earlier steps were missing. With her consulate appointment already booked, she had to order a fresh certificate and start again.</p>
+
+      <h2>Notarised documents</h2>
+      <p>A notarised copy of a diploma, an affidavit or a power of attorney is apostilled in the state where the notary holds their commission, which is not always the state you live in. The DC office says so explicitly: notarised documents go to the notary's state. In New York, the County Clerk certifies the notary's signature first.</p>
+
+      <h2>What Spain expects to receive</h2>
+      <p>The US and Spain are both parties to the Hague Apostille Convention, so the apostille replaces consular legalisation and no further stamp is needed. The Miami consulate adds two points. An apostille has no expiry date of its own, but it follows the validity of the document underneath, so an FBI check issued eight months ago is out of date for a visa however perfect its apostille. And an apostilled photocopy cannot stand in for the original.</p>
+      <p>The sworn translation comes last, always in this order: apostille first, then translation, because I translate the document together with its apostille and both end up in the same signed PDF. The Washington consulate's wording is worth remembering: the translation does not need an apostille and the apostille does not need a translation. Spain's Foreign Ministry confirms that translations by its appointed sworn translators are valid in Spain with no further formalities.</p>
+      <p>The <a href="/en/sworn-translation-usa-spain">US documents page</a> lists what I translate most often and the prices. A birth certificate with its apostille, for example, is ${eur("partida-nacimiento")} (about $${toUsd(priceOf("partida-nacimiento"))}). If you are still deciding what to gather, the <a href="/en/spain-non-lucrative-visa-documents-checklist">non-lucrative visa checklist</a> shows which documents need an apostille at all.</p>
+      <p><a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%20have%20apostilled%20US%20documents%20that%20need%20a%20sworn%20translation%20for%20Spain">Send me the documents on WhatsApp</a> once the apostilles are attached, or earlier if you want me to tell you which office each one goes to. You get a closed quote in under two hours. You can also upload them on the <a href="/en/documentos">documents page</a>.</p>
+    `,
+    faq: [
+      {
+        q: "Who apostilles an FBI background check?",
+        a: "The US Department of State in Washington, because it is a federal document. You apply on form DS-4194 and pay $20 per document. A state Secretary of State cannot apostille it.",
+      },
+      {
+        q: "Where do I get an apostille for a US birth certificate?",
+        a: "From the state that issued it, usually the Secretary of State's office. In California and New York you may need the county clerk's certification first.",
+      },
+      {
+        q: "How long does a Department of State apostille take?",
+        a: "The office publishes within five weeks of receipt by mail and seven business days for in-person drop-off in Washington. Check current times before you send anything.",
+      },
+      {
+        q: "Does an apostille expire?",
+        a: "It has no expiry date of its own, but it follows the validity of the document. If the consulate wants a background check issued within the last six months, the date on the check is what counts.",
+      },
+      {
+        q: "Does the apostille need translating?",
+        a: "It is translated together with the document, inside the same sworn translation. No separate translation is needed, and the translation itself needs no apostille.",
+      },
+    ],
+  },
+  {
+    slug: "family-reunification-eu-family-card-spain-documents-translation",
+    metaDescription:
+      "Joining family in Spain: which foreign documents need an apostille and a sworn translation for reunification, family of Spaniards and the EU family card.",
+    translationOf: "reagrupacion-familiar-tarjeta-familiar-ciudadano-ue-documentos-traducir",
+    title: "Family reunification and the EU family member card in Spain: which foreign documents need translating",
+    excerpt:
+      "Spain has three separate routes for bringing or regularising family, and one shared requirement: proving the relationship with apostilled, translated documents. What each route asks for.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["extranjeria", "certificados", "apostilla"],
+    readingTime: "8 min",
+    image: "/fotos/blog/reagrupacion-familiar-tarjeta-familiar-ciudadano-ue-documentos-traducir.webp",
+    alt: "Two adults and a child seen from behind walking along a mountain track, illustrating a guide to family reunification documents for Spain",
+    html: `
+      <p>In all three of Spain's family immigration routes, what gets translated is mostly the proof of relationship: marriage and birth certificates, and sometimes police and medical certificates. What changes from one route to the next is who the family member already in Spain is. That decides the form, the office and the document list. I'm Elena Peñaranda, a sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310). This post sets out what Spain's Ministry of Inclusion and its consulates publish, as of December 2026, about the English-language documents that end up on my desk.</p>
+
+      <h2>First, work out which route is yours</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Who already lives in Spain</th><th>Route</th><th>Form</th></tr></thead>
+        <tbody>
+          <tr><td>A non-EU national with a residence permit</td><td>Family reunification, <em>reagrupación familiar</em> (Royal Decree 1155/2024, arts. 65-68)</td><td>EX-02</td></tr>
+          <tr><td>A Spanish citizen</td><td>Residence for family members of Spanish nationals (arts. 93-98)</td><td>EX-24</td></tr>
+          <tr><td>A citizen of the EU, the EEA or Switzerland</td><td>Residence card of a family member of a Union citizen (Royal Decree 240/2007)</td><td>EX-19</td></tr>
+        </tbody>
+      </table></div>
+      <p>One point trips up many couples. The spouse of a Spaniard uses form EX-19 only if the Spanish partner has previously exercised free movement by living in another EU country. Otherwise it is the EX-24.</p>
+
+      <h2>Family reunification</h2>
+      <p>This one has two stages. The resident applies at the immigration office (Oficina de Extranjería) in their province. Once approved, the family member applies for the visa at the consulate within two months. For the visa, the Ministry's information sheet lists original documents proving the family relationship, a criminal record certificate from the countries of residence over the last five years (for anyone of the age of criminal responsibility) and a medical certificate.</p>
+      <p>The London consulate spells out what proof of relationship means: the marriage certificate, proof of divorce where there was an earlier marriage, a registered partnership certificate, and the children's birth certificates.</p>
+
+      <h2>Family members of Spanish citizens</h2>
+      <p>This category arrived with the 2024 regulation. It covers, among others, a spouse or registered partner, an unregistered stable partner who can show at least twelve months of living together, and children under 26. The permit runs for five years and the application is free. A family member outside Spain applies for a visa, and the London consulate asks for a criminal record certificate issued within the last six months (the ACRO certificate, for UK residents) and a medical certificate issued within three months.</p>
+
+      <h2>EU family member card</h2>
+      <p>You apply once in Spain, at the immigration office or a police station, within three months of arrival. The paperwork centres on the relationship: the marriage or registered partnership certificate, birth certificates and, for children over 21 and for parents, evidence that they are dependent on the Union citizen.</p>
+
+      <h2>The translation rule, in the Ministry's words</h2>
+      <p>The information sheets repeat one formula. Documents from other countries must be translated into Spanish, or into the co-official language of the region where you apply, and legalised or apostilled unless a treaty exempts them. On who may translate, the reunification sheet says a sworn translator (<em>traductor jurado</em>). The EU-regime sheet is more precise: valid translations are those by a sworn translator-interpreter appointed by the Ministry of Foreign Affairs, or those made or endorsed by a consulate. A certified translation from a US agency or a UK translation company is not on that list, however good it is.</p>
+      <p>Documents from the US or the UK need a Hague apostille. Documents from another EU Member State do not: Regulation (EU) 2016/1191 abolished the apostille for birth, marriage and death certificates moving between EU countries and created multilingual standard forms to go with them. Ireland is inside that system. The UK, since Brexit, is outside it.</p>
+
+      <h2>What I usually translate in these files</h2>
+      <ul>
+        <li>The marriage certificate with its apostille. It is the central document when the spouse is the one joining.</li>
+        <li>The children's birth certificates, in the long or full version, because parentage is what is being proved. See <a href="/en/blog/spanish-birth-certificate-literal-or-extract-which-one">long versus short certificates</a>.</li>
+        <li>A divorce decree (decree absolute or final order, in England and Wales) or a former spouse's death certificate, if there was an earlier marriage.</li>
+        <li>The criminal record certificate. The FBI check has a route of its own, which I describe in <a href="/en/blog/fbi-background-check-spanish-visa-apostille-translation-order">this post</a>. For the British one, see the <a href="/en/acro-police-certificate-translation-spain">ACRO certificate page</a>.</li>
+        <li>The medical certificate, when the visa calls for one.</li>
+        <li>Evidence of financial dependency for adult children or parents: bank transfers, income certificates.</li>
+      </ul>
+      <p>A typical case: an American nurse resident in Madrid brings over her husband and two children. An Ohio marriage certificate, two birth certificates and the husband's FBI check, all apostilled. That is four documents of one or two pages at ${eur("certificado-matrimonio")} each: €${4 * priceOf("certificado-matrimonio")} in total (about $${toUsd(4 * priceOf("certificado-matrimonio"))}).</p>
+
+      <h2>What I could not confirm</h2>
+      <p>The information sheets set no maximum age for marriage and birth certificates in these three routes. Some offices apply one in practice, and some consulates publish one for other visas, so ask yours before ordering certificates. A written answer is best.</p>
+
+      <h2>Prices and turnaround</h2>
+      <p>A marriage or birth certificate with its apostille is ${eur("certificado-matrimonio")}, and a criminal record certificate is ${eur("antecedentes-penales")}. A file with many pages is quoted as a <a href="/en/full-visa-file-sworn-translation-spain">full visa file</a>. Translations of up to ${SAME_DAY_MAX_PAGES} pages are delivered the same day if they reach me before ${SAME_DAY_CUTOFF.en} Spanish time. The general rules for visa paperwork are on <a href="/en/sworn-translations-spanish-visas">sworn translations for Spanish visas</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%27m%20preparing%20a%20family%20residence%20application%20in%20Spain%20and%20need%20documents%20translated">Message me on WhatsApp</a> with the documents and the route you are applying under. I will tell you which ones need translating and send a closed price. You can also upload them on the <a href="/en/documentos">documents page</a>.</p>
+    `,
+    faq: [
+      {
+        q: "Which documents need translating for family reunification in Spain?",
+        a: "Those proving the relationship (marriage certificate, birth certificates, a divorce decree if there was an earlier marriage) and, at the visa stage, the criminal record certificate and the medical certificate, whenever they are not in Spanish.",
+      },
+      {
+        q: "Will Spain accept a certified translation done in the US or the UK?",
+        a: "The Ministry of Inclusion's information sheets accept translations by a sworn translator-interpreter appointed by the Spanish Ministry of Foreign Affairs, or those made or endorsed by a consulate. A foreign certified translation is not on that list.",
+      },
+      {
+        q: "Does my marriage certificate need an apostille?",
+        a: "If it comes from a Hague Convention country outside the EU, such as the US or the UK, yes. Between EU Member States, Regulation 2016/1191 removes the apostille for marriage, birth and death certificates.",
+      },
+      {
+        q: "I'm American and my wife is Spanish. EX-19 or EX-24?",
+        a: "The EX-24, unless she has exercised free movement by living in another EU country. In that case the EU regime and form EX-19 apply.",
+      },
+      {
+        q: "What does it cost to translate a family's documents?",
+        a: `A marriage certificate, a birth certificate or a criminal record certificate is ${eur("certificado-matrimonio")} each, apostille included, up to ${FIXED_PRICE_MAX_PAGES} pages. Files of more than ten pages get full-file pricing.`,
+      },
+    ],
+  },
+  {
+    slug: "cross-border-inheritance-spain-wills-death-certificates-translation",
+    metaDescription:
+      "Inheriting property in Spain from abroad: which wills, death certificates and probate documents need an apostille and a sworn Spanish translation.",
+    translationOf: "herencias-internacionales-testamentos-certificados-defuncion-traduccion-jurada",
+    title: "Inheritance in Spain with heirs or assets abroad: wills, death certificates and probate documents",
+    excerpt:
+      "When the deceased, the heirs and the assets sit in different countries, an estate is settled with paperwork from two legal systems. Which documents need translating, in which direction and with what formalities.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["certificados", "apostilla", "reino-unido", "estados-unidos"],
+    readingTime: "8 min",
+    image: "/fotos/blog/herencias-internacionales-testamentos-certificados-defuncion-traduccion-jurada.webp",
+    alt: "An old bound register with a quill resting on it, illustrating a guide to sworn translation of wills and inheritance documents for Spain",
+    html: `
+      <p>A cross-border estate needs translations in both directions. If a British or American owner of a Spanish flat or bank account dies, the Spanish notary needs the death certificate and the probate documents in Spanish. If a Spaniard dies leaving assets or heirs abroad, the Spanish will and declaration of heirs travel in English. I'm Elena Peñaranda, a sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310). Of all the work I take on, this reaches clients at the hardest time, so I try to make the paperwork side clear at least.</p>
+
+      <h2>The Spanish documents behind every estate</h2>
+      <p>Nothing is distributed in Spain until two certificates have been obtained from the Ministry of Justice. The certificate of last wills (<em>certificado de actos de última voluntad</em>) states whether the person made a Spanish will and before which notary. The certificate of life insurance contracts states whether any policies exist. Any interested person can request them, on form 790 with a fee of €3.86 each, but not until fifteen working days after the death.</p>
+      <p>This is where the first translation comes in. If the person died outside Spain, the Ministry requires the foreign death certificate "duly legalised and translated". In practice that means a UK or US death certificate with an apostille and a sworn translation.</p>
+      <p>Where there is no will, the heirs are established by a notarial declaration of heirs (<em>declaración de herederos abintestato</em>), which the notary prepares from the death certificate, the last wills certificate, the family book and two witnesses.</p>
+
+      <h2>Which country's law applies</h2>
+      <p>The EU Succession Regulation (650/2012) has applied since 17 August 2015. Its general rule is that an estate is governed by the law of the country where the deceased was habitually resident. The exception: a person may choose the law of their nationality, and the choice must be made expressly in a will or similar disposition. That is why wills made by British residents in Spain usually contain a choice-of-law clause, and why that clause deserves a careful translation.</p>
+      <p>The Regulation also created the European Certificate of Succession, which proves the status of heirs and executors in other Member States. Denmark and Ireland are outside it and the UK never took part, so it is no help for assets in Ireland or the UK. It does not cover tax either.</p>
+
+      <h2>A foreign national dies owning assets in Spain</h2>
+      <p>What I usually translate into Spanish for the notary, the bank or the Land Registry:</p>
+      <ul>
+        <li>the death certificate;</li>
+        <li>the foreign will, if there is one;</li>
+        <li>the document that shows who is entitled to deal with the estate at home. In England and Wales that is the grant of probate where there is a will, or letters of administration where there is none. In the US it comes from a probate court;</li>
+        <li>sometimes marriage or birth certificates proving how the heirs are related.</li>
+      </ul>
+      <p>I have not found an official page listing the requirements for each of these. They fall under the general rule for any foreign public document used in Spain: an apostille from the country of origin and a translation into Spanish. Exactly which documents are needed is decided by the notary handling the estate, and it varies from case to case, so ask before ordering copies and apostilles. If the estate includes a home, my post on <a href="/en/blog/buying-property-in-spain-documents-translation">property documents in Spain</a> explains the deeds and registry extracts you will meet.</p>
+      <p>A typical case: two brothers from Leeds inherit their mother's apartment on the Costa Blanca. The notary asked for the death certificate, the English will and the grant of probate, all three apostilled. Fourteen pages in total, which falls in the full-file band with a capped price.</p>
+
+      <h2>A Spaniard dies leaving assets or heirs abroad</h2>
+      <p>In the other direction I translate into English the death certificate, the last wills certificate, the authorised copy of the will, the declaration of heirs and, once signed, the deed of acceptance and distribution of the estate. Notarial documents are apostilled by the regional notaries' association, and civil registry or Ministry certificates follow their own apostille route. I go through that in <a href="/en/blog/spanish-notarial-deeds-powers-of-attorney-us-uk">Spanish notarial deeds for use in the US or UK</a>.</p>
+      <p>For England and Wales I can point to something specific. The probate forms on GOV.UK say a foreign death certificate must be accompanied by a translation, and the application form used where there is a will (PA1P) refers to an official translation. A sworn translation carries my certification, signature and stamp, and if a UK solicitor needs an extra statement in English, I add it.</p>
+
+      <h2>The deadline that bites</h2>
+      <p>Tax does not wait for translations. For non-residents, the Spanish Tax Agency sets the deadline for inheritance tax form 650 at six months from the death. If the estate is taxed by one of Spain's regions, check its deadline with your lawyer or adviser. With foreign apostilles involved, six months go quickly. I would order certificates and apostilles the same week the notary confirms the list.</p>
+
+      <h2>What it costs</h2>
+      <p>A death certificate with its apostille is one or two pages and costs the per-document minimum, €${MIN_DOC_PRICE}. Wills, grants and deeds go by the page at €${PRICE_PER_PAGE}, and once the set passes ten pages full-file pricing applies: never more than €${FILE_MID_CAP} up to ${FILE_MID_MAX_PAGES} pages, and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}. All rates are on the <a href="/en/precios">prices page</a>, and British families will find more on the page for <a href="/en/sworn-translation-british-residents-spain">British residents in Spain</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%20need%20inheritance%20documents%20translated%20for%20Spain">Send me the documents on WhatsApp</a>, or forward the list the notary gave you, and I will reply with a closed price and a delivery date. You can also upload everything on the <a href="/en/documentos">documents page</a>.</p>
+    `,
+    faq: [
+      {
+        q: "Does a foreign death certificate need translating for a Spanish inheritance?",
+        a: "Yes. To issue the certificate of last wills, the Spanish Ministry of Justice requires a foreign death certificate to be duly legalised and translated, and the notary will ask for the same.",
+      },
+      {
+        q: "Is a UK or US will valid for assets in Spain?",
+        a: "The EU Succession Regulation lets an estate be governed by the law of the deceased's nationality if they chose it expressly. To use the will before a Spanish notary, it and the probate document from the home country are presented with an apostille and a sworn translation. The notary decides exactly which documents are needed.",
+      },
+      {
+        q: "Does the European Certificate of Succession work in the UK or Ireland?",
+        a: "No. Ireland and Denmark are outside the Regulation and the UK never took part. Assets there go through the local procedure, with the Spanish documents translated.",
+      },
+      {
+        q: "How long do heirs have to file Spanish inheritance tax?",
+        a: "For non-residents, the Spanish Tax Agency sets six months from the death for form 650. Confirm the deadline for your case with your adviser.",
+      },
+      {
+        q: "What does it cost to translate inheritance documents?",
+        a: `A death certificate is €${MIN_DOC_PRICE}. Wills and deeds are €${PRICE_PER_PAGE} per page, with full-file pricing from ${FILE_MID_MIN_PAGES} pages (capped at €${FILE_MID_CAP} up to ${FILE_MID_MAX_PAGES} pages).`,
+      },
+    ],
+  },
+  {
+    slug: "spanish-notarial-deeds-powers-of-attorney-us-uk",
+    metaDescription:
+      "Using a Spanish notarial deed or power of attorney in the US or UK: the authorised copy, the apostille and a certified English translation, in order.",
+    translationOf: "escrituras-poderes-notariales-espanoles-eeuu-reino-unido",
+    title: "Using a Spanish notarial deed or power of attorney in the US or UK",
+    excerpt:
+      "A deed or power of attorney signed before a Spanish notary needs three things to work abroad: the right kind of copy, an apostille and an English translation the recipient will accept. The order, and the snags.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["apostilla", "reino-unido", "estados-unidos", "consejos"],
+    readingTime: "7 min",
+    image: "/fotos/blog/escrituras-poderes-notariales-espanoles-eeuu-reino-unido.webp",
+    alt: "A woman's hands pressing a notary's embossing seal onto a document, illustrating a guide to using Spanish notarial deeds abroad",
+    html: `
+      <p>The order is: authorised copy, apostille, sworn translation. Skip the first and you pay for the other two twice. I'm Elena Peñaranda, a sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310). I translate Spanish powers of attorney, property deeds, inheritance deeds and company documents into English for people who have to hand them to a bank, a lawyer or a registry in the United States or the United Kingdom.</p>
+
+      <h2>A Spanish notary is not a notary public</h2>
+      <p>Some context first if you are used to the American system. A Spanish <em>notario</em> is a senior lawyer who drafts the document, checks the parties' identity and capacity, and keeps the signed original permanently in the office archive (the <em>protocolo</em>). You never take the original home. What you receive is a copy, and there are two kinds.</p>
+      <p>The <em>copia autorizada</em>, or authorised copy, is a public document. It is signed by the notary and has the same legal value as the original deed. The <em>copia simple</em> is unsigned and for information only.</p>
+      <p>Abroad you need the authorised copy. Spain's General Council of Notaries says it is the copy that proves a power of attorney, and it is the only one that can be apostilled, because an apostille certifies a signature and the simple copy has none. People send me simple copies to translate quite often. I can translate them, but I always warn that if the recipient wants the apostilled document, the translation will have to be redone from the authorised copy, which has different closing wording, different stamps and the apostille.</p>
+
+      <h2>The notaries' association issues the apostille</h2>
+      <p>The US and the UK are both parties to the Hague Apostille Convention, so an apostille is enough and no consular legalisation is needed. Spain's Ministry of Justice states that apostilles on notarial documents are issued only by the regional notaries' associations (<em>colegios notariales</em>). The notary's office will normally arrange it if you ask when you sign. Anyone receiving the document can verify a Spanish apostille on the Ministry's e-Register (eregister.justicia.es) using the code printed on it, which is useful to mention to a bank's compliance team.</p>
+      <p>Then I translate the set: the deed and its apostille in a single sworn translation, signed electronically.</p>
+
+      <h2>Will a Spanish sworn translation be accepted?</h2>
+      <p>Neither the US nor the UK has sworn translators. I have also not found any US or UK authority that mentions translators appointed by the Spanish Foreign Ministry by name. What those authorities do publish is what a translation must contain, and a sworn translation meets it.</p>
+      <p>In the UK, the government's guidance on certifying a document says the translator should confirm in writing that it is a "true and accurate translation of the original document", with the date of the translation and the translator's full name and contact details. HM Land Registry's practice guide on powers of attorney asks for a certified translation where the power is in a foreign language.</p>
+      <p>In the US there is no single rule. For immigration, the federal regulation (8 CFR 103.2(b)(3)) requires a full English translation with the translator's certification of accuracy and competence. Banks, insurers, title companies and state courts each set their own policy. My certification states my name, my sworn translator number, the date, my signature and stamp, and I can add whatever English wording you are asked for. For USCIS I use theirs, as explained on the <a href="/en/certified-translation-uscis">certified translation for USCIS</a> page.</p>
+      <p>My advice is practical: email the recipient, ask what they require of the translation, and forward me the reply. A typical case: a client from Alicante had to close her late father's account at a Florida bank. The bank wanted the power of attorney with an apostille and a translation with a signed statement of accuracy. Because we knew that before starting, it went through first time.</p>
+
+      <h2>The consulate is not a shortcut for the UK</h2>
+      <p>Spanish consuls act as notaries, and a Spaniard living abroad can sign a power of attorney at the consulate for use in Spain. It does not work the other way round. The Spanish consulate in London says so in capital letters: powers of attorney granted at the consulate are not valid in the United Kingdom. If the power is for use in the UK, the usual routes are a Spanish notary plus apostille, or a UK practitioner following UK formalities. Your solicitor will say which they prefer.</p>
+
+      <h2>When the document travels the other way</h2>
+      <p>The reverse is more common than you might think: a power of attorney signed in the US to sell a flat in Spain. According to Spain's consulates, it can be signed in English before a US notary public, but it must be apostilled by the Secretary of State of the state where that notary is commissioned, and translated into Spanish. My guide to the <a href="/en/blog/us-apostille-secretary-of-state-or-department-of-state">US apostille</a> shows which office handles what, and the post on <a href="/en/blog/buying-property-in-spain-documents-translation">buying property in Spain</a> covers the rest of the paperwork. The Spanish notary who will rely on the power may have requirements of their own about its content, so show them the draft before you sign.</p>
+
+      <h2>What the translation costs</h2>
+      <p>Deeds are priced by the page: €${PRICE_PER_PAGE} per page, with a minimum of €${MIN_DOC_PRICE} per document. A power of attorney with its apostille usually runs to several pages. A sale or inheritance deed can pass twenty, and then full-file pricing applies: €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages. If time is short, the urgent service adds ${URGENCY_PCT}%. All rates are on the <a href="/en/precios">prices page</a>.</p>
+      <p><a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%20need%20a%20Spanish%20deed%20or%20power%20of%20attorney%20translated%20into%20English">Send me the deed on WhatsApp</a>, even if it is only the simple copy, so I can give you a closed price while the notary prepares the authorised copy and the apostille. You can also upload it on the <a href="/en/documentos">documents page</a>.</p>
+    `,
+    faq: [
+      {
+        q: "Can a copia simple of a Spanish deed be apostilled?",
+        a: "No. An apostille certifies the notary's signature, and a simple copy is unsigned. Ask the notary for an authorised copy (copia autorizada).",
+      },
+      {
+        q: "Who apostilles a Spanish notarial deed or power of attorney?",
+        a: "The regional notaries' association (colegio notarial). Spain's Ministry of Justice states that apostilles on notarial documents are issued only by these associations. The notary's office usually arranges it on request.",
+      },
+      {
+        q: "Is a Spanish sworn translation accepted in the US or UK?",
+        a: "Neither country has sworn translators, and each recipient sets its own requirements. UK government guidance asks for a statement that the translation is true and accurate, with the date and the translator's name and contact details. USCIS asks for a certification of accuracy and competence. A sworn translation includes that information, and it is worth confirming whether the recipient wants specific wording.",
+      },
+      {
+        q: "Is a power of attorney signed at the Spanish consulate in London valid in the UK?",
+        a: "No. The consulate itself warns that powers of attorney granted there are not valid in the United Kingdom. They are meant to take effect in Spain.",
+      },
+      {
+        q: "How much does it cost to translate a Spanish power of attorney into English?",
+        a: `€${PRICE_PER_PAGE} per page, with a minimum of €${MIN_DOC_PRICE} per document. Long deeds of ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages come to €${FILE_PER_PAGE} per page.`,
+      },
+    ],
+  },
+  {
+    slug: "sworn-english-translation-cost-spain-2027",
+    metaDescription: `What a sworn translation costs in Spain in 2027: from €${MIN_PRICE} per document, visa packs from €${pack("visa").price} and full files at €${FILE_PER_PAGE} a page. No per-word fees.`,
+    translationOf: "cuanto-cuesta-traduccion-jurada-ingles-2027",
+    title: "How much does a sworn translation cost in Spain in 2027? Per-document prices, packs and full visa files",
+    excerpt:
+      "My published rates in one place: fixed prices per certificate, a per-page rate for long documents, packs by procedure and full visa files, with worked examples in euros and approximate dollars.",
+    date: "2026-12-11",
+    updated: "2026-12-11",
+    author: "Elena Peñaranda Ortega",
+    tags: ["precios", "consejos"],
+    readingTime: "6 min",
+    image: "/fotos/blog/cuanto-cuesta-traduccion-jurada-ingles-2027.webp",
+    alt: "Euro banknotes on a calculator beside a keyboard, working out the cost of a sworn translation in Spain",
+    html: `
+      <p>If you are used to US or UK translation agencies, you probably expect a per-word rate and a quote that grows once someone has "reviewed the file". I price differently. A sworn translation between English and Spanish costs from <strong>€${MIN_PRICE} per document</strong> (about $${toUsd(MIN_PRICE)}), VAT included, and you get the final figure in writing before you pay anything. I'm Elena Peñaranda, sworn translator of English appointed by the Spanish Ministry of Foreign Affairs (no. 7310). These are the rates on my <a href="/en/precios">prices page</a>; if one changes during 2027, that page is the one that counts.</p>
+
+      <h2>Certificates with a fixed price</h2>
+      <p>The documents I translate every day have a flat price per document:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Document</th><th>Price, VAT included</th><th>Approx. in dollars</th></tr></thead>
+        <tbody>
+          <tr><td>Birth certificate</td><td>${eur("partida-nacimiento")}</td><td>$${toUsd(priceOf("partida-nacimiento"))}</td></tr>
+          <tr><td>Marriage certificate</td><td>${eur("certificado-matrimonio")}</td><td>$${toUsd(priceOf("certificado-matrimonio"))}</td></tr>
+          <tr><td>Criminal record certificate (FBI, ACRO, state police)</td><td>${eur("antecedentes-penales")}</td><td>$${toUsd(priceOf("antecedentes-penales"))}</td></tr>
+          <tr><td>Driving licence</td><td>${eur("permiso-conducir")}</td><td>$${toUsd(priceOf("permiso-conducir"))}</td></tr>
+          <tr><td>Employment certificate or payslip</td><td>${eur("certificado-empresa")}</td><td>$${toUsd(priceOf("certificado-empresa"))}</td></tr>
+          <tr><td>University degree, one page</td><td>${eur("titulo-universitario")}</td><td>$${toUsd(priceOf("titulo-universitario"))}</td></tr>
+        </tbody>
+      </table></div>
+      <p>That price covers the whole document up to ${FIXED_PRICE_MAX_PAGES} pages, apostille included. Beyond that, each extra page is €${PRICE_PER_PAGE}. A UK birth certificate with its apostille is two sides, so it costs ${eur("partida-nacimiento")}. A four-page certificate would be €${priceOf("partida-nacimiento") + 2 * PRICE_PER_PAGE}.</p>
+      <p>I charge in euros by card through Stripe. If your card is in dollars or pounds, your bank does the conversion, so treat the dollar column as a guide.</p>
+
+      <h2>Long documents: a per-page rate</h2>
+      <p>Contracts, deeds, transcripts, court orders, bank statements and medical reports are all different lengths, so they go by the page: <strong>€${PRICE_PER_PAGE} per page</strong>, with a minimum of €${MIN_DOC_PRICE} per document. A page is one side of the original, however dense. A 12-page lease comes to €${12 * PRICE_PER_PAGE}.</p>
+      <p>You send me a scan or a clear phone photo, I count the pages, and within 2 hours you have the price and the delivery date in writing. The figure does not change afterwards.</p>
+
+      <h2>Packs for visa applications and moves abroad</h2>
+      <p>Nobody applying for a Spanish visa translates one document. Most people have four or five, which is why I offer packs at a closed price:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Pack</th><th>What it covers</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Spain Visa Pack</td><td>Up to ${pack("visa").documents} documents and ${pack("visa").pages} pages</td><td>€${pack("visa").price}</td></tr>
+          <tr><td>Spain Visa Family Pack</td><td>Up to ${pack("visa-family").documents} documents and ${pack("visa-family").pages} pages, two adults</td><td>€${pack("visa-family").price}</td></tr>
+          <tr><td>Digital Nomad Visa Pack</td><td>Up to ${pack("nomad").documents} documents and ${pack("nomad").pages} pages</td><td>€${pack("nomad").price}</td></tr>
+          <tr><td>Ireland / UK Pack</td><td>Up to ${pack("ireland-uk").documents} documents and ${pack("ireland-uk").pages} pages</td><td>€${pack("ireland-uk").price}</td></tr>
+          <tr><td>Driving Licence Pack</td><td>Up to ${pack("driving").documents} documents and ${pack("driving").pages} pages</td><td>€${pack("driving").price}</td></tr>
+        </tbody>
+      </table></div>
+      <p>The Spain Visa Pack is built around the usual consulate list: FBI or police check, medical certificate, and a birth or marriage certificate. Bought one by one, those can reach €${pack("visa").separately.upTo}. One rule applies to every pack: if your documents add up to less on their own, you pay the lower amount. The <a href="/en/sworn-translations-spanish-visas">Spanish visas page</a> goes through each pack document by document.</p>
+
+      <h2>Full visa files</h2>
+      <p>Some files are too big for a pack. A digital nomad application with a contract, three months of statements and a degree is a typical one. Those are priced as a whole file:</p>
+      <ul>
+        <li>${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages: a closed price, never more than €${FILE_MID_CAP}.</li>
+        <li>${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages: €${FILE_PER_PAGE} per page. That is €${filePrice(20)} for 20 pages, €${filePrice(25)} for 25 and €${filePrice(30)} for 30.</li>
+        <li>Over ${FILE_PER_PAGE_MAX} pages: a closed price for the whole file, quoted within 2 hours.</li>
+      </ul>
+      <p>Thirty pages at the single-document rate would be €${30 * PRICE_PER_PAGE}. As a full file they are €${filePrice(30)}. There are more examples on the <a href="/en/full-visa-file-sworn-translation-spain">full visa file page</a>.</p>
+
+      <h2>What is included, and what is extra</h2>
+      <p>The price includes the translation, my certification with signature and stamp, a copy of the original attached to it, and a digitally signed PDF, which is what most Spanish consulates and offices accept today. VAT is included too. There is no notarisation fee because a Spanish sworn translation does not need a notary: my appointment is what makes it official.</p>
+      <p>Two things are extra. If the office insists on paper, I courier the signed original to you and the shipping cost is stated in the quote. And urgency: the standard turnaround carries no surcharge (same day up to ${SAME_DAY_MAX_PAGES} pages if the document reaches me before ${SAME_DAY_CUTOFF.en} Madrid time, ${OVER_LIMIT_HOURS} hours for up to ${OVER_LIMIT_MAX_PAGES} pages), but if you need a large file faster than that, a surcharge of up to ${URGENCY_PCT}% may apply. I confirm it in writing before starting.</p>
+      <p>The apostille is not something I can issue or include. It comes from the authority in the country that issued the document, and I translate it along with the document.</p>
+
+      <h2>Three typical orders</h2>
+      <p>A couple from Texas applying for the non-lucrative visa usually sends two FBI checks, two medical certificates and a marriage certificate, each with its apostille. Five documents for two adults is what the Spain Visa Family Pack covers, so the most they pay is €${pack("visa-family").price}. If the page count means the documents cost less individually, they pay that instead.</p>
+      <p>A British retiree on the Costa Blanca exchanging a UK licence needs both sides of the photocard translated: ${eur("permiso-conducir")}, delivered the same day. If the traffic office also wants the DVLA record, the Driving Licence Pack covers both for €${pack("driving").price}.</p>
+      <p>And a software developer with a 25-page digital nomad file pays €${filePrice(25)} for all of it, with one delivery date.</p>
+
+      <h2>Getting your price today</h2>
+      <p>Send the documents by <a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%27d%20like%20a%20price%20for%20the%20sworn%20translation%20of%20my%20documents">WhatsApp</a> or upload them on the <a href="/en/documentos">documents page</a>, and tell me which consulate or office they are for. I work every day from 9:00 to 23:00 Madrid time and reply within 2 hours. Messages that arrive overnight are answered before 9:00, which usually means the quote is waiting when the US East Coast wakes up.</p>
+    `,
+    faq: [
+      {
+        q: "Do you charge per word?",
+        a: `No. Standard certificates have a flat price per document (from €${MIN_PRICE}) and long documents are €${PRICE_PER_PAGE} per page with a €${MIN_DOC_PRICE} minimum. You get the closed price in writing before you pay.`,
+      },
+      {
+        q: "Is translating the apostille charged separately?",
+        a: `Not on fixed-price documents: the price covers the document and its apostille up to ${FIXED_PRICE_MAX_PAGES} pages. On per-page documents the apostille counts as one more page if it has to be translated.`,
+      },
+      {
+        q: "Can I pay in dollars or pounds?",
+        a: "Prices are charged in euros by card through Stripe. Any international card works, and your bank applies its exchange rate. The dollar figures in this article are approximate.",
+      },
+      {
+        q: "Is Spanish into English more expensive than English into Spanish?",
+        a: "No. The rate is the same in both directions.",
+      },
+      {
+        q: "Is there a rush fee?",
+        a: `Not for the standard turnaround: up to ${SAME_DAY_MAX_PAGES} pages are delivered the same day at no extra cost. A surcharge of up to ${URGENCY_PCT}% may apply only if you need a large file faster than standard, and I confirm it in writing first.`,
       },
     ],
   },
