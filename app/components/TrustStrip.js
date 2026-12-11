@@ -4,8 +4,8 @@
 // de cinco hechos en Manrope 500, sin iconos ni tarjetas. En la home va bajo
 // el hero; en el resto de páginas públicas la pinta SiteShell bajo la
 // cabecera (GlobalTrustStrip la oculta en las portadas y en las páginas
-// legales). El dato de reseñas («N reseñas en Google y
-// Trustpilot · 5,0 en Google») sale de content/reviews.js → REVIEW_STATS y enlaza a la
+// legales). El dato de reseñas («N reseñas de 5 estrellas en Google y
+// Trustpilot») sale de content/reviews.js → REVIEW_STATS y enlaza a la
 // sección de opiniones de la portada (/#opiniones, /en#opiniones); la
 // garantía, de content/site.js. Si no hay reseñas publicables, el dato se
 // sustituye por "Traducciones válidas ante organismos oficiales".

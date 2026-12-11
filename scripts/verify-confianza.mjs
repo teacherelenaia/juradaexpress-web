@@ -3,7 +3,7 @@
 // Comprueba, sobre todas las URL de /sitemap.xml, que cada página pública
 // (todas menos aviso legal, privacidad y cookies) lleva la franja de
 // confianza: el número total de reseñas (REVIEW_STATS de content/reviews.js:
-// Google + Trustpilot, «N reseñas en Google y Trustpilot…» / «N reviews on Google and Trustpilot…»)
+// Google + Trustpilot, «N reseñas de 5 estrellas…» / «N five-star reviews…»)
 // y la garantía de corrección
 // (GUARANTEE_SHORT, «Si la rechazan por un error mío, la corrijo gratis» /
 // «If it’s rejected because of my mistake, I fix it free»). Las tres páginas
@@ -75,9 +75,7 @@ for (const path of paths) {
   }
   const html = decode(await res.text());
   const en = path === "/en" || path.startsWith("/en/");
-  const reviews = en
-    ? `${REVIEW_COUNT} reviews on Google and Trustpilot`
-    : `${REVIEW_COUNT} reseñas en Google y Trustpilot`;
+  const reviews = en ? `${REVIEW_COUNT} five-star reviews` : `${REVIEW_COUNT} reseñas`;
   const guarantee = GUARANTEE[en ? "en" : "es"];
   // Solo la franja (TrustStrip, un <section>): las landings de ACRO, FBI y
   // visados llevan además su propia fila de hechos (<ul>) bajo el H1.

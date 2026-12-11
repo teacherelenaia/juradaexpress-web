@@ -27,7 +27,7 @@ const PATH_EN = "/en/fbi-background-check-translation-spain";
 const PRICE = DOCUMENTS.find((d) => d.id === "antecedentes-penales").price;
 const PRICE_USD = toUsd(PRICE);
 
-// «N reseñas en Google y Trustpilot · 5,0 en Google»: recuento y
+// «N reseñas de 5 estrellas en Google y Trustpilot»: recuento y
 // texto de content/reviews.js (REVIEW_STATS); enlaza a /#opiniones.
 const reviewsEn = REVIEW_TEXT.en.total;
 const reviewsEs = REVIEW_TEXT.es.total;

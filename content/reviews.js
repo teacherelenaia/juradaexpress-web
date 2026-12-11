@@ -13,9 +13,9 @@
 // este archivo.
 //
 // La puntuación de Trustpilot se muestra SIEMPRE con su TrustScore real,
-// nunca redondeada a 5: el TrustScore no es la media de estrellas. Por eso
-// ningún texto dice «N reseñas de 5 estrellas» del conjunto: se da el total
-// y, aparte, la nota de Google.
+// nunca redondeada a 5: el TrustScore no es la media de estrellas (hoy las
+// 45 opiniones son de cinco estrellas y el TrustScore es 4,8). `fiveStarPct`
+// es el porcentaje de opiniones de Trustpilot con cinco estrellas.
 //
 // Las reseñas de REVIEWS se copian literalmente de la ficha de Google
 // Business "Jurada Express" y de https://es.trustpilot.com/review/juradaexpress.es.
@@ -59,7 +59,7 @@
 
 export const REVIEW_STATS = {
   google: { rating: 5.0, count: 115, url: 'https://www.google.com/maps/place/?q=place_id:ChIJPXZn2WGBYw0ROKmS0IqD-rk' },
-  trustpilot: { trustScore: 4.8, count: 45, url: 'https://es.trustpilot.com/review/juradaexpress.es' },
+  trustpilot: { trustScore: 4.8, count: 45, fiveStarPct: 100, url: 'https://es.trustpilot.com/review/juradaexpress.es' },
   updated: '2026-12-11',
 };
 export const TOTAL_REVIEWS = REVIEW_STATS.google.count + REVIEW_STATS.trustpilot.count;
@@ -68,6 +68,13 @@ export const TOTAL_REVIEWS = REVIEW_STATS.google.count + REVIEW_STATS.trustpilot
 // GOOGLE_BUSINESS_URL para el sameAs y los enlaces que ya la usaban).
 export const GOOGLE_REVIEWS_URL = REVIEW_STATS.google.url;
 export const TRUSTPILOT_URL = REVIEW_STATS.trustpilot.url;
+
+// Los textos del conjunto dicen «N reseñas de 5 estrellas» solo si Google
+// está en 5,0 y el 100 % de las opiniones de Trustpilot son de cinco
+// estrellas. Si alguna de las dos condiciones deja de cumplirse, dicen
+// «N reseñas en Google y Trustpilot · 5,0 en Google».
+export const ALL_FIVE_STAR =
+  REVIEW_STATS.google.rating >= 5 && REVIEW_STATS.trustpilot.fiveStarPct === 100;
 
 const NUM_LOCALE = { es: "es-ES", en: "en-GB" };
 /** Nota con un decimal en el formato del idioma: 5,0 / 5.0; 4,8 / 4.8. */
@@ -94,11 +101,14 @@ export function trustpilotLabel(score, locale = "es") {
 // Textos derivados de REVIEW_STATS, en un único sitio para toda la web.
 export const REVIEW_TEXT = {
   es: {
-    // `total` (franja de confianza y filas de hechos de las landings):
-    // total de las dos fuentes y, aparte, la nota de Google. `totalLong`
-    // (/llms.txt, que detalla después cada nota): solo el total.
-    total: `${TOTAL_REVIEWS} reseñas en Google y Trustpilot · ${formatScore(REVIEW_STATS.google.rating, "es")} en Google`,
-    totalLong: `${TOTAL_REVIEWS} reseñas en Google y Trustpilot`,
+    // `total`: franja de confianza y filas de hechos de las landings.
+    // `totalLong`: /llms.txt, que detalla después la nota de cada fuente.
+    total: ALL_FIVE_STAR
+      ? `${TOTAL_REVIEWS} reseñas de 5 estrellas en Google y Trustpilot`
+      : `${TOTAL_REVIEWS} reseñas en Google y Trustpilot · ${formatScore(REVIEW_STATS.google.rating, "es")} en Google`,
+    totalLong: ALL_FIVE_STAR
+      ? `${TOTAL_REVIEWS} reseñas de 5 estrellas en Google y Trustpilot`
+      : `${TOTAL_REVIEWS} reseñas en Google y Trustpilot`,
     google: `${formatScore(REVIEW_STATS.google.rating, "es")} · ${REVIEW_STATS.google.count} reseñas en Google`,
     trustpilot: `Trustpilot · ${trustpilotLabel(REVIEW_STATS.trustpilot.trustScore, "es")} · ${formatScore(REVIEW_STATS.trustpilot.trustScore, "es")} · ${REVIEW_STATS.trustpilot.count} opiniones`,
     seeGoogle: `Ver las ${REVIEW_STATS.google.count} en Google`,
@@ -106,8 +116,12 @@ export const REVIEW_TEXT = {
     href: "/#opiniones",
   },
   en: {
-    total: `${TOTAL_REVIEWS} reviews on Google and Trustpilot · ${formatScore(REVIEW_STATS.google.rating, "en")} on Google`,
-    totalLong: `${TOTAL_REVIEWS} reviews on Google and Trustpilot`,
+    total: ALL_FIVE_STAR
+      ? `${TOTAL_REVIEWS} five-star reviews on Google and Trustpilot`
+      : `${TOTAL_REVIEWS} reviews on Google and Trustpilot · ${formatScore(REVIEW_STATS.google.rating, "en")} on Google`,
+    totalLong: ALL_FIVE_STAR
+      ? `${TOTAL_REVIEWS} five-star reviews on Google and Trustpilot`
+      : `${TOTAL_REVIEWS} reviews on Google and Trustpilot`,
     google: `${formatScore(REVIEW_STATS.google.rating, "en")} · ${REVIEW_STATS.google.count} Google reviews`,
     trustpilot: `Trustpilot · ${trustpilotLabel(REVIEW_STATS.trustpilot.trustScore, "en")} · ${formatScore(REVIEW_STATS.trustpilot.trustScore, "en")} · ${REVIEW_STATS.trustpilot.count} reviews`,
     seeGoogle: `See all ${REVIEW_STATS.google.count} on Google`,
