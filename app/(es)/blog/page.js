@@ -46,7 +46,7 @@ export default function BlogPage() {
                   src={post.image}
                   alt={post.alt || post.title}
                   width="1200"
-                  height="675"
+                  height="630"
                   loading="lazy"
                   className="aspect-video h-44 w-full object-cover"
                 />
