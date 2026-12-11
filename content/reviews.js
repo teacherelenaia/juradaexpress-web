@@ -7,13 +7,15 @@
 // con «N reseñas» leen de aquí. Ni Google ni Trustpilot ofrecen API
 // gratuita: ACTUALIZAR A MANO (y cambiar `updated`).
 //
-// Historial de Google: 5,0 · 80 a 14/11/2026 (65 a 03/11/2026, 51 a
-// 16/10/2026, 49 a 15/10/2026, 41 a 12/10/2026, 35 a 08/10/2026, 24 a
-// 26/09/2026 y 7 a 07/09/2026). Trustpilot, 14/11/2026: TrustScore 4,6,
-// 18, todas de cinco estrellas (antes 4,3 · 7 a 03/11/2026).
+// Cifras comprobadas el 11/12/2026: Google 5,0 con 115 reseñas;
+// Trustpilot, TrustScore 4,8 («Excelente») con 45 opiniones; 160 entre las
+// dos. El historial de cifras anteriores está en el historial de git de
+// este archivo.
 //
-// La puntuación de Trustpilot se muestra SIEMPRE con su TrustScore real
-// (4,6), nunca redondeada a 5: el TrustScore no es la media de estrellas.
+// La puntuación de Trustpilot se muestra SIEMPRE con su TrustScore real,
+// nunca redondeada a 5: el TrustScore no es la media de estrellas (hoy las
+// 45 opiniones son de cinco estrellas y el TrustScore es 4,8). `fiveStarPct`
+// es el porcentaje de opiniones de Trustpilot con cinco estrellas.
 //
 // Las reseñas de REVIEWS se copian literalmente de la ficha de Google
 // Business "Jurada Express" y de https://es.trustpilot.com/review/juradaexpress.es.
@@ -56,28 +58,26 @@
 //   [[COMPLETAR opcional: día exacto de cada reseña de Google]]
 
 export const REVIEW_STATS = {
-  google: { rating: 5.0, count: 80, url: 'https://www.google.com/maps/place/?q=place_id:ChIJPXZn2WGBYw0ROKmS0IqD-rk' },
-  trustpilot: { trustScore: 4.6, count: 18, fiveStarPct: 100, url: 'https://es.trustpilot.com/review/juradaexpress.es' },
-  updated: '2026-11-14',
+  google: { rating: 5.0, count: 115, url: 'https://www.google.com/maps/place/?q=place_id:ChIJPXZn2WGBYw0ROKmS0IqD-rk' },
+  trustpilot: { trustScore: 4.8, count: 45, fiveStarPct: 100, url: 'https://es.trustpilot.com/review/juradaexpress.es' },
+  updated: '2026-12-11',
 };
-export const TOTAL_REVIEWS = REVIEW_STATS.google.count + REVIEW_STATS.trustpilot.count; // 98
+export const TOTAL_REVIEWS = REVIEW_STATS.google.count + REVIEW_STATS.trustpilot.count;
 
 // URLs de las dos fichas (content/site.js reexporta la de Google como
 // GOOGLE_BUSINESS_URL para el sameAs y los enlaces que ya la usaban).
 export const GOOGLE_REVIEWS_URL = REVIEW_STATS.google.url;
 export const TRUSTPILOT_URL = REVIEW_STATS.trustpilot.url;
 
-// Reseñas de cinco estrellas entre las dos fuentes. Si coincide con
-// TOTAL_REVIEWS (hoy: 80 de Google con nota 5,0 + 18 de Trustpilot, el
-// 100 % de cinco estrellas), los textos dicen «N reseñas de cinco
-// estrellas»; si algún día deja de coincidir, dicen solo «N reseñas».
-const FIVE_STAR_REVIEWS =
-  (REVIEW_STATS.google.rating >= 5 ? REVIEW_STATS.google.count : 0) +
-  Math.round((REVIEW_STATS.trustpilot.count * REVIEW_STATS.trustpilot.fiveStarPct) / 100);
-export const ALL_FIVE_STAR = FIVE_STAR_REVIEWS === TOTAL_REVIEWS;
+// Los textos del conjunto dicen «N reseñas de 5 estrellas» solo si Google
+// está en 5,0 y el 100 % de las opiniones de Trustpilot son de cinco
+// estrellas. Si alguna de las dos condiciones deja de cumplirse, dicen
+// «N reseñas en Google y Trustpilot · 5,0 en Google».
+export const ALL_FIVE_STAR =
+  REVIEW_STATS.google.rating >= 5 && REVIEW_STATS.trustpilot.fiveStarPct === 100;
 
 const NUM_LOCALE = { es: "es-ES", en: "en-GB" };
-/** Nota con un decimal en el formato del idioma: 5,0 / 5.0; 4,6 / 4.6. */
+/** Nota con un decimal en el formato del idioma: 5,0 / 5.0; 4,8 / 4.8. */
 export function formatScore(n, locale = "es") {
   return n.toLocaleString(NUM_LOCALE[locale] || NUM_LOCALE.es, {
     minimumFractionDigits: 1,
@@ -101,12 +101,13 @@ export function trustpilotLabel(score, locale = "es") {
 // Textos derivados de REVIEW_STATS, en un único sitio para toda la web.
 export const REVIEW_TEXT = {
   es: {
-    // Franja de confianza (con «5»), páginas de servicio («cinco»).
+    // `total`: franja de confianza y filas de hechos de las landings.
+    // `totalLong`: /llms.txt, que detalla después la nota de cada fuente.
     total: ALL_FIVE_STAR
       ? `${TOTAL_REVIEWS} reseñas de 5 estrellas en Google y Trustpilot`
-      : `${TOTAL_REVIEWS} reseñas en Google y Trustpilot`,
+      : `${TOTAL_REVIEWS} reseñas en Google y Trustpilot · ${formatScore(REVIEW_STATS.google.rating, "es")} en Google`,
     totalLong: ALL_FIVE_STAR
-      ? `${TOTAL_REVIEWS} reseñas de cinco estrellas en Google y Trustpilot`
+      ? `${TOTAL_REVIEWS} reseñas de 5 estrellas en Google y Trustpilot`
       : `${TOTAL_REVIEWS} reseñas en Google y Trustpilot`,
     google: `${formatScore(REVIEW_STATS.google.rating, "es")} · ${REVIEW_STATS.google.count} reseñas en Google`,
     trustpilot: `Trustpilot · ${trustpilotLabel(REVIEW_STATS.trustpilot.trustScore, "es")} · ${formatScore(REVIEW_STATS.trustpilot.trustScore, "es")} · ${REVIEW_STATS.trustpilot.count} opiniones`,
@@ -117,11 +118,11 @@ export const REVIEW_TEXT = {
   en: {
     total: ALL_FIVE_STAR
       ? `${TOTAL_REVIEWS} five-star reviews on Google and Trustpilot`
-      : `${TOTAL_REVIEWS} reviews on Google and Trustpilot`,
+      : `${TOTAL_REVIEWS} reviews on Google and Trustpilot · ${formatScore(REVIEW_STATS.google.rating, "en")} on Google`,
     totalLong: ALL_FIVE_STAR
       ? `${TOTAL_REVIEWS} five-star reviews on Google and Trustpilot`
       : `${TOTAL_REVIEWS} reviews on Google and Trustpilot`,
-    google: `${formatScore(REVIEW_STATS.google.rating, "en")} · ${REVIEW_STATS.google.count} reviews on Google`,
+    google: `${formatScore(REVIEW_STATS.google.rating, "en")} · ${REVIEW_STATS.google.count} Google reviews`,
     trustpilot: `Trustpilot · ${trustpilotLabel(REVIEW_STATS.trustpilot.trustScore, "en")} · ${formatScore(REVIEW_STATS.trustpilot.trustScore, "en")} · ${REVIEW_STATS.trustpilot.count} reviews`,
     seeGoogle: `See all ${REVIEW_STATS.google.count} on Google`,
     seeTrustpilot: `See all ${REVIEW_STATS.trustpilot.count} on Trustpilot`,
