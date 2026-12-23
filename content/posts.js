@@ -24,8 +24,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["consejos", "precios"],
     readingTime: "4 min",
-    image: "/blog/real-consejos.jpg",
-    alt: "Documentos y bolígrafo listos para pedir presupuesto de traducción jurada",
+    image: "/fotos/blog/como-pedir-presupuesto-rapido.webp",
+    alt: "Móvil con la calculadora abierta sobre unos papeles, junto a una libreta: pedir presupuesto de una traducción jurada",
     // IMPORTANTE: El contenido en HTML va entre backticks ( ` ... ` )
     html: `
       <p>Para preparar un <strong>presupuesto cerrado</strong>, envíanos:</p>
@@ -62,8 +62,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["academico", "precios"],
     readingTime: "5 min",
-    image: "/blog/real-academico.jpg",
-    alt: "Título universitario y expediente académico sobre una mesa",
+    image: "/fotos/blog/cuanto-cuesta-traducir-titulo-universitario.webp",
+    alt: "Graduada con toga que sostiene el birrete y el título universitario enrollado, listo para su traducción jurada",
     html: `
       <p>Si necesitas presentar tu título universitario ante una universidad extranjera, un colegio profesional o un organismo de homologación, necesitarás una <a href="/traduccion-jurada-titulo-universitario"><strong>traducción jurada</strong></a>, no una traducción normal. Esto es lo que debes saber antes de pedir presupuesto.</p>
       <h2>¿De qué depende el precio?</h2>
@@ -97,8 +97,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["apostilla", "consejos"],
     readingTime: "4 min",
-    image: "/blog/real-apostilla.jpg",
-    alt: "Sello de apostilla de La Haya sobre un documento oficial",
+    image: "/fotos/blog/que-es-la-apostilla-de-la-haya.webp",
+    alt: "Sellos de lacre y un tampón sobre un sobre azul, como los sellos que legalizan un documento con la apostilla de La Haya",
     html: `
       <p>Es una de las dudas más frecuentes antes de encargar una traducción jurada: <em>"¿tengo que apostillar mi documento antes o no?"</em>. Aquí te lo explico de forma sencilla.</p>
       <h2>¿Qué es la apostilla?</h2>
@@ -139,8 +139,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["validez", "consejos"],
     readingTime: "4 min",
-    image: "/blog/categoria-consejos.jpg",
-    alt: "Documentos legales sobre una mesa de trabajo",
+    image: "/fotos/blog/traduccion-jurada-vs-traduccion-certificada.webp",
+    alt: "Diccionario bilingüe abierto sobre un mapa de Inglaterra: traducción jurada y traducción certificada",
     html: `
       <p>Es habitual confundir estos términos, y elegir el tipo equivocado puede hacer que un organismo rechace tu documento. Aquí tienes la diferencia clara.</p>
       <h2>Traducción jurada</h2>
@@ -169,8 +169,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["academico", "apostilla"],
     readingTime: "5 min",
-    image: "/blog/categoria-academico.jpg",
-    alt: "Título universitario extranjero listo para homologar en España",
+    image: "/fotos/blog/homologacion-titulo-universitario-extranjero-espana.webp",
+    alt: "Claustro de piedra de una universidad histórica española, destino de quien homologa un título universitario extranjero",
     html: `
       <p>Si estudiaste fuera de España y quieres que tu título tenga validez aquí (para trabajar, opositar o seguir estudiando), necesitas pasar por el proceso de <strong>homologación o equivalencia</strong> del Ministerio de Educación. La traducción jurada es un paso obligatorio dentro de ese proceso.</p>
 
@@ -217,8 +217,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["extranjeria", "apostilla"],
     readingTime: "5 min",
-    image: "/blog/real-extranjeria.jpg",
-    alt: "Pasaporte y documentos para trámites de nacionalidad española",
+    image: "/fotos/blog/documentos-traducidos-nacionalidad-espanola-residencia.webp",
+    alt: "Fachada del Palacio de Cibeles en Madrid con la bandera española, para ilustrar los documentos de la nacionalidad española por residencia",
     html: `
       <p>El expediente de nacionalidad española por residencia exige aportar varios documentos del país de origen, y si no están en español, deben acompañarse de su <strong>traducción jurada</strong>. Esto es lo que normalmente se pide traducido.</p>
 
@@ -257,8 +257,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["consejos"],
     readingTime: "3 min",
-    image: "/blog/post-escanear.jpg",
-    alt: "Escaneando un documento oficial con el móvil",
+    image: "/fotos/blog/como-escanear-bien-documentos-con-el-movil.webp",
+    alt: "Manos que colocan una hoja sobre una mesa oscura junto a un móvil con la cámara abierta para escanear el documento",
     html: `
       <p>Un escaneo o foto de mala calidad es la causa más frecuente de retraso al pedir una traducción jurada: si el traductor no puede leer un dato con total claridad, tiene que pararse a confirmarlo contigo. Con estos consejos lo evitas.</p>
 
@@ -297,8 +297,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["extranjeria"],
     readingTime: "4 min",
-    image: "/blog/categoria-extranjeria.jpg",
-    alt: "Documentos de extranjería listos para traducción jurada",
+    image: "/fotos/blog/traduccion-jurada-tramites-extranjeria.webp",
+    alt: "Pasaporte abierto con las páginas llenas de sellos de entrada y salida, como los que acompañan a un trámite de extranjería",
     html: `
       <p>Los trámites de extranjería (arraigo, reagrupación familiar, renovaciones, tarjeta comunitaria de familiar) suelen requerir documentación del país de origen, que debe presentarse traducida de forma jurada al español.</p>
 
@@ -342,8 +342,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["conducir", "reino-unido", "precios"],
     readingTime: "5 min",
-    image: "/blog/post-conducir.jpg",
-    alt: "Pasaporte y documentos de viaje sobre un portátil, listos para el canje del permiso de conducir",
+    image: "/fotos/blog/traduccion-jurada-permiso-conducir.webp",
+    alt: "Mano al volante de un coche en una carretera recta y despejada, para el canje del permiso de conducir extranjero",
     html: `
       <p>Desde el acuerdo posterior al Brexit, los residentes británicos en España pueden <strong>canjear su permiso de conducir en la DGT</strong> sin repetir el examen. La noticia corrió rápido; lo que corre menos es la letra pequeña del expediente, y ahí es donde aparece la traducción jurada del carnet de conducir. Te cuento cuándo hace falta, cuánto cuesta y cómo evitar el error más común.</p>
 
@@ -385,8 +385,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["matrimonio", "extranjeria", "apostilla"],
     readingTime: "6 min",
-    image: "/blog/post-boda.jpg",
-    alt: "Certificados oficiales apilados para el expediente matrimonial del Registro Civil",
+    image: "/fotos/blog/documentos-para-casarse-en-espana-con-extranjero.webp",
+    alt: "Dos alianzas de oro sobre la entrada «marriage» de un diccionario inglés, para el expediente matrimonial en el Registro Civil",
     html: `
       <p>Preparar una boda ya da trabajo; preparar el <strong>expediente matrimonial</strong> cuando uno de los dos es extranjero, más. La buena noticia: la lista de documentos es corta y siempre parecida. La mala: casi todos caducan, y pedir las cosas en el orden equivocado obliga a empezar de nuevo. Esto es lo que el Registro Civil te va a pedir y cómo organizarlo bien a la primera.</p>
 
@@ -435,8 +435,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["reino-unido", "extranjeria", "validez"],
     readingTime: "9 min",
-    image: "/blog/post-visado-uk.jpg",
-    alt: "Manos revisando un formulario oficial sobre una carpeta de documentos para un visado",
+    image: "/fotos/blog/traduccion-jurada-visado-reino-unido.webp",
+    alt: "Torre Victoria del Palacio de Westminster en Londres, para la traducción jurada de documentos ante el Home Office",
     html: `
       <p>El Home Office <strong>no exige traducción jurada</strong>: pide una <em>certified translation</em>, es decir, una traducción completa acompañada de la confirmación del traductor de que es fiel al original, con su nombre, firma, fecha y datos de contacto. La traducción jurada española cumple esos requisitos y va más allá, porque la firma una traductora nombrada por el Ministerio de Asuntos Exteriores cuyo número puede comprobar cualquier funcionario. Merece la pena elegir la jurada cuando el mismo documento va a servir también en España, cuando lo pide un abogado o un tribunal, o cuando quieres que nadie discuta quién firmó la traducción. Los certificados habituales (nacimiento, matrimonio, antecedentes penales) cuestan <strong>desde ${MIN_PRICE} €</strong> y se entregan en el día (hasta 10 páginas). Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y en esta guía te cuento qué documentos españoles se traducen para un visado, para el <em>settled status</em> y para la nacionalidad británica, y cuándo basta con la certificada.</p>
 
@@ -554,8 +554,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["academico", "reino-unido", "precios"],
     readingTime: "8 min",
-    image: "/blog/post-ucas.jpg",
-    alt: "Estudiante trabajando en la biblioteca — solicitudes a universidades del Reino Unido",
+    image: "/fotos/blog/estudiar-en-reino-unido-traduccion-expediente.webp",
+    alt: "Edificio de piedra cubierto de hiedra de Christ Church, en Oxford: estudiar en una universidad del Reino Unido",
     html: `
       <p>Para estudiar en el Reino Unido necesitas traducir al inglés, con una <em>certified translation</em>, los documentos académicos y de identidad que estén en español: para un <strong>grado</strong>, el título de Bachiller y las notas de Bachillerato y EBAU; para un <strong>máster</strong>, el <a href="/traduccion-jurada-titulo-universitario">título universitario</a> y el expediente académico; para un <strong>intercambio o Erasmus</strong>, casi nada, porque tu universidad española emite los certificados en inglés; y para el <strong>visado de estudiante</strong>, además, los justificantes económicos si están en español. La traducción jurada española cumple los requisitos británicos de <em>certified translation</em> con holgura. El título universitario cuesta <strong>${eur("titulo-universitario")}</strong> y se entrega en el día; el expediente se presupuesta al verlo. Soy Elena Peñaranda, traductora jurada de inglés nº 7310 del MAEC, y cada verano traduzco expedientes de estudiantes que se van a Reino Unido; esto es lo que les explico antes de empezar.</p>
 
@@ -674,8 +674,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["plazos", "consejos"],
     readingTime: "5 min",
-    image: "/blog/post-plazos.jpg",
-    alt: "Reloj de pulsera junto a un documento — plazos de entrega de la traducción jurada",
+    image: "/fotos/blog/cuanto-tarda-una-traduccion-jurada.webp",
+    alt: "Agenda abierta con un bolígrafo y un reloj de mesa al fondo: plazos de entrega de una traducción jurada",
     html: `
       <p>"¿Para cuándo la tendría?" es, con diferencia, la pregunta que más recibo. Y merece una respuesta honesta, no un "¡ya mismo!" comercial. Estos son mis plazos reales por tipo de documento, qué cosas los alargan y cómo funcionan las urgencias de verdad.</p>
 
@@ -724,8 +724,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["validez", "consejos"],
     readingTime: "5 min",
-    image: "/blog/post-firma-digital.jpg",
-    alt: "Pluma sobre un documento — firma de una traducción jurada digital",
+    image: "/fotos/blog/traduccion-jurada-digital-firma-electronica.webp",
+    alt: "Mano con un lápiz digital sobre la pantalla de una tableta, como al firmar electrónicamente una traducción jurada en PDF",
     html: `
       <p>Todavía me lo preguntan cada semana: <em>"¿seguro que el PDF vale? ¿No necesito el papel con el sello en tinta?"</em>. La respuesta corta: el PDF con firma electrónica <strong>vale</strong>, y hoy es la forma habitual de entregar y presentar traducciones juradas. La respuesta larga, con sus matices, es esta.</p>
 
@@ -786,8 +786,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["nomada-digital", "extranjeria", "apostilla"],
     readingTime: "6 min",
-    image: "/blog/post-nomada-digital.jpg",
-    alt: "Pasaporte y documentos de viaje sobre un portátil, preparados para un expediente de visado de nómada digital",
+    image: "/fotos/blog/documentos-visado-nomada-digital-apostilla-traduccion-jurada.webp",
+    alt: "Portátil en la mesa de un balcón con el mar al fondo: teletrabajar desde España con el visado de nómada digital",
     html: `
       <p>El visado de nómada digital (la autorización de residencia para teletrabajo internacional que creó la Ley 28/2022) es el expediente con más documentos de los que traduzco. Vienen de dos o tres países distintos, los emiten administraciones, empresas, bancos y universidades, y casi todos tienen que llegar al consulado o a la UGE en español. Esta guía va documento a documento: cuál necesita apostilla, cuál necesita <a href="/traduccion-jurada-visado-nomada-digital">traducción jurada</a> y en qué orden se prepara todo.</p>
 
@@ -843,8 +843,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["uscis", "validez", "estados-unidos"],
     readingTime: "6 min",
-    image: "/blog/post-uscis-jurada-certificada.jpg",
-    alt: "Persona con traje firmando un documento con pluma, como en la certificación de una traducción",
+    image: "/fotos/blog/traduccion-jurada-o-certificada-uscis-espana.webp",
+    alt: "Estatua de la Libertad con los rascacielos de Manhattan al fondo, para la traducción certificada que pide USCIS",
     html: `
       <p>Cada semana me llegan dos preguntas parecidas desde los dos lados del Atlántico. Desde Estados Unidos: <em>"¿Tu traducción jurada vale para USCIS?"</em>. Desde España: <em>"Me han hecho una certified translation en Nueva York, ¿la acepta extranjería?"</em>. La respuesta a las dos es que son documentos distintos, para organismos distintos, y que conviene saber cuál necesitas antes de encargar nada.</p>
 
@@ -907,8 +907,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["india", "extranjeria", "apostilla"],
     readingTime: "6 min",
-    image: "/blog/post-india-mea.jpg",
-    alt: "Estantería de biblioteca universitaria con un portátil en primer plano",
+    image: "/fotos/blog/documentos-indios-visado-espana-apostilla-mea.webp",
+    alt: "Edificio del Secretariado en Nueva Delhi reflejado en el agua, sede del Gobierno indio que apostilla los documentos a través del MEA",
     html: `
       <p>India es, después de Reino Unido y Estados Unidos, el país desde el que más consultas recibo: estudiantes que van a un máster en España, ingenieros con contrato, familias que se reagrupan y cada vez más teletrabajadores que piden el <a href="/traduccion-jurada-visado-nomada-digital">visado de nómada digital</a>. Todos se encuentran con la misma cadena de trámites: atestación, apostilla del MEA y traducción jurada al español. Esta guía explica la cadena en orden y qué documentos la recorren.</p>
 
@@ -966,8 +966,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["emigrar", "reino-unido", "irlanda", "canada", "australia", "apostilla"],
     readingTime: "7 min",
-    image: "/blog/post-irse-de-espana.jpg",
-    alt: "Maleta preparada junto a una carpeta de documentos antes de un viaje",
+    image: "/fotos/blog/traduccion-jurada-para-irse-de-espana-reino-unido-irlanda-canada-australia.webp",
+    alt: "Ala de un avión sobre un mar de nubes vista desde la ventanilla, camino de una nueva vida fuera de España",
     html: `
       <p>La mayoría de mis clientes vienen a España. Pero cada semana traduzco también en el otro sentido: españoles y residentes en España que se van a trabajar, estudiar o vivir a Reino Unido, Irlanda, Canadá o Australia y que necesitan sus documentos en inglés. Los cuatro países hablan inglés, los cuatro piden traducciones, y ninguno tiene el mismo sistema de traductores jurados que España. Esta guía resume qué exige cada uno a una traducción hecha desde aquí, con la fuente oficial enlazada, y en qué orden conviene hacerlo todo.</p>
 
@@ -1030,8 +1030,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["validez", "consejos"],
     readingTime: "7 min",
-    image: "/blog/post-firma-digital.jpg",
-    alt: "Traducción jurada con sello y firma digital de traductora jurada",
+    image: "/fotos/blog/como-saber-si-una-traduccion-jurada-es-valida.webp",
+    alt: "Sello de caucho con mango de madera sobre un texto legal impreso, como el sello que valida una traducción jurada",
     html: `
       <p>Una traducción jurada es válida en España cuando la ha hecho y firmado un <strong>traductor-intérprete jurado nombrado por el Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (MAEC)</strong> para ese idioma, y lleva su <strong>certificación, firma, sello y fecha</strong>, con una copia del documento original adjunta. Nada más y nada menos. No la hace válida el papel timbrado, ni el logotipo de una agencia, ni un notario, ni la palabra «certificada». Si alguna de esas piezas falta, el organismo puede rechazarla, y lo hace con más frecuencia de la que se cree. Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y en este artículo te enseño a comprobar en cinco minutos si la traducción que tienes delante pasará el filtro.</p>
 
@@ -1136,8 +1136,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["extranjeria", "apostilla", "reino-unido", "estados-unidos", "india"],
     readingTime: "8 min",
-    image: "/blog/real-extranjeria.jpg",
-    alt: "Pasaporte y certificados preparados para el expediente de nacionalidad española",
+    image: "/fotos/blog/nacionalidad-espanola-residencia-documentos-reino-unido-eeuu-india.webp",
+    alt: "Casa de la Panadería y estatua ecuestre de la Plaza Mayor de Madrid, para la nacionalidad española por residencia de ciudadanos extranjeros",
     html: `
       <p>Para la nacionalidad española por residencia necesitas, como mínimo, dos documentos de tu país de origen con <strong>apostilla y traducción jurada</strong>: el <a href="/traduccion-jurada-partida-nacimiento">certificado de nacimiento</a> y el <a href="/traduccion-jurada-certificado-penales">certificado de antecedentes penales</a>. Si estás casado o casada, casi siempre también el <a href="/traduccion-jurada-certificado-matrimonio">certificado de matrimonio</a>. La traducción jurada de cada uno de estos certificados cuesta <strong>desde 35 €</strong> y se entrega <strong>en el día</strong> en PDF firmado digitalmente, válido para la presentación telemática. Soy Elena Peñaranda, traductora jurada de inglés nº 7310 del MAEC, y preparo estos expedientes cada semana para clientes británicos, estadounidenses e indios; esta guía es lo que les cuento antes de empezar.</p>
 
@@ -1247,8 +1247,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["canada", "extranjeria", "validez"],
     readingTime: "9 min",
-    image: "/blog/post-irse-de-espana.jpg",
-    alt: "Pasaporte y documentos preparados para una solicitud de inmigración a Canadá",
+    image: "/fotos/blog/traduccion-jurada-canada-ircc-express-entry-estudios-reagrupacion.webp",
+    alt: "Parlamento de Canadá en Ottawa con la Torre de la Paz tras una pradera, para las traducciones que pide el IRCC",
     html: `
       <p>Immigration, Refugees and Citizenship Canada (<strong>IRCC</strong>) acepta documentos en inglés o en francés. Todo lo que esté en español se presenta con una <strong>traducción completa</strong> y, si quien la firma no es un <em>certified translator</em> canadiense (miembro en activo de una asociación provincial de traductores), con un <strong>affidavit</strong> del traductor en el que jura que domina los dos idiomas y que la traducción es exacta, además de una copia del documento original. Mi traducción jurada al inglés lleva de serie la certificación de exactitud, mi nombre, mi firma, mi sello con el nº 7310 del MAEC, la fecha y mis datos de contacto; lo que no puedo garantizarte es que tu oficina de IRCC equipare un nombramiento oficial del Estado español a la afiliación canadiense, así que si tu programa exige el affidavit, lo resolvemos antes de empezar. Los certificados habituales (antecedentes penales, nacimiento, matrimonio) cuestan <strong>desde ${MIN_PRICE} €</strong> y se entregan en el día (hasta 10 páginas). Soy Elena Peñaranda, traductora jurada de inglés, y esta guía recoge lo que explico a quien prepara Express Entry, un permiso de estudios o el patrocinio de un familiar desde España.</p>
 
@@ -1361,8 +1361,8 @@ export const posts = [
     author: "Elena Peñaranda Ortega",
     tags: ["india", "academico", "apostilla"],
     readingTime: "9 min",
-    image: "/blog/post-india-mea.jpg",
-    alt: "Título universitario indio con apostilla del MEA preparado para su homologación en España",
+    image: "/fotos/blog/homologar-titulo-india-espana-apostilla-mea-traduccion-jurada.webp",
+    alt: "Edificio de un campus universitario de la India tras una gran pradera, para la homologación de un título indio en España",
     html: `
       <p>Para que un título universitario de la India valga en España hay que pedir su <strong>homologación</strong> (si da acceso a una profesión regulada, como medicina, enfermería, ingeniería o arquitectura) o su <strong>equivalencia</strong> a nivel de Grado o Máster (para el resto), ante el Ministerio competente en universidades, con tres documentos apostillados por el <strong>Ministry of External Affairs (MEA)</strong> de la India y traducidos de forma jurada al español: el <a href="/traduccion-jurada-titulo-universitario">título</a> (<em>degree certificate</em>), el expediente completo (<em>consolidated marksheet</em> o <em>transcript</em>) y, en la homologación, el plan de estudios. La traducción jurada del título cuesta <strong>${eur("titulo-universitario")}</strong> y se entrega en el día; el expediente se presupuesta al verlo. Soy Elena Peñaranda, traductora jurada de inglés nº 7310, y cada mes traduzco expedientes de universidades indias para este trámite; esta es la guía que doy a mis clientes antes de empezar.</p>
 
