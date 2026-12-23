@@ -50,7 +50,7 @@ export const es = {
   alternates: { es: PATH_ES, en: PATH_EN },
   crumb: "Expediente completo de visado",
   metaTitle: "Traducción jurada de tu expediente completo de visado: un solo precio cerrado, en 24 horas",
-  metaDescription: "Traductora jurada nº 7310. Tu expediente de visado entero con un solo precio cerrado y una sola fecha: presupuesto en menos de 2 horas, entrega en 24 horas.",
+  metaDescription: "Traductora jurada nº 7310. Tu expediente de visado entero con un precio cerrado y una sola fecha: presupuesto en menos de 2 horas, entrega en 24 horas.",
   h1: "Traducción jurada de tu expediente completo de visado: un solo precio cerrado, en 24 horas",
   lead:
     "Mándame el expediente entero. Un solo precio cerrado en menos de dos horas, una sola fecha de entrega y todos los documentos firmados por la misma traductora jurada.",
