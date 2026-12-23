@@ -1,43 +1,51 @@
 // content/expediente.js
 //
-// Expedientes completos de visado (19/11/2026): ÚNICO sitio con los tramos
+// Expedientes completos de visado (19/11/2026; precios del 23/11/2026): ÚNICO sitio con los tramos
 // de precio, los ejemplos y los textos de «expediente largo». Lo leen la
 // página /en/full-visa-file-sworn-translation-spain y su par en español
 // (content/servicios/expediente.js), las páginas de visados, nómada digital,
 // estudiante, alta cualificación y grandes volúmenes, /precios, las portadas,
 // /llms.txt y content/site.js → packLimits().
 //
-// Precios confirmados por Elena el 19/11/2026. Son los únicos que se
-// publican: no añadir cifras, descuentos ni mínimos.
+// Precios decididos por Elena el 23/11/2026 (sustituyen a los del 19/11:
+// 15 € por página y tope de 300 €). Son los únicos que se publican: no
+// añadir cifras, descuentos ni mínimos.
 //
 //   Hasta 4 documentos y 8 páginas            149 € (Spain Visa Pack)
 //   Hasta 5 documentos y 10 páginas           249 € (Digital Nomad Visa Pack)
 //   Hasta 8 documentos y 16 páginas, 2 adultos 299 € (Family Pack)
-//   De 11 a 19 páginas                         precio cerrado, nunca más de 300 €
-//   De 20 a 30 páginas                         15 € por página
+//   De 11 a 19 páginas                         20 € por página, nunca más de 360 €
+//   De 20 a 30 páginas                         18 € por página (360 / 450 / 540)
 //   Más de 30 páginas                          precio cerrado, sin cifra publicada
 //
-// Los 15 € por página valen para cualquier tipo de documento y en los dos
-// sentidos. Regla de los packs: si los documentos sueltos cuestan menos, se
-// paga lo menor. La tarifa de 20 € por página (PRICE_PER_PAGE) queda como
-// tarifa de documento suelto largo y sirve para enseñar el ahorro.
+// El tope de 360 € entre 11 y 19 páginas solo existe para que 18 o 19
+// páginas no cuesten más que 20: no se vende como oferta, basta con que la
+// tabla lo diga. El precio por página vale para cualquier tipo de documento
+// y en los dos sentidos. Regla de los packs: si los documentos sueltos
+// cuestan menos, se paga lo menor. La tarifa de 20 € por página
+// (PRICE_PER_PAGE) es la de documento suelto largo y sirve para enseñar el
+// ahorro (30 páginas: 540 € en vez de 600 €).
 //
 // Sin dependencias de React: lo importan también /llms.txt y content/site.js
 // (este archivo NO importa de site.js para no crear un ciclo).
 import { PRICE_PER_PAGE, URGENCY_SURCHARGE } from "./pricing.js";
 
-export const FILE_PER_PAGE = 15;
+export const FILE_PER_PAGE = 18;
 export const FILE_MID_MIN_PAGES = 11;
 export const FILE_MID_MAX_PAGES = 19;
-export const FILE_MID_CAP = 300;
 export const FILE_PER_PAGE_MIN = 20;
 export const FILE_PER_PAGE_MAX = 30;
+// De 11 a 19 páginas: la tarifa de documento suelto largo, con el tope de lo
+// que cuestan 20 páginas de expediente (360 €).
+export const FILE_MID_PER_PAGE = PRICE_PER_PAGE;
+export const FILE_MID_CAP = FILE_PER_PAGE_MIN * FILE_PER_PAGE;
 const URGENCY_PCT = Math.round(URGENCY_SURCHARGE * 100);
 
-/** Precio publicado de un expediente de `pages` páginas entre 20 y 30 (o null). */
+/** Precio publicado de un expediente de `pages` páginas entre 11 y 30 (o null). */
 export function filePrice(pages) {
   const n = Math.floor(Number(pages) || 0);
-  if (n < FILE_PER_PAGE_MIN || n > FILE_PER_PAGE_MAX) return null;
+  if (n < FILE_MID_MIN_PAGES || n > FILE_PER_PAGE_MAX) return null;
+  if (n <= FILE_MID_MAX_PAGES) return Math.min(n * FILE_MID_PER_PAGE, FILE_MID_CAP);
   return n * FILE_PER_PAGE;
 }
 /** Lo mismo a tarifa de documento suelto largo (20 € por página). */
@@ -90,13 +98,13 @@ export const FILE_UPLOAD = {
 // Frase de «expediente más largo» que sustituye a «cada página adicional,
 // 20 €» en los packs de visado (punto 2 del brief).
 export const LONGER_FILES = {
-  es: `Expedientes más largos: precio cerrado por el expediente completo, nunca más de ${FILE_MID_CAP} € hasta ${FILE_MID_MAX_PAGES} páginas, y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas`,
-  en: `Longer files: closed price for the whole file, never more than €${FILE_MID_CAP} up to ${FILE_MID_MAX_PAGES} pages, and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages`,
+  es: `Expedientes más largos: un solo precio cerrado. ${FILE_MID_PER_PAGE} € por página de ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}`,
+  en: `Longer files: one closed price for the whole file. €${FILE_MID_PER_PAGE} per page from ${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}`,
 };
 // Versión corta para dentro de una frase (límites de pack).
 export const LONGER_FILES_SHORT = {
-  es: `expediente más largo, precio cerrado: nunca más de ${FILE_MID_CAP} € hasta ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}`,
-  en: `longer file, closed price: never more than €${FILE_MID_CAP} up to ${FILE_MID_MAX_PAGES} pages and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}`,
+  es: `expediente más largo, un solo precio cerrado: ${FILE_MID_PER_PAGE} € por página de ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}`,
+  en: `longer file, one closed price: €${FILE_MID_PER_PAGE} per page from ${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}`,
 };
 // Con enlace a la página de expedientes (HTML para los bloques de texto).
 export const LONGER_FILES_HTML = {
@@ -138,11 +146,12 @@ export const FILE_TIERS = [
       es: `De ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas`,
       en: `${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages`,
     },
-    price: null,
+    price: FILE_MID_PER_PAGE,
+    perPage: true,
     maxPrice: FILE_MID_CAP,
     priceText: {
-      es: `Precio cerrado, nunca más de ${FILE_MID_CAP} €`,
-      en: `Closed price, never more than €${FILE_MID_CAP}`,
+      es: `${FILE_MID_PER_PAGE} € por página, nunca más de ${FILE_MID_CAP} €`,
+      en: `€${FILE_MID_PER_PAGE} per page, never more than €${FILE_MID_CAP}`,
     },
     note: { es: "Expediente completo", en: "Full file" },
   },
@@ -189,7 +198,7 @@ export const FILE_TABLE_COPY = {
     head: ["Tamaño del expediente", "Precio, IVA incluido", "Qué es", `Ahorro frente a documento suelto (${PRICE_PER_PAGE} €/pág.)`],
     noSave: "—",
     rules: [
-      `Los ${FILE_PER_PAGE} € por página valen para cualquier documento (contratos, nóminas, extractos, títulos) y en los dos sentidos: inglés a español y español a inglés.`,
+      `El precio por página vale para cualquier documento (contratos, nóminas, extractos, títulos) y en los dos sentidos: inglés a español y español a inglés.`,
       "Si tus documentos sueltos cuestan menos que el pack o que el expediente, pagas lo menor.",
       `Documento suelto largo: ${PRICE_PER_PAGE} € por página. Con el expediente completo, 30 páginas son ${filePrice(30)} € en vez de ${singleDocPrice(30)} €.`,
       `¿Lo necesitas antes del plazo normal? Recargo de urgencia de hasta el ${URGENCY_PCT} %; te lo digo antes de confirmar.`,
@@ -200,7 +209,7 @@ export const FILE_TABLE_COPY = {
     head: ["File size", "Price, VAT included", "What it is", `Saving vs single long documents (€${PRICE_PER_PAGE}/page)`],
     noSave: "—",
     rules: [
-      `The €${FILE_PER_PAGE} per page applies to any document (contracts, payslips, bank statements, degrees) and in both directions: English to Spanish and Spanish to English.`,
+      `The per-page price applies to any document (contracts, payslips, bank statements, degrees) and in both directions: English to Spanish and Spanish to English.`,
       "If your documents cost less one by one than the pack or the file price, you pay the lower amount.",
       `Single long document: €${PRICE_PER_PAGE} per page. As a full file, 30 pages cost €${filePrice(30)} instead of €${singleDocPrice(30)}.`,
       `Need it faster than standard? Urgency surcharge of up to ${URGENCY_PCT}%; I tell you before you confirm.`,
@@ -229,6 +238,8 @@ export function fileOffers(locale = "es") {
             ? `Full visa file, ${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages`
             : `Expediente completo de ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas`,
           description: t.priceText[locale],
+          price: t.price,
+          unitText: en ? "page" : "página",
           maxPrice: t.maxPrice,
         }
       :
@@ -278,7 +289,7 @@ export const FILE_EXAMPLES = [
     title: { es: "Visado de estudiante", en: "Student visa" },
     docs: [
       { es: "Carta de admisión y matrícula", en: "Admission and enrolment letter", pages: 2 },
-      { es: "Medios económicos: extractos y carta de quien te mantiene", en: "Proof of funds: bank statements and sponsor letter", pages: 10 },
+      { es: "Carta de quien te mantiene, ante notario", en: "Notarised sponsor letter", pages: 2 },
       { es: "Antecedentes penales con apostilla", en: "Criminal record with apostille", pages: 3 },
       { es: "Título y expediente académico", en: "Degree and academic transcript", pages: 5 },
     ],
@@ -288,11 +299,17 @@ export const FILE_EXAMPLES = [
   return { ...ex, pages, price: filePrice(pages), single: singleDocPrice(pages) };
 });
 
-/** Ejemplo en una línea: «Nómada digital: 30 páginas, 450 € (600 € suelto), en 24 horas». */
+/**
+ * Ejemplo en una línea: «Nómada digital: 30 páginas, 540 € (600 € a la tarifa
+ * de documento suelto), en 24 horas». La comparación solo sale cuando el
+ * expediente cuesta menos que los documentos sueltos (de 11 a 18 páginas el
+ * precio es el mismo).
+ */
 export function exampleLine(ex, locale = "es") {
+  const saves = ex.single > ex.price;
   return locale === "en"
-    ? `${ex.title.en}: ${ex.pages} pages, €${ex.price} (€${ex.single} at the single-document rate of €${PRICE_PER_PAGE}/page), delivered within 24 hours`
-    : `${ex.title.es}: ${ex.pages} páginas, ${ex.price} € (${ex.single} € a la tarifa de documento suelto, ${PRICE_PER_PAGE} €/pág.), entrega en 24 horas`;
+    ? `${ex.title.en}: ${ex.pages} pages, €${ex.price}${saves ? ` (€${ex.single} at the single-document rate of €${PRICE_PER_PAGE}/page)` : ""}, delivered within 24 hours`
+    : `${ex.title.es}: ${ex.pages} páginas, ${ex.price} €${saves ? ` (${ex.single} € a la tarifa de documento suelto, ${PRICE_PER_PAGE} €/pág.)` : ""}, entrega en 24 horas`;
 }
 
 // ---------------------------------------------------------------------------
@@ -458,7 +475,7 @@ export function fileWhatsAppFor(procedure) {
 
 /** Offer de schema.org del tramo de 20 a 30 páginas (para /precios). */
 export function filePerPageOffer(locale = "es") {
-  const o = fileOffers(locale).find((x) => x.unitText);
+  const o = fileOffers(locale).find((x) => x.unitText && x.maxPrice == null);
   const url = `https://juradaexpress.es${FILE_ROUTE[locale] || FILE_ROUTE.es}`;
   return {
     "@type": "Offer",

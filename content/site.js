@@ -429,8 +429,8 @@ export const isVisaPack = (p) => VISA_PACK_IDS.includes(typeof p === "string" ? 
 
 /**
  * Límites de un pack en una frase. Packs de visado: «hasta 4 documentos y
- * 8 páginas en total; expediente más largo, precio cerrado: nunca más de
- * 300 € hasta 19 páginas y 15 € por página de 20 a 30». Resto: «…; página
+ * 8 páginas en total; expediente más largo, un solo precio cerrado: 20 € por
+ * página de 11 a 19 páginas y 18 € por página de 20 a 30». Resto: «…; página
  * adicional, 20 €». Acepta el pack o su id.
  */
 export function packLimits(pack, locale = "es") {

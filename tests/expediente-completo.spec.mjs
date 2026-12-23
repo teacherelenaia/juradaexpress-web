@@ -1,6 +1,7 @@
 // tests/expediente-completo.spec.mjs
 //
-// Expedientes completos de visado (19/11/2026). Comprueba en el HTML servido:
+// Expedientes completos de visado (19/11/2026; precios del 23/11/2026:
+// 18 € por página de 20 a 30 y 20 € de 11 a 19, con tope de 360 €). Comprueba en el HTML servido:
 //   - las dos páginas nuevas responden con H1, tabla de tramos, ejemplos,
 //     WhatsApp de expediente y JSON-LD Service (con offers), FAQPage y
 //     BreadcrumbList;
@@ -39,23 +40,41 @@ test("página EN de expediente completo", async ({ request }) => {
   expect(res.status()).toBe(200);
   const raw = await res.text();
   const html = decode(raw);
-  expect(html).toContain("Sworn translation of your full Spain visa file: one closed price, from €15 per page");
-  expect(html).toContain("€15 per page: €300 for 20, €375 for 25, €450 for 30");
-  expect(html).toContain("Closed price, never more than €300");
-  expect(html).toContain("30 pages: you save €150");
+  const title = "Sworn translation of your full Spain visa file: one closed price, delivered in 24 hours";
+  expect(html).toContain(`<title>${title}</title>`);
+  expect(html).toMatch(new RegExp(`<h1[^>]*>${title}</h1>`));
+  expect(html).toContain(`<meta property="og:title" content="${title} | Jurada Express"/>`);
+  expect(html).toContain("€18 per page: €360 for 20, €450 for 25, €540 for 30");
+  expect(html).toContain("€20 per page, never more than €360");
+  expect(html).toContain("30 pages: you save €60");
+  // Ejemplos recalculados: nómada digital 30 págs., no lucrativa 24, estudiante 12.
+  expect(html).toContain("30 pages, €540 instead of €600");
+  for (const price of ["€540", "€432", "€480", "€240"]) expect(html).toContain(price);
+  // Ninguna cifra de la tabla anterior.
+  expect(html).not.toMatch(/€15\b|€300\b|€375\b|from €\d+ per page/);
   expect(html).toContain("text=Hi%2C%20I'd%20like%20a%20closed%20price%20for%20my%20full%20visa%20file");
   expect(html).not.toContain("extra page, €20");
   const types = jsonLdTypes(raw);
   for (const t of ["Service", "FAQPage", "BreadcrumbList"]) expect(types.has(t)).toBe(true);
   expect(raw).toContain('"unitText":"page"');
+  expect(raw).toContain('"price":18');
+  expect(raw).toContain('"maxPrice":360');
+  expect(raw).not.toContain('"price":15');
+  expect(raw).not.toContain('"maxPrice":300');
 });
 
 test("página ES de expediente completo", async ({ request }) => {
   const res = await request.get(FILE.es);
   expect(res.status()).toBe(200);
   const html = decode(await res.text());
-  expect(html).toContain("un solo precio cerrado, desde 15 € por página");
-  expect(html).toContain("15 € por página: 300 € por 20, 375 € por 25, 450 € por 30");
+  const title = "Traducción jurada de tu expediente completo de visado: un solo precio cerrado, en 24 horas";
+  expect(html).toContain(`<title>${title}</title>`);
+  expect(html).toMatch(new RegExp(`<h1[^>]*>${title}</h1>`));
+  expect(html).toContain("18 € por página: 360 € por 20, 450 € por 25, 540 € por 30");
+  expect(html).toContain("20 € por página, nunca más de 360 €");
+  expect(html).toContain("30 páginas, 540 € en vez de 600 €");
+  for (const price of ["432 €", "480 €", "240 €"]) expect(html).toContain(price);
+  expect(html).not.toMatch(/\b15 €|\b300 €|\b375 €|desde \d+ € por página/);
   expect(html).toContain("text=Hola%2C%20quiero%20un%20precio%20cerrado%20para%20mi%20expediente%20completo%20de%20visado");
 });
 

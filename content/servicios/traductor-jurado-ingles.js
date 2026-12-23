@@ -18,6 +18,7 @@
 // regla de las 18:00 / 6 pm (SAME_DAY_CUTOFF por idioma), pasos con tiempos, qué incluye el
 // precio, ficha de la traductora y OfferCatalog con un Offer por fila.
 import { DOCUMENTS, MIN_PRICE } from "../documents";
+import { FILE_ROUTE } from "../expediente";
 import {
   MAEC_URL,
   MAEC_NUMBER,
@@ -307,6 +308,13 @@ export const es = {
   metaDescription: `Traducción jurada español-inglés desde ${MIN_PRICE} € por documento o ${PRICE_PER_PAGE} € por página, IVA incluido. PDF con firma cualificada en el día. Traductora MAEC nº ${MAEC_NUMBER}.`,
   h1: "Traductor jurado de inglés online: traducción jurada español-inglés con validez oficial",
   lead: `Soy ${PERSON_NAME}, Traductora-Intérprete Jurada de Inglés nombrada por el Ministerio de Asuntos Exteriores en ${SINCE} con el nº ${MAEC_NUMBER}: ${yearsOfExperience()} años de nombramiento vigente. Traduzco, firmo y sello personalmente documentos del español al inglés y del inglés al español para que tengan validez ante cualquier organismo oficial: Extranjería, Registro Civil, universidades, notarías, Home Office, USCIS o IRCC. Todo el proceso es online: me envías el documento escaneado, te doy precio cerrado en menos de 2 horas laborables y recibes el PDF con firma electrónica cualificada, conforme a la Orden AUC/213/2025, el mismo día si el documento llega antes de las ${SAME_DAY_CUTOFF.es}, hora de Madrid (hasta ${SAME_DAY_MAX_PAGES} páginas). Los documentos habituales cuestan desde ${MIN_PRICE} €, IVA incluido; los largos, ${PRICE_PER_PAGE} € por página con un mínimo de ${MIN_DOC_PRICE} € por documento.`,
+  // Enlace al expediente completo de visado, debajo de la entradilla
+  // (brief del 23/11/2026).
+  fileCta: {
+    text: "¿Varios documentos o un expediente de visado entero? Un solo precio cerrado por todo.",
+    label: "Ver precios del expediente completo",
+    href: FILE_ROUTE.es,
+  },
   image: {
     src: "/fotos/certificacion-firma.jpg",
     alt: "Traductora jurada firmando y sellando una traducción jurada de inglés",
@@ -546,6 +554,13 @@ export const en = {
   // los botones. Dos frases; el párrafo citable completo sigue en la
   // sección «overview», justo debajo de la calculadora.
   lead: `I'm ${PERSON_NAME}, sworn English translator appointed by Spain's Ministry of Foreign Affairs (no. ${MAEC_NUMBER}). Send me a photo of your document and I'll reply with a fixed price within 2 working hours; signed PDF the same day if it reaches me before ${SAME_DAY_CUTOFF.en} Madrid time.`,
+  // Link to the full visa file page, under the lead and above the price
+  // line (brief of 23/11/2026).
+  fileCta: {
+    text: "Several documents or a whole visa file? One closed price for all of it.",
+    label: "See full visa file prices",
+    href: FILE_ROUTE.en,
+  },
   priceChips: priceChipsEn(),
   hideHeroImageMobile: true,
   image: {
