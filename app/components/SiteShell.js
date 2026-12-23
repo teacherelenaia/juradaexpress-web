@@ -345,7 +345,7 @@ export default function SiteShell({ locale = "es", children }) {
               <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                 {t.legal.flatMap((l, i) => [
                   i > 0 ? (
-                    <li key={`${l.href}-sep`} aria-hidden="true">
+                    <li key={`sep-${i}`} aria-hidden="true">
                       ·
                     </li>
                   ) : null,
