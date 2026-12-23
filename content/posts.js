@@ -19,6 +19,7 @@ import { PRICE_PER_PAGE, FIXED_PRICE_MAX_PAGES, URGENCY_SURCHARGE } from "./pric
 import {
   FILE_PER_PAGE,
   FILE_MID_CAP,
+  FILE_MID_PER_PAGE,
   FILE_MID_MIN_PAGES,
   FILE_MID_MAX_PAGES,
   FILE_PER_PAGE_MIN,
@@ -1761,7 +1762,7 @@ export const posts = [
       <p>Un caso habitual: un matrimonio de Chicago con tres cuentas y una cartera de inversión, 62 páginas de extractos en total. Su consulado confirmó por correo que bastaba con el certificado del banco traducido y los extractos en inglés. Acabaron traduciendo cuatro páginas.</p>
 
       <h2>Cuánto cuesta lo que sí hay que traducir</h2>
-      <p>Un certificado de empresa o una nómina tienen precio fijo: ${eur("certificado-empresa")}. Los extractos y las declaraciones van por página, a ${PRICE_PER_PAGE} €. Cuando el conjunto pasa de diez páginas lo presupuesto como expediente completo, que sale mejor: nunca más de ${FILE_MID_CAP} € hasta ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}. Los ejemplos están en <a href="/traduccion-jurada-expediente-completo-visado">expediente completo de visado</a> y el resto de tarifas, en <a href="/precios">precios</a>.</p>
+      <p>Un certificado de empresa o una nómina tienen precio fijo: ${eur("certificado-empresa")}. Los extractos y las declaraciones van por página, a ${PRICE_PER_PAGE} €. Cuando el conjunto pasa de diez páginas lo presupuesto como expediente completo, con un solo precio cerrado: ${FILE_MID_PER_PAGE} € por página de ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}. Los ejemplos están en <a href="/traduccion-jurada-expediente-completo-visado">expediente completo de visado</a> y el resto de tarifas, en <a href="/precios">precios</a>.</p>
       <p><a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20tengo%20extractos%20y%20documentos%20econ%C3%B3micos%20para%20un%20visado%20y%20no%20s%C3%A9%20qu%C3%A9%20hay%20que%20traducir">Mándame los documentos por WhatsApp</a> y dime el consulado. Te digo qué traduciría y qué no, con el precio cerrado de cada opción, antes de que decidas. También puedes subirlos en <a href="/documentos">la página de documentos</a>.</p>
     `,
     faq: [
@@ -1783,7 +1784,7 @@ export const posts = [
       },
       {
         q: "¿Cuánto cuesta traducir extractos bancarios?",
-        a: `${PRICE_PER_PAGE} € por página como documento suelto. Dentro de un expediente completo de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas, ${FILE_PER_PAGE} € por página; de ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas, precio cerrado que nunca pasa de ${FILE_MID_CAP} €.`,
+        a: `${PRICE_PER_PAGE} € por página como documento suelto. Dentro de un expediente completo de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas, ${FILE_PER_PAGE} € por página; de ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas, ${FILE_MID_PER_PAGE} € por página.`,
       },
     ],
   },
@@ -2055,7 +2056,7 @@ export const posts = [
         <li>a veces, certificados de matrimonio o de nacimiento que prueban el parentesco de los herederos.</li>
       </ul>
       <p>No he encontrado una página oficial que enumere los requisitos de cada uno de estos documentos. Se les aplica la regla general de cualquier documento público extranjero que se presenta en España: apostilla del país de origen y traducción al castellano. Qué documentos exactos quiere ver lo decide el notario que lleva la herencia, y conviene preguntárselo antes de pedir copias y apostillas, porque varía según el caso.</p>
-      <p>Un caso habitual: dos hermanos de Leeds heredan de su madre un apartamento en la Costa Blanca. La notaría les pidió el certificado de defunción, el testamento inglés y el <em>grant of probate</em>, los tres con apostilla. Eran catorce páginas, que entran en el tramo de expediente con precio cerrado.</p>
+      <p>Un caso habitual: dos hermanos de Leeds heredan de su madre un apartamento en la Costa Blanca. La notaría les pidió el certificado de defunción, el testamento inglés y el <em>grant of probate</em>, los tres con apostilla. Eran catorce páginas: ${filePrice(14)} € por todo, con un solo precio y una sola fecha.</p>
 
       <h2>Fallecido español con bienes o herederos fuera</h2>
       <p>En sentido contrario traduzco al inglés el certificado de defunción, el de últimas voluntades, la copia autorizada del testamento, el acta de declaración de herederos y, cuando ya se ha firmado, la escritura de aceptación y adjudicación de herencia. Los documentos notariales los apostilla el colegio notarial, y los certificados del Registro Civil o del Ministerio siguen su propia vía de apostilla. Lo explico en <a href="/blog/escrituras-poderes-notariales-espanoles-eeuu-reino-unido">escrituras y poderes españoles para Estados Unidos o Reino Unido</a>.</p>
@@ -2065,7 +2066,7 @@ export const posts = [
       <p>El impuesto no espera a que terminen las traducciones. Para los no residentes, la Agencia Tributaria fija el plazo del modelo 650 en seis meses desde el fallecimiento. Si la herencia tributa en una comunidad autónoma, consulta su plazo con tu gestor o tu abogado. Con apostillas extranjeras de por medio, seis meses pasan rápido. Yo empezaría por pedir los certificados y las apostillas la misma semana en que la notaría te confirme la lista.</p>
 
       <h2>Cuánto cuesta</h2>
-      <p>Un certificado de defunción con su apostilla ocupa una o dos páginas y cuesta el mínimo por documento, ${MIN_DOC_PRICE} €. Los testamentos, los <em>grants</em> y las escrituras van por página, a ${PRICE_PER_PAGE} €, y cuando el conjunto pasa de diez páginas aplico el precio de expediente completo: nunca más de ${FILE_MID_CAP} € hasta ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}. Tienes más detalle en la ficha de <a href="/traduccion-jurada-testamento-herencia">testamentos y documentos de herencia</a> y en <a href="/precios">precios</a>.</p>
+      <p>Un certificado de defunción con su apostilla ocupa una o dos páginas y cuesta el mínimo por documento, ${MIN_DOC_PRICE} €. Los testamentos, los <em>grants</em> y las escrituras van por página, a ${PRICE_PER_PAGE} €, y cuando el conjunto pasa de diez páginas lo presupuesto como expediente completo, con un solo precio cerrado: ${FILE_MID_PER_PAGE} € por página de ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}. Tienes más detalle en la ficha de <a href="/traduccion-jurada-testamento-herencia">testamentos y documentos de herencia</a> y en <a href="/precios">precios</a>.</p>
       <p><a href="https://wa.me/34685891214?text=Hola%20Elena%2C%20necesito%20traducir%20documentos%20de%20una%20herencia">Envíame los documentos por WhatsApp</a>, o reenvíame la lista que te ha dado la notaría, y te digo el precio cerrado y el plazo. También puedes subirlos en <a href="/documentos">la página de documentos</a>.</p>
     `,
     faq: [
@@ -2087,7 +2088,7 @@ export const posts = [
       },
       {
         q: "¿Cuánto cuesta traducir los documentos de una herencia?",
-        a: `Un certificado de defunción, ${MIN_DOC_PRICE} €. Testamentos y escrituras, ${PRICE_PER_PAGE} € por página, con precio de expediente completo a partir de ${FILE_MID_MIN_PAGES} páginas (máximo ${FILE_MID_CAP} € hasta ${FILE_MID_MAX_PAGES} páginas).`,
+        a: `Un certificado de defunción, ${MIN_DOC_PRICE} €. Testamentos y escrituras, ${PRICE_PER_PAGE} € por página. Como expediente completo, ${FILE_MID_PER_PAGE} € por página de ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas y ${FILE_PER_PAGE} € por página de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX}.`,
       },
     ],
   },
@@ -2158,7 +2159,7 @@ export const posts = [
   },
   {
     slug: "cuanto-cuesta-traduccion-jurada-ingles-2027",
-    metaDescription: `Precio de una traducción jurada de inglés en 2027: desde ${MIN_PRICE} € por documento, packs de visado desde ${pack("visa").price} € y expedientes a ${FILE_PER_PAGE} € por página.`,
+    metaDescription: `Precio de una traducción jurada de inglés en 2027: desde ${MIN_PRICE} € por documento, packs de visado desde ${pack("visa").price} € y expedientes completos a precio cerrado.`,
     translationOf: "sworn-english-translation-cost-spain-2027",
     title: "Cuánto cuesta una traducción jurada de inglés en 2027: precio por documento, packs y expedientes completos",
     excerpt:
@@ -2209,11 +2210,11 @@ export const posts = [
       <h2>Expedientes completos de visado</h2>
       <p>Hay expedientes que no caben en un pack: el del nómada digital con contrato, extractos de tres meses y título, o el de una familia con tres hijos. Para esos el precio se calcula por el expediente entero:</p>
       <ul>
-        <li>De ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas: precio cerrado, nunca más de ${FILE_MID_CAP} €.</li>
+        <li>De ${FILE_MID_MIN_PAGES} a ${FILE_MID_MAX_PAGES} páginas: ${FILE_MID_PER_PAGE} € por página, nunca más de ${FILE_MID_CAP} €.</li>
         <li>De ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas: ${FILE_PER_PAGE} € por página. Son ${filePrice(20)} € por 20 páginas, ${filePrice(25)} € por 25 y ${filePrice(30)} € por 30.</li>
         <li>Más de ${FILE_PER_PAGE_MAX} páginas: precio cerrado por todo el expediente, que te doy en menos de 2 horas.</li>
       </ul>
-      <p>La diferencia con la tarifa de documento suelto se nota. Treinta páginas a ${PRICE_PER_PAGE} € serían ${30 * PRICE_PER_PAGE} €; como expediente completo son ${filePrice(30)} €. Los detalles y varios ejemplos están en la página de <a href="/traduccion-jurada-expediente-completo-visado">expediente completo de visado</a>.</p>
+      <p>Treinta páginas a ${PRICE_PER_PAGE} € serían ${30 * PRICE_PER_PAGE} €; como expediente completo son ${filePrice(30)} €. Los detalles y varios ejemplos están en la página de <a href="/traduccion-jurada-expediente-completo-visado">expediente completo de visado</a>.</p>
 
       <h2>Qué incluye el precio y qué va aparte</h2>
       <p>El precio incluye la traducción, mi certificación con firma y sello, la copia del original unida a la traducción y el PDF con firma electrónica, que es lo que hoy aceptan la mayoría de organismos. También el IVA. Se paga con tarjeta a través de Stripe.</p>
