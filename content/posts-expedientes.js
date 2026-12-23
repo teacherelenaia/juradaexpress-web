@@ -161,19 +161,11 @@ const T = {
   },
 };
 
-// Imagen de portada (og:image, twitter:image y BlogPosting.image): la foto
-// de la página de expediente completo.
-const COVER = {
-  es: {
-    image: "/fotos/expediente-documentos.jpg",
-    alt: "Manos revisando un formulario oficial sobre una carpeta con todos los documentos de un expediente de visado",
-  },
-  en: {
-    image: "/fotos/expediente-documentos.jpg",
-    alt: "Hands checking an official form on a folder holding every document of a visa file",
-  },
-};
-const withCover = (locale) => (post) => ({ ...COVER[locale], ...post });
+// Imagen de portada (og:image, twitter:image y BlogPosting.image): cada
+// artículo lleva la suya en public/fotos/blog/<slug español>.webp y la
+// comparte solo con su versión en el otro idioma. `image` y `alt` van
+// escritos tal cual en cada entrada porque scripts/check-blog-images.mjs los
+// lee del archivo fuente.
 
 // Enlaza un fragmento de una frase; falla en el build si el fragmento ya no
 // está (p. ej., si se reescribe la frase), en vez de perder el enlace.
@@ -193,6 +185,8 @@ export const POSTS_EXPEDIENTES_ES = [
   {
     slug: SLUGS.coste.es,
     translationOf: SLUGS.coste.en,
+    image: "/fotos/blog/cuanto-cuesta-traducir-expediente-completo-visado-espana.webp",
+    alt: "Calculadora, cuaderno y archivadores con documentos sobre una mesa blanca",
     title: "Cuánto cuesta traducir un expediente completo de visado para España",
     metaDescription: `Precio cerrado por el expediente entero: ${PP} € por página de 20 a 30 páginas y ${MID} € por página de 11 a 19. Ejemplos reales por tipo de visado.`,
     excerpt: `Precio cerrado por el expediente entero: ${PP} € por página de 20 a 30 páginas y ${MID} € por página de 11 a 19. Ejemplos reales por tipo de visado.`,
@@ -251,6 +245,8 @@ export const POSTS_EXPEDIENTES_ES = [
   {
     slug: SLUGS.extractos.es,
     translationOf: SLUGS.extractos.en,
+    image: "/fotos/blog/hay-que-traducir-extractos-bancarios-visado-espana.webp",
+    alt: "Pila de extractos, facturas y recibos en papel vista de cerca",
     title: "¿Hay que traducir los extractos bancarios para un visado de España?",
     metaDescription:
       "Depende de dónde presentes la solicitud. Los consulados de Washington y Los Ángeles no piden traducción; la UGE en España, sí. Cómo saberlo antes de pagar.",
@@ -297,6 +293,8 @@ export const POSTS_EXPEDIENTES_ES = [
   {
     slug: SLUGS.estudiante.es,
     translationOf: SLUGS.estudiante.en,
+    image: "/fotos/blog/documentos-visado-estudiante-espana-traduccion-jurada.webp",
+    alt: "Estudiante con mochila y chaqueta vaquera que lleva libros y carpetas bajo el brazo",
     title: "Visado de estudiante para España: qué documentos necesitan traducción jurada",
     metaDescription:
       "Admisión, medios económicos, certificado médico y antecedentes penales: cuáles se traducen, cuáles no y cuánto cuesta el expediente.",
@@ -347,6 +345,8 @@ export const POSTS_EXPEDIENTES_ES = [
   {
     slug: SLUGS.altaCualificacion.es,
     translationOf: SLUGS.altaCualificacion.en,
+    image: "/fotos/blog/profesional-altamente-cualificado-uge-documentos-traduccion-jurada.webp",
+    alt: "Profesional con gafas trabajando con un portátil en una oficina luminosa",
     title: "Profesional altamente cualificado (UGE-CE): documentos y traducción jurada",
     metaDescription:
       "La UGE resuelve en 20 días y pide los documentos extranjeros traducidos por traductor jurado. Qué se traduce, qué lleva apostilla y cuánto cuesta.",
@@ -395,7 +395,7 @@ export const POSTS_EXPEDIENTES_ES = [
       { q: "¿Cuánto tarda la UGE en resolver la autorización de profesional altamente cualificado?", a: T.plazoUge.es },
     ],
   },
-].map(withCover("es"));
+];
 
 // ---------------------------------------------------------------------------
 // English
@@ -404,6 +404,8 @@ export const POSTS_EXPEDIENTES_EN = [
   {
     slug: SLUGS.coste.en,
     translationOf: SLUGS.coste.es,
+    image: "/fotos/blog/cuanto-cuesta-traducir-expediente-completo-visado-espana.webp",
+    alt: "Calculator, notebook and binders full of documents on a white desk",
     title: "How much does it cost to translate a full Spain visa file?",
     metaDescription: `One closed price for the whole file: €${PP} per page from 20 to 30 pages and €${MID} per page from 11 to 19. Worked examples by visa type.`,
     excerpt: `One closed price for the whole file: €${PP} per page from 20 to 30 pages and €${MID} per page from 11 to 19. Worked examples by visa type.`,
@@ -462,6 +464,8 @@ export const POSTS_EXPEDIENTES_EN = [
   {
     slug: SLUGS.extractos.en,
     translationOf: SLUGS.extractos.es,
+    image: "/fotos/blog/hay-que-traducir-extractos-bancarios-visado-espana.webp",
+    alt: "Close-up of a stack of paper statements, invoices and receipts",
     title: "Do bank statements need a sworn translation for a Spain visa?",
     metaDescription:
       "It depends on where you apply. The Washington and Los Angeles consulates don't ask for one; the UGE in Spain does. How to find out before you pay.",
@@ -508,6 +512,8 @@ export const POSTS_EXPEDIENTES_EN = [
   {
     slug: SLUGS.estudiante.en,
     translationOf: SLUGS.estudiante.es,
+    image: "/fotos/blog/documentos-visado-estudiante-espana-traduccion-jurada.webp",
+    alt: "Student with a backpack and denim jacket carrying books and folders under one arm",
     title: "Spain student visa: which documents need a sworn translation",
     metaDescription:
       "Admission, proof of funds, medical certificate and criminal record: what gets translated, what doesn't, and what the file costs.",
@@ -558,6 +564,8 @@ export const POSTS_EXPEDIENTES_EN = [
   {
     slug: SLUGS.altaCualificacion.en,
     translationOf: SLUGS.altaCualificacion.es,
+    image: "/fotos/blog/profesional-altamente-cualificado-uge-documentos-traduccion-jurada.webp",
+    alt: "Professional in glasses working on a laptop in a bright office",
     title: "Highly qualified professional permit (UGE-CE): documents and sworn translation",
     metaDescription:
       "The UGE decides in 20 days and wants foreign documents translated by a sworn translator. What to translate, what needs an apostille and what it costs.",
@@ -606,4 +614,4 @@ export const POSTS_EXPEDIENTES_EN = [
       { q: "How long does the UGE take to decide a highly qualified professional permit?", a: T.plazoUge.en },
     ],
   },
-].map(withCover("en"));
+];

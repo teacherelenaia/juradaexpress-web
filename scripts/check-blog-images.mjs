@@ -1,6 +1,7 @@
 // scripts/check-blog-images.mjs
 //
-// Comprueba las imágenes del blog (content/posts.js y content/posts.en.js)
+// Comprueba las imágenes del blog (content/posts.js, content/posts.en.js y
+// content/posts-expedientes.js)
 // y falla (exit 1) si alguna regla no se cumple. Se ejecuta sola antes de
 // cada build (`prebuild` en package.json), así que repetir una imagen o
 // dejar una ruta rota impide publicar.
@@ -70,8 +71,61 @@ function readPosts(file, lang) {
   });
 }
 
-const es = readPosts("content/posts.js", "es");
-const en = readPosts("content/posts.en.js", "en");
+// content/posts-expedientes.js guarda en un mismo archivo los artículos de
+// los dos idiomas y escribe los slugs como SLUGS.<clave>.<idioma>. Se
+// resuelven con el mapa SLUGS del propio archivo; el que apunta a
+// STATEMENTS_SLUG se lee de content/expediente.js.
+const EXTRA_FILE = "content/posts-expedientes.js";
+function readSlugMap() {
+  const src = readFileSync(join(ROOT, EXTRA_FILE), "utf8");
+  const block = src.match(/export const SLUGS = \{([\s\S]*?)\n\};/);
+  const map = {};
+  if (!block) return map;
+  const pair = (text) => {
+    const esSlug = text.match(/es:\s*"([^"]+)"/);
+    const enSlug = text.match(/en:\s*"([^"]+)"/);
+    return esSlug && enSlug ? { es: esSlug[1], en: enSlug[1] } : null;
+  };
+  for (const m of block[1].matchAll(/^ {2}(\w+):\s*(\{[^}]*\}|\w+)/gm)) {
+    if (m[2].startsWith("{")) {
+      map[m[1]] = pair(m[2]);
+    } else {
+      const ref = readFileSync(join(ROOT, "content/expediente.js"), "utf8").match(
+        new RegExp(`export const ${m[2]} = \\{([^}]*)\\}`)
+      );
+      map[m[1]] = ref ? pair(ref[1]) : null;
+    }
+  }
+  return map;
+}
+function readExtraPosts() {
+  const src = readFileSync(join(ROOT, EXTRA_FILE), "utf8");
+  const slugs = readSlugMap();
+  const resolve = (key, lang) => {
+    const slug = slugs[key]?.[lang];
+    if (!slug) fail(`${EXTRA_FILE}: no se puede resolver SLUGS.${key}.${lang}.`);
+    return slug ?? `SLUGS.${key}.${lang}`;
+  };
+  const starts = [...src.matchAll(/^ {4}slug:\s*SLUGS\.(\w+)\.(es|en),/gm)];
+  return starts.map((m, i) => {
+    const chunk = src.slice(m.index, starts[i + 1]?.index ?? src.length);
+    const text = (name) => chunk.match(new RegExp(`^ {4}${name}:\\s*"((?:[^"\\\\]|\\\\.)*)"`, "m"))?.[1] ?? null;
+    const pairRef = chunk.match(/^ {4}translationOf:\s*SLUGS\.(\w+)\.(es|en),/m);
+    return {
+      lang: m[2],
+      file: EXTRA_FILE,
+      slug: resolve(m[1], m[2]),
+      image: text("image"),
+      alt: text("alt"),
+      translationOf: pairRef ? resolve(pairRef[1], pairRef[2]) : null,
+    };
+  });
+}
+const extra = readExtraPosts();
+if (extra.length === 0) fail(`No se han podido leer los artículos de ${EXTRA_FILE}.`);
+
+const es = [...readPosts("content/posts.js", "es"), ...extra.filter((p) => p.lang === "es")];
+const en = [...readPosts("content/posts.en.js", "en"), ...extra.filter((p) => p.lang === "en")];
 const posts = [...es, ...en];
 if (es.length === 0 || en.length === 0) {
   fail("No se han podido leer los artículos de content/posts.js o content/posts.en.js.");
@@ -142,7 +196,7 @@ function walk(dir, exts, out = []) {
   }
   return out;
 }
-const POST_FILES = new Set(["content/posts.js", "content/posts.en.js"]);
+const POST_FILES = new Set(["content/posts.js", "content/posts.en.js", EXTRA_FILE]);
 for (const full of [...walk(join(ROOT, "app"), [".js", ".jsx", ".mjs"]), ...walk(join(ROOT, "content"), [".js", ".mjs"])]) {
   const rel = relative(ROOT, full).split("\\").join("/");
   if (POST_FILES.has(rel)) continue;
