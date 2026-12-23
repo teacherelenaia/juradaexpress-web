@@ -53,7 +53,7 @@ test("/precios y /en/precios: límites de páginas de los packs", async ({ reque
     "Hasta 5 documentos · 10 páginas",
     "Hasta 6 documentos · 12 páginas",
     "Hasta 2 documentos · 4 páginas",
-    "Todos los packs tienen un límite de páginas. Expedientes más largos: precio cerrado por el expediente completo, nunca más de 300 € hasta 19 páginas, y 15 € por página de 20 a 30 páginas.",
+    "Todos los packs tienen un límite de páginas. Expedientes más largos: un solo precio cerrado. 20 € por página de 11 a 19 páginas y 18 € por página de 20 a 30.",
   ]) {
     expect(es).toContain(label);
   }
@@ -66,7 +66,7 @@ test("/precios y /en/precios: límites de páginas de los packs", async ({ reque
     "Up to 5 documents · 10 pages",
     "Up to 6 documents · 12 pages",
     "Up to 2 documents · 4 pages",
-    "Every pack has a page limit. Longer files: closed price for the whole file, never more than €300 up to 19 pages, and €15 per page from 20 to 30 pages.",
+    "Every pack has a page limit. Longer files: one closed price for the whole file. €20 per page from 11 to 19 pages and €18 per page from 20 to 30.",
   ]) {
     expect(en).toContain(label);
   }

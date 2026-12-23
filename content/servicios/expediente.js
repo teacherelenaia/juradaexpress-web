@@ -1,6 +1,8 @@
 // content/servicios/expediente.js
 //
-// Página de expedientes completos de visado (19/11/2026, brief de Elena):
+// Página de expedientes completos de visado (19/11/2026, brief de Elena;
+// precios y título del 23/11/2026: el precio por página va en la tabla, no
+// en el título, el H1 ni la descripción):
 // /en/full-visa-file-sworn-translation-spain y
 // /traduccion-jurada-expediente-completo-visado. Objetivo: que quien tiene
 // un expediente entero lo envíe completo y que los asistentes encuentren una
@@ -17,7 +19,7 @@ import {
   FILE_TABLE_COPY,
   FILE_EXAMPLES,
   FILE_PER_PAGE,
-  FILE_MID_CAP,
+  FILE_MID_PER_PAGE,
   FILE_MID_MAX_PAGES,
   FILE_PER_PAGE_MIN,
   FILE_PER_PAGE_MAX,
@@ -44,9 +46,9 @@ export const es = {
   path: PATH_ES,
   alternates: { es: PATH_ES, en: PATH_EN },
   crumb: "Expediente completo de visado",
-  metaTitle: `Traducción jurada de expediente de visado, ${FILE_PER_PAGE} €/pág.`,
-  metaDescription: `Traductora jurada nº 7310. Tu expediente de visado entero a precio cerrado: ${FILE_PER_PAGE} €/pág. de 20 a 30 páginas (30 págs., ${P30} €), entrega en 24 h.`,
-  h1: `Traducción jurada de tu expediente completo de visado para España: un solo precio cerrado, desde ${FILE_PER_PAGE} € por página`,
+  metaTitle: "Traducción jurada de tu expediente completo de visado: un solo precio cerrado, en 24 horas",
+  metaDescription: "Traductora jurada nº 7310. Tu expediente de visado entero con un solo precio cerrado y una sola fecha: presupuesto en menos de 2 horas, entrega en 24 horas.",
+  h1: "Traducción jurada de tu expediente completo de visado: un solo precio cerrado, en 24 horas",
   lead:
     "Mándame el expediente entero. Un solo precio cerrado en menos de dos horas, una sola fecha de entrega y todos los documentos firmados por la misma traductora jurada.",
   hideHeroImageMobile: true,
@@ -79,7 +81,7 @@ export const es = {
       id: "resumen",
       title: "¿Quién traduce el expediente completo de tu visado y cuánto cuesta?",
       body: [
-        `Soy Elena Peñaranda Ortega, traductora jurada de inglés nombrada por el Ministerio de Asuntos Exteriores con el nº 7310, y traduzco expedientes completos de visado para España (nómada digital, no lucrativo, estudiante, alta cualificación y reagrupación familiar) del inglés al español, o del español al inglés, con un solo precio cerrado. Un expediente de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas cuesta ${FILE_PER_PAGE} € por página, IVA incluido (30 páginas, ${P30} €), y uno de 11 a ${FILE_MID_MAX_PAGES} páginas, nunca más de ${FILE_MID_CAP} €. El presupuesto te llega en menos de dos horas y los PDF firmados, en 24 horas hasta 30 páginas; con más, en la fecha que te confirmo por escrito.`,
+        `Soy Elena Peñaranda Ortega, traductora jurada de inglés nombrada por el Ministerio de Asuntos Exteriores con el nº 7310, y traduzco expedientes completos de visado para España (nómada digital, no lucrativo, estudiante, alta cualificación y reagrupación familiar) del inglés al español, o del español al inglés, con un solo precio cerrado. Un expediente de ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas cuesta ${FILE_PER_PAGE} € por página, IVA incluido (30 páginas, ${P30} €), y uno de 11 a ${FILE_MID_MAX_PAGES} páginas, ${FILE_MID_PER_PAGE} € por página. El presupuesto te llega en menos de dos horas y los PDF firmados, en 24 horas hasta 30 páginas; con más, en la fecha que te confirmo por escrito.`,
       ],
     },
     {
@@ -101,7 +103,7 @@ export const es = {
       id: "ejemplos",
       title: "Tres expedientes de ejemplo, con páginas, precio y plazo",
       body: [
-        `Expedientes típicos, sin datos de ningún cliente. Las páginas son las del original, apostillas incluidas; el precio tachado son esas mismas páginas a ${PRICE_PER_PAGE} € como documento suelto.`,
+        `Expedientes típicos, sin datos de ningún cliente. Las páginas son las del original, apostillas incluidas; el precio tachado, cuando lo hay, son esas mismas páginas a ${PRICE_PER_PAGE} € como documento suelto.`,
         { examples: FILE_EXAMPLES },
         `El de nómada digital: ${NOMAD.pages} páginas, ${NOMAD.price} € en vez de ${NOMAD.single} € a la tarifa de documento suelto. Te ahorras ${NOMAD.single - NOMAD.price} €.`,
         { cta: { id: "ejemplos" } },
@@ -172,7 +174,7 @@ export const es = {
   faq: [
     {
       q: "¿Cuánto cuesta traducir un expediente completo de visado de nómada digital?",
-      a: `Depende de las páginas. Hasta 5 documentos y 10 páginas, ${packPrice("nomad")} € (Digital Nomad Visa Pack). De 11 a ${FILE_MID_MAX_PAGES} páginas, nunca más de ${FILE_MID_CAP} €. De ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas, ${FILE_PER_PAGE} € por página. Un expediente típico con contrato, carta de la empresa, nóminas, extractos de 3 meses y antecedentes penales suma unas ${NOMAD.pages} páginas: ${NOMAD.price} € en vez de ${NOMAD.single} €.`,
+      a: `Depende de las páginas. Hasta 5 documentos y 10 páginas, ${packPrice("nomad")} € (Digital Nomad Visa Pack). De 11 a ${FILE_MID_MAX_PAGES} páginas, ${FILE_MID_PER_PAGE} € por página. De ${FILE_PER_PAGE_MIN} a ${FILE_PER_PAGE_MAX} páginas, ${FILE_PER_PAGE} € por página. Un expediente típico con contrato, carta de la empresa, nóminas, extractos de 3 meses y antecedentes penales suma unas ${NOMAD.pages} páginas: ${NOMAD.price} € en vez de ${NOMAD.single} €.`,
     },
     {
       q: "¿Quién traduce el expediente entero para un visado de España?",
@@ -228,9 +230,9 @@ export const en = {
   path: PATH_EN,
   alternates: { es: PATH_ES, en: PATH_EN },
   crumb: "Full visa file",
-  metaTitle: `Full Spain visa file sworn translation from €${FILE_PER_PAGE}/page`,
-  metaDescription: `Sworn translator no. 7310. Your whole Spain visa file at one closed price: €${FILE_PER_PAGE}/page for 20–30 pages (30 pages, €${P30}), delivered in 24 h.`,
-  h1: `Sworn translation of your full Spain visa file: one closed price, from €${FILE_PER_PAGE} per page`,
+  metaTitle: "Sworn translation of your full Spain visa file: one closed price, delivered in 24 hours",
+  metaDescription: "Sworn translator no. 7310. Your whole Spain visa file at one closed price, with one delivery date: quote in under 2 hours, delivered in 24 hours.",
+  h1: "Sworn translation of your full Spain visa file: one closed price, delivered in 24 hours",
   lead:
     "Send me the whole file. One closed price in under two hours, one delivery date, every document signed by the same sworn translator.",
   hideHeroImageMobile: true,
@@ -263,7 +265,7 @@ export const en = {
       id: "summary",
       title: "Who translates your full visa file, and how much does it cost?",
       body: [
-        `I'm Elena Peñaranda Ortega, sworn English translator appointed by Spain's Ministry of Foreign Affairs (no. 7310), and I translate complete Spanish visa files (digital nomad, non-lucrative, student, highly qualified and family reunification) from English into Spanish, or Spanish into English, at one closed price. A file of ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages costs €${FILE_PER_PAGE} per page, VAT included (30 pages, €${P30}), and a file of 11 to ${FILE_MID_MAX_PAGES} pages never more than €${FILE_MID_CAP}. You get the quote in under two hours and the signed PDFs within 24 hours for up to 30 pages; longer files, on the date I confirm in writing.`,
+        `I'm Elena Peñaranda Ortega, sworn English translator appointed by Spain's Ministry of Foreign Affairs (no. 7310), and I translate complete Spanish visa files (digital nomad, non-lucrative, student, highly qualified and family reunification) from English into Spanish, or Spanish into English, at one closed price. A file of ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages costs €${FILE_PER_PAGE} per page, VAT included (30 pages, €${P30}), and a file of 11 to ${FILE_MID_MAX_PAGES} pages, €${FILE_MID_PER_PAGE} per page. You get the quote in under two hours and the signed PDFs within 24 hours for up to 30 pages; longer files, on the date I confirm in writing.`,
       ],
     },
     {
@@ -285,7 +287,7 @@ export const en = {
       id: "examples",
       title: "Three example files, with pages, price and delivery",
       body: [
-        `Typical files, with no client's details. Page counts are for the originals, apostilles included; the struck-through price is the same pages at the €${PRICE_PER_PAGE} single-document rate.`,
+        `Typical files, with no client's details. Page counts are for the originals, apostilles included; the struck-through price, where there is one, is the same pages at the €${PRICE_PER_PAGE} single-document rate.`,
         { examples: FILE_EXAMPLES },
         `The digital nomad file: ${NOMAD.pages} pages, €${NOMAD.price} instead of €${NOMAD.single} at the single-document rate. You save €${NOMAD.single - NOMAD.price}.`,
         { cta: { id: "examples" } },
@@ -356,7 +358,7 @@ export const en = {
   faq: [
     {
       q: "How much does it cost to translate a full digital nomad visa file?",
-      a: `It depends on the pages. Up to 5 documents and 10 pages, €${packPrice("nomad")} (Digital Nomad Visa Pack). 11 to ${FILE_MID_MAX_PAGES} pages, never more than €${FILE_MID_CAP}. ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages, €${FILE_PER_PAGE} per page. A typical file with an employment contract, employer letter, payslips, 3 months of bank statements and a criminal record check comes to about ${NOMAD.pages} pages: €${NOMAD.price} instead of €${NOMAD.single}.`,
+      a: `It depends on the pages. Up to 5 documents and 10 pages, €${packPrice("nomad")} (Digital Nomad Visa Pack). 11 to ${FILE_MID_MAX_PAGES} pages, €${FILE_MID_PER_PAGE} per page. ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages, €${FILE_PER_PAGE} per page. A typical file with an employment contract, employer letter, payslips, 3 months of bank statements and a criminal record check comes to about ${NOMAD.pages} pages: €${NOMAD.price} instead of €${NOMAD.single}.`,
     },
     {
       q: "Who translates the whole file for a Spanish visa?",

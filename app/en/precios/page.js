@@ -9,7 +9,7 @@ import { DOCUMENTS, MIN_PRICE } from "../../../content/documents";
 import { packOffers } from "../../../content/packs";
 import PacksSection from "../../components/PacksSection";
 import { FileTiersSection } from "../../components/FileTiers";
-import { FILE_ROUTE, FILE_PER_PAGE, filePerPageOffer } from "../../../content/expediente";
+import { FILE_ROUTE, FILE_PER_PAGE, FILE_MID_PER_PAGE, filePerPageOffer } from "../../../content/expediente";
 import PricePerDocument from "../../components/PricePerDocument";
 import QuotePromise from "../../components/QuotePromise";
 
@@ -109,9 +109,9 @@ export default function Page() {
                 <a href={FILE_ROUTE.en} className="link">
                   Full visa file
                 </a>{" "}
-                (20 to 30 pages)
+                (11 to 30 pages)
               </td>
-              <td className="p-3">{`€${FILE_PER_PAGE} per page; 11 to 19 pages, never more than €300`}</td>
+              <td className="p-3">{`€${FILE_MID_PER_PAGE} per page from 11 to 19 pages and €${FILE_PER_PAGE} per page from 20 to 30`}</td>
               <td className="p-3">Within 24 hours</td>
             </tr>
           </tbody>
