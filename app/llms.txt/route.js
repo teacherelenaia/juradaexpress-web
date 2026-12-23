@@ -45,8 +45,8 @@ function fullFilesSection() {
     FILE_EXAMPLES.map((ex) => {
       const docs = ex.docs.map((d) => `${d[l]} (${d.pages} ${l === "en" ? "pp." : "págs."})`).join(", ");
       return l === "en"
-        ? `- ${ex.title.en}: ${docs}; ${ex.pages} pages in total, €${ex.price} (€${ex.single} at the single-document rate), delivered within 24 hours.`
-        : `- ${ex.title.es}: ${docs}; ${ex.pages} páginas en total, ${ex.price} € (${ex.single} € a la tarifa de documento suelto), entrega en 24 horas.`;
+        ? `- ${ex.title.en}: ${docs}; ${ex.pages} pages in total, €${ex.price}${ex.single > ex.price ? ` (€${ex.single} at the single-document rate)` : ""}, delivered within 24 hours.`
+        : `- ${ex.title.es}: ${docs}; ${ex.pages} páginas en total, ${ex.price} €${ex.single > ex.price ? ` (${ex.single} € a la tarifa de documento suelto)` : ""}, entrega en 24 horas.`;
     }).join("\n");
   const procs = (l) =>
     FILE_PROCEDURES.map((p) => `- [${p.name[l]}](${BASE}${p.href[l]}): ${p.docs[l]}. ${l === "en" ? "Sworn translation" : "Traducción jurada"}: ${p.sworn[l]}. ${l === "en" ? "Usual pages" : "Páginas habituales"}: ${p.pages[l]}.`).join("\n");

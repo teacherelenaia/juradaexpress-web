@@ -125,26 +125,30 @@ export function summarizeContacts(contacts) {
 
 /**
  * payments: [{ amount (céntimos), currency, ref, origin (registro de refs/
- * o null) }]. Con referencia JX encontrada → su origen; «calculadora» →
- * Calculadora; JX no encontrada → «JX sin aviso guardado»; vacío o
- * «sin-ref» → solo se cuentan.
+ * o de la solicitud de la calculadora del mismo correo, o null), via
+ * ("ref" | "calculadora" | "") }].
+ * Con origen encontrado (por la referencia JX o por el correo de la
+ * calculadora) → ese origen; «calculadora» sin anuncio → Calculadora; JX
+ * no encontrada → «JX sin aviso guardado»; lo que no se ha podido casar
+ * (vacío o «sin-ref», sin solicitud previa) → solo se cuenta.
  */
 export function summarizePayments(payments) {
+  const CALC = "Calculadora (sin referencia de anuncio)";
   const groups = {};
   let withoutRef = 0;
   for (const p of payments) {
     const ref = String(p.ref || "").trim();
-    if (!ref || /^sin[-_ ]?ref$/i.test(ref)) {
-      withoutRef++;
-      continue;
-    }
+    const origen = p.origin ? p.origin.origen || "web" : "";
     let key;
-    if (/^calculadora$/i.test(ref)) key = "Calculadora (sin referencia de anuncio)";
-    else if (p.origin) {
-      key = originSummary(p.origin.origen || "web", {
+    if (p.origin && !(p.via === "calculadora" && origen === "web")) {
+      key = originSummary(origen, {
         campaign: p.origin.campana || "",
         keyword: p.origin.palabraClave || "",
       });
+    } else if (p.origin || /^calculadora$/i.test(ref)) key = CALC;
+    else if (!ref || /^sin[-_ ]?ref$/i.test(ref)) {
+      withoutRef++;
+      continue;
     } else if (/^JX-/i.test(ref)) key = "Referencia JX sin aviso guardado";
     else key = `Otra referencia («${ref}»)`;
     const g = (groups[key] = groups[key] || { count: 0, amounts: {} });

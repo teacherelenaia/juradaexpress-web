@@ -9,7 +9,7 @@ import { DOCUMENTS, MIN_PRICE } from "../../../content/documents";
 import { packOffers } from "../../../content/packs";
 import PacksSection from "../../components/PacksSection";
 import { FileTiersSection } from "../../components/FileTiers";
-import { FILE_ROUTE, FILE_PER_PAGE, filePerPageOffer } from "../../../content/expediente";
+import { FILE_ROUTE, FILE_PER_PAGE, FILE_MID_PER_PAGE, filePerPageOffer } from "../../../content/expediente";
 import PricePerDocument from "../../components/PricePerDocument";
 import QuotePromise from "../../components/QuotePromise";
 
@@ -106,9 +106,9 @@ export default function Page() {
                 <a href={FILE_ROUTE.es} className="link">
                   Expediente completo de visado
                 </a>{" "}
-                (de 20 a 30 páginas)
+                (de 11 a 30 páginas)
               </td>
-              <td className="p-3">{`${FILE_PER_PAGE} € por página; de 11 a 19 páginas, nunca más de 300 €`}</td>
+              <td className="p-3">{`${FILE_MID_PER_PAGE} € por página de 11 a 19 páginas y ${FILE_PER_PAGE} € por página de 20 a 30`}</td>
               <td className="p-3">En 24 horas</td>
             </tr>
           </tbody>

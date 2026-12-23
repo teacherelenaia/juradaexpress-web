@@ -27,7 +27,9 @@ const COPY = {
     homeTitle: "¿Tienes el expediente de visado entero? Mándamelo completo",
     homeText: `Un solo precio cerrado en menos de dos horas, una sola fecha de entrega y todos los documentos firmados por la misma traductora jurada. De 20 a 30 páginas, ${FILE_PER_PAGE} € por página, IVA incluido.`,
     examplesLabel: "Ejemplos",
-    example: (ex) => `${ex.title.es}: ${ex.pages} páginas, ${ex.price} € (${ex.single} € a ${ex.single / ex.pages} €/pág. como documento suelto), en 24 horas`,
+    // La comparación con el documento suelto solo sale cuando hay ahorro.
+    example: (ex) =>
+      `${ex.title.es}: ${ex.pages} páginas, ${ex.price} €${ex.single > ex.price ? ` (${ex.single} € a ${ex.single / ex.pages} €/pág. como documento suelto)` : ""}, en 24 horas`,
     page: "Precios y ejemplos de expediente completo",
   },
   en: {
@@ -37,7 +39,8 @@ const COPY = {
     homeTitle: "Got your whole visa file? Send it to me complete",
     homeText: `One closed price in under two hours, one delivery date and every document signed by the same sworn translator. 20 to 30 pages, €${FILE_PER_PAGE} per page, VAT included.`,
     examplesLabel: "Examples",
-    example: (ex) => `${ex.title.en}: ${ex.pages} pages, €${ex.price} (€${ex.single} at €${ex.single / ex.pages}/page as single documents), within 24 hours`,
+    example: (ex) =>
+      `${ex.title.en}: ${ex.pages} pages, €${ex.price}${ex.single > ex.price ? ` (€${ex.single} at €${ex.single / ex.pages}/page as single documents)` : ""}, within 24 hours`,
     page: "Full visa file prices and examples",
   },
 };

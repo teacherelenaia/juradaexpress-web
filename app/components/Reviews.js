@@ -73,7 +73,7 @@ export function Stars({ rating, label, size = 16 }) {
 
 // Estrellas al estilo Trustpilot (casilla verde con estrella blanca), en
 // SVG propio. Se rellenan por medias estrellas, como hace Trustpilot con el
-// TrustScore (4,6 → cuatro y media); la cifra exacta va siempre al lado.
+// TrustScore (4,8 → cuatro y media); la cifra exacta va siempre al lado.
 const TP_GREEN = "#00b67a";
 const TP_EMPTY = "#dcdce6";
 export function TrustpilotStars({ score, label, size = 18 }) {

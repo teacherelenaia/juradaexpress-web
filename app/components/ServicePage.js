@@ -378,12 +378,16 @@ export function Block({ block, page }) {
                   {en ? `€${ex.price}` : `${ex.price} €`}
                 </dd>
               </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate-600">{en ? `At €${ex.single / ex.pages}/page (single document)` : `A ${ex.single / ex.pages} €/pág. (documento suelto)`}</dt>
-                <dd className="tabular-nums text-slate-500">
-                  <s>{en ? `€${ex.single}` : `${ex.single} €`}</s>
-                </dd>
-              </div>
+              {/* La comparación solo sale cuando el expediente cuesta menos
+                  que los documentos sueltos (de 11 a 18 páginas es lo mismo). */}
+              {ex.single > ex.price ? (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-600">{en ? `At €${ex.single / ex.pages}/page (single document)` : `A ${ex.single / ex.pages} €/pág. (documento suelto)`}</dt>
+                  <dd className="tabular-nums text-slate-500">
+                    <s>{en ? `€${ex.single}` : `${ex.single} €`}</s>
+                  </dd>
+                </div>
+              ) : null}
               <div className="flex justify-between gap-3">
                 <dt className="text-slate-600">{en ? "Delivery" : "Entrega"}</dt>
                 <dd className="text-slate-900">{en ? "within 24 hours" : "en 24 horas"}</dd>
@@ -474,6 +478,23 @@ export default function ServicePage({ page }) {
             className={`${page.trust ? "order-4 mt-6 md:order-3 md:mt-5" : "order-3 mt-5"} max-w-[68ch] text-lg text-slate-700 [&_a]:text-brand-navy [&_a]:underline [&_a]:underline-offset-2 [&_strong]:font-semibold [&_strong]:text-slate-900`}
             dangerouslySetInnerHTML={{ __html: page.lead }}
           />
+          {/* Enlace al expediente completo (landing de anuncios, 23/11/2026):
+              debajo de la entradilla y antes de los precios por documento */}
+          {page.fileCta ? (
+            <div
+              className={`${page.trust ? "order-4 md:order-3" : "order-3"} mt-5 flex flex-wrap items-center gap-x-4 gap-y-3`}
+              data-track-section="cabecera_expediente"
+            >
+              <p className="text-slate-700">{page.fileCta.text}</p>
+              <TrackedLink
+                label={`${page.id}_expediente_${page.locale}`}
+                href={page.fileCta.href}
+                className="btn btn-secondary"
+              >
+                {page.fileCta.label}
+              </TrackedLink>
+            </div>
+          ) : null}
           {/* Precios a la vista (landing de anuncios): documento · precio,
               en el mismo orden que la entradilla y justo debajo de ella */}
           {page.priceChips ? (
@@ -816,11 +837,14 @@ export default function ServicePage({ page }) {
                           priceCurrency: "EUR",
                           availability: "https://schema.org/InStock",
                           url: `${BASE}${page.path}`,
-                          // Tramo con tope («nunca más de 300 €»).
+                          // Tramo por página con tope («20 € por página, nunca
+                          // más de 360 €»).
                           ...(o.maxPrice != null
                             ? {
                                 priceSpecification: {
-                                  "@type": "PriceSpecification",
+                                  "@type": o.unitText ? "UnitPriceSpecification" : "PriceSpecification",
+                                  ...(o.price != null ? { price: o.price } : {}),
+                                  ...(o.unitText ? { unitText: o.unitText } : {}),
                                   maxPrice: o.maxPrice,
                                   priceCurrency: "EUR",
                                   valueAddedTaxIncluded: true,

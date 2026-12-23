@@ -18,6 +18,7 @@
 // regla de las 18:00 / 6 pm (SAME_DAY_CUTOFF por idioma), pasos con tiempos, qué incluye el
 // precio, ficha de la traductora y OfferCatalog con un Offer por fila.
 import { DOCUMENTS, MIN_PRICE } from "../documents";
+import { FILE_ROUTE } from "../expediente";
 import {
   MAEC_URL,
   MAEC_NUMBER,
@@ -36,7 +37,7 @@ import {
   PRICE_PER_PAGE,
   SAME_DAY_CUTOFF,
   SAME_DAY_MAX_PAGES,
-  OVER_LIMIT_HOURS,
+  OVER_LIMIT_TEXT,
   TIMEZONE_NOTE,
   URGENCY_TEXT,
 } from "../site";
@@ -228,7 +229,7 @@ function offerCatalog(locale) {
 function reviews(locale) {
   if (!(TOTAL_REVIEWS > 0)) return undefined;
   const r = REVIEW_TEXT[locale] || REVIEW_TEXT.es;
-  return { text: r.totalLong, href: r.href };
+  return { text: r.total, href: r.href };
 }
 
 const maecLink = (label) =>
@@ -260,7 +261,7 @@ function translatorSheet(locale) {
           "Service",
           "100% online from Murcia, Spain: you send a scan, you receive the PDF with a qualified electronic signature by email, and a paper copy by courier if you need one",
         ],
-        ["Office hours", "Monday to Friday, 9:00 to 20:00, mainland Spain time (CET/CEST)"],
+        ["Office hours", "Every day, weekends included, 9:00 to 23:00, mainland Spain time (CET/CEST)"],
         ["Contact", `WhatsApp and phone ${contactLine}`],
       ]
     : [
@@ -278,7 +279,7 @@ function translatorSheet(locale) {
           "Servicio",
           "100 % online desde Murcia (España): me envías el documento escaneado, recibes el PDF con firma electrónica cualificada por email y, si lo necesitas, papel por mensajería",
         ],
-        ["Horario", "lunes a viernes, de 9:00 a 20:00, hora peninsular española (CET/CEST)"],
+        ["Horario", "todos los días, sábados y domingos incluidos, de 9:00 a 23:00, hora peninsular española (CET/CEST)"],
         ["Contacto", `WhatsApp y teléfono ${contactLine}`],
       ];
   if (r) {
@@ -307,6 +308,13 @@ export const es = {
   metaDescription: `Traducción jurada español-inglés desde ${MIN_PRICE} € por documento o ${PRICE_PER_PAGE} € por página, IVA incluido. PDF con firma cualificada en el día. Traductora MAEC nº ${MAEC_NUMBER}.`,
   h1: "Traductor jurado de inglés online: traducción jurada español-inglés con validez oficial",
   lead: `Soy ${PERSON_NAME}, Traductora-Intérprete Jurada de Inglés nombrada por el Ministerio de Asuntos Exteriores en ${SINCE} con el nº ${MAEC_NUMBER}: ${yearsOfExperience()} años de nombramiento vigente. Traduzco, firmo y sello personalmente documentos del español al inglés y del inglés al español para que tengan validez ante cualquier organismo oficial: Extranjería, Registro Civil, universidades, notarías, Home Office, USCIS o IRCC. Todo el proceso es online: me envías el documento escaneado, te doy precio cerrado en menos de 2 horas laborables y recibes el PDF con firma electrónica cualificada, conforme a la Orden AUC/213/2025, el mismo día si el documento llega antes de las ${SAME_DAY_CUTOFF.es}, hora de Madrid (hasta ${SAME_DAY_MAX_PAGES} páginas). Los documentos habituales cuestan desde ${MIN_PRICE} €, IVA incluido; los largos, ${PRICE_PER_PAGE} € por página con un mínimo de ${MIN_DOC_PRICE} € por documento.`,
+  // Enlace al expediente completo de visado, debajo de la entradilla
+  // (brief del 23/11/2026).
+  fileCta: {
+    text: "¿Varios documentos o un expediente de visado entero? Un solo precio cerrado por todo.",
+    label: "Ver precios del expediente completo",
+    href: FILE_ROUTE.es,
+  },
   image: {
     src: "/fotos/certificacion-firma.jpg",
     alt: "Traductora jurada firmando y sellando una traducción jurada de inglés",
@@ -416,7 +424,7 @@ export const es = {
       title: `Plazos: PDF firmado en el día hasta ${SAME_DAY_MAX_PAGES} páginas`,
       body: [
         `<strong>Presupuesto en menos de 2 horas laborables.</strong> ${TIMEZONE_NOTE.es}: dentro de ese horario, te respondo con precio cerrado y plazo por escrito en menos de dos horas; si escribes fuera de él, a primera hora del día siguiente.`,
-        `<strong>Traducción firmada el mismo día.</strong> Un documento de hasta ${SAME_DAY_MAX_PAGES} páginas (un certificado, un título, un permiso de conducir, un contrato breve) que me llega antes de las <strong>${SAME_DAY_CUTOFF.es}, hora de Madrid</strong>, lo tienes en PDF firmado ese mismo día, sin recargo; si llega después de esa hora, a primera hora del día siguiente. Si tiene más de ${SAME_DAY_MAX_PAGES} páginas, lo tienes en ${OVER_LIMIT_HOURS} horas. ${URGENCY_TEXT.es.sooner}`,
+        `<strong>Traducción firmada el mismo día.</strong> Un documento de hasta ${SAME_DAY_MAX_PAGES} páginas (un certificado, un título, un permiso de conducir, un contrato breve) que me llega antes de las <strong>${SAME_DAY_CUTOFF.es}, hora de Madrid</strong>, lo tienes en PDF firmado ese mismo día, sin recargo; si llega después de esa hora, a primera hora del día siguiente. ${OVER_LIMIT_TEXT.es.sentence} ${URGENCY_TEXT.es.sooner}`,
         "<strong>Si tienes cita con fecha</strong> (Extranjería, consulado, notaría, universidad), dime la fecha al pedir presupuesto y te confirmo por escrito que llegas.",
         `Para lotes grandes y expedientes de varios documentos, acordamos un calendario por escrito${LARGE_PROJECT_CAPACITY ? `; puedo asumir ${LARGE_PROJECT_CAPACITY.es}` : ""}. Si me escribes desde el Reino Unido, Irlanda o América, ten en cuenta el horario de Madrid para calcular cuándo recibirás la respuesta.`,
       ],
@@ -461,7 +469,7 @@ export const es = {
     {
       t: "Presupuesto",
       d: "Te respondo con precio cerrado, plazo y, si procede, aviso de apostilla o de documento plurilingüe.",
-      time: "En menos de 2 horas laborables (9:00 a 20:00, hora de Madrid).",
+      time: "En menos de 2 horas (de 9:00 a 23:00, hora de Madrid, todos los días).",
     },
     {
       t: "Traducción jurada",
@@ -505,7 +513,7 @@ export const es = {
     },
     {
       q: "¿Cuánto tarda?",
-      a: `Hasta ${SAME_DAY_MAX_PAGES} páginas, PDF firmado el mismo día si el documento llega antes de las ${SAME_DAY_CUTOFF.es}, hora de Madrid, y a primera hora del día siguiente si llega después; más de ${SAME_DAY_MAX_PAGES} páginas, en ${OVER_LIMIT_HOURS} horas. ${URGENCY_TEXT.es.sooner} Si tienes una cita con fecha, dímelo al pedir presupuesto y te confirmo por escrito que llegas. Los lotes grandes tienen su propio calendario.`,
+      a: `Hasta ${SAME_DAY_MAX_PAGES} páginas, PDF firmado el mismo día si el documento llega antes de las ${SAME_DAY_CUTOFF.es}, hora de Madrid, y a primera hora del día siguiente si llega después; ${OVER_LIMIT_TEXT.es.short}. ${URGENCY_TEXT.es.sooner} Si tienes una cita con fecha, dímelo al pedir presupuesto y te confirmo por escrito que llegas. Los lotes grandes tienen su propio calendario.`,
     },
     {
       q: "¿Traduces también del inglés al español?",
@@ -546,6 +554,13 @@ export const en = {
   // los botones. Dos frases; el párrafo citable completo sigue en la
   // sección «overview», justo debajo de la calculadora.
   lead: `I'm ${PERSON_NAME}, sworn English translator appointed by Spain's Ministry of Foreign Affairs (no. ${MAEC_NUMBER}). Send me a photo of your document and I'll reply with a fixed price within 2 working hours; signed PDF the same day if it reaches me before ${SAME_DAY_CUTOFF.en} Madrid time.`,
+  // Link to the full visa file page, under the lead and above the price
+  // line (brief of 23/11/2026).
+  fileCta: {
+    text: "Several documents or a whole visa file? One closed price for all of it.",
+    label: "See full visa file prices",
+    href: FILE_ROUTE.en,
+  },
   priceChips: priceChipsEn(),
   hideHeroImageMobile: true,
   image: {
@@ -663,7 +678,7 @@ export const en = {
       title: `Turnaround: signed PDF the same day for up to ${SAME_DAY_MAX_PAGES} pages`,
       body: [
         `<strong>Quote within 2 working hours.</strong> ${TIMEZONE_NOTE.en}: within those hours you get a fixed price and a written deadline in under two hours; if you write outside them, first thing the next working day.`,
-        `<strong>Translation signed the same day.</strong> A document of up to ${SAME_DAY_MAX_PAGES} pages (a certificate, a degree, a driving licence, a short contract) that reaches me before <strong>${SAME_DAY_CUTOFF.en} Madrid time</strong> is delivered as a signed PDF that same day, with no surcharge; if it arrives after that time, first thing the next morning. If it runs to more than ${SAME_DAY_MAX_PAGES} pages, you get it within ${OVER_LIMIT_HOURS} hours. ${URGENCY_TEXT.en.sooner}`,
+        `<strong>Translation signed the same day.</strong> A document of up to ${SAME_DAY_MAX_PAGES} pages (a certificate, a degree, a driving licence, a short contract) that reaches me before <strong>${SAME_DAY_CUTOFF.en} Madrid time</strong> is delivered as a signed PDF that same day, with no surcharge; if it arrives after that time, first thing the next morning. ${OVER_LIMIT_TEXT.en.sentence} ${URGENCY_TEXT.en.sooner}`,
         "<strong>If you have a dated appointment</strong> (immigration office, consulate, notary, university), tell me the date when you ask for the quote and I will confirm in writing that you will make it.",
         `For large batches and multi-document files we agree a schedule in writing${LARGE_PROJECT_CAPACITY ? `; I can take on ${LARGE_PROJECT_CAPACITY.en}` : ""}. If you are writing from the UK, Ireland or the Americas, bear Madrid time in mind when working out when you will hear back.`,
       ],
@@ -708,7 +723,7 @@ export const en = {
     {
       t: "Quote",
       d: "You get a fixed price, a deadline and, where relevant, a note about apostilles or multilingual forms.",
-      time: "Within 2 working hours (9:00 to 20:00 Madrid time).",
+      time: "Within 2 hours (9:00 to 23:00 Madrid time, every day).",
     },
     {
       t: "Sworn translation",
@@ -752,7 +767,7 @@ export const en = {
     },
     {
       q: "How long does it take?",
-      a: `Up to ${SAME_DAY_MAX_PAGES} pages, signed PDF the same day if the document reaches me before ${SAME_DAY_CUTOFF.en} Madrid time, and first thing the next morning if it arrives later; more than ${SAME_DAY_MAX_PAGES} pages, within ${OVER_LIMIT_HOURS} hours. ${URGENCY_TEXT.en.sooner} If you have a dated appointment, tell me when asking for the quote and I will confirm in writing that you will make it. Large batches get their own schedule.`,
+      a: `Up to ${SAME_DAY_MAX_PAGES} pages, signed PDF the same day if the document reaches me before ${SAME_DAY_CUTOFF.en} Madrid time, and first thing the next morning if it arrives later; ${OVER_LIMIT_TEXT.en.short}. ${URGENCY_TEXT.en.sooner} If you have a dated appointment, tell me when asking for the quote and I will confirm in writing that you will make it. Large batches get their own schedule.`,
     },
     {
       q: "Do you also translate from English into Spanish?",

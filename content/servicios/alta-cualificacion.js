@@ -9,6 +9,7 @@
 import {
   FILE_UPLOAD,
   FILE_PER_PAGE,
+  FILE_MID_PER_PAGE,
   FILE_ROUTE,
   PROCEDURES_CHECKED,
   filePriceBlocks,
@@ -39,7 +40,7 @@ export const es = {
   alternates: { es: PATH_ES, en: PATH_EN },
   crumb: "Profesionales altamente cualificados",
   metaTitle: "Traducción jurada: profesional altamente cualificado (UGE)",
-  metaDescription: `Traductora jurada nº 7310. Título, experiencia y antecedentes traducidos para la autorización de alta cualificación (UGE-CE), desde ${FILE_PER_PAGE} €/pág.`,
+  metaDescription: `Traductora jurada nº 7310. Título, experiencia y antecedentes traducidos para la autorización de alta cualificación (UGE-CE), con un solo precio cerrado.`,
   h1: "Traducción jurada para la autorización de profesional altamente cualificado (UGE-CE)",
   lead: "Para la autorización de residencia y trabajo de profesional altamente cualificado (Ley 14/2013) y su visado, los documentos extranjeros se presentan legalizados o apostillados y con traducción jurada al español: el título de educación superior o las cartas de experiencia, los antecedentes penales y los certificados de la familia. Soy Elena Peñaranda Ortega, traductora jurada nº 7310, y traduzco el expediente entero con un solo precio cerrado y entrega en 24 horas.",
   image: {
@@ -115,7 +116,7 @@ export const es = {
     },
     {
       q: "¿Cuánto cuesta el expediente?",
-      a: `Hasta 4 documentos y 8 páginas, ${packPrice("visa")} €. De 11 a 19 páginas, nunca más de 300 €. De 20 a 30 páginas, ${FILE_PER_PAGE} € por página. Te doy el precio cerrado en menos de dos horas.`,
+      a: `Hasta 4 documentos y 8 páginas, ${packPrice("visa")} €. De 11 a 19 páginas, ${FILE_MID_PER_PAGE} € por página. De 20 a 30 páginas, ${FILE_PER_PAGE} € por página. Te doy el precio cerrado en menos de dos horas.`,
     },
     {
       q: "¿Trabajas con empresas y despachos?",
@@ -143,7 +144,7 @@ export const en = {
   alternates: { es: PATH_ES, en: PATH_EN },
   crumb: "Highly qualified professionals",
   metaTitle: "Sworn translation: Spain highly qualified visa (UGE)",
-  metaDescription: `Sworn translator no. 7310. Degree, experience letters and criminal record translated for Spain's highly qualified permit (UGE-CE), from €${FILE_PER_PAGE}/page.`,
+  metaDescription: `Sworn translator no. 7310. Degree, experience letters and criminal record translated for Spain's highly qualified permit (UGE-CE), at one closed price.`,
   h1: "Sworn translation for Spain's highly qualified professional permit (UGE-CE)",
   lead: "For Spain's residence and work permit for highly qualified professionals (Law 14/2013) and its visa, foreign documents are submitted legalised or apostilled and with a sworn translation into Spanish: your higher-education degree or experience letters, criminal record and family certificates. I'm Elena Peñaranda Ortega, sworn translator no. 7310, and I translate the whole file at one closed price, delivered within 24 hours.",
   image: {
@@ -219,7 +220,7 @@ export const en = {
     },
     {
       q: "How much does the file cost?",
-      a: `Up to 4 documents and 8 pages, €${packPrice("visa")}. 11 to 19 pages, never more than €300. 20 to 30 pages, €${FILE_PER_PAGE} per page. You get the closed price in under two hours.`,
+      a: `Up to 4 documents and 8 pages, €${packPrice("visa")}. 11 to 19 pages, €${FILE_MID_PER_PAGE} per page. 20 to 30 pages, €${FILE_PER_PAGE} per page. You get the closed price in under two hours.`,
     },
     {
       q: "Do you work with employers and law firms?",

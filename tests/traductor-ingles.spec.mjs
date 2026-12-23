@@ -28,8 +28,11 @@ const PAGES = [
       "No cobro por palabra",
       "Datos de la traductora jurada",
       "Qué incluye el precio y qué no",
+      "¿Varios documentos o un expediente de visado entero? Un solo precio cerrado por todo.",
+      "Ver precios del expediente completo",
     ],
     unit: "página",
+    reviewsHref: "/#opiniones",
   },
   {
     path: "/en/sworn-english-translator",
@@ -44,8 +47,11 @@ const PAGES = [
       "I do not charge per word",
       "About the sworn translator",
       "What the price includes and what it does not",
+      "Several documents or a whole visa file? One closed price for all of it.",
+      "See full visa file prices",
     ],
     unit: "page",
+    reviewsHref: "/en#opiniones",
   },
 ];
 
@@ -63,10 +69,16 @@ for (const p of PAGES) {
       main.locator('dl a[href*="exteriores.gob.es"][href*="Buscador-STIJ"]')
     ).toHaveCount(1);
 
-    // Reseñas junto a las garantías, con enlace a la ficha de Google Maps.
+    // Reseñas junto a las garantías (14/11/2026, reseñas unificadas Google +
+    // Trustpilot): el total enlaza a la sección de opiniones de la portada,
+    // no a Google Maps (content/reviews.js → REVIEW_TEXT.href).
     await expect(
-      main.locator('header a[href*="google.com/maps"]')
+      main.locator(`header a[href="${p.reviewsHref}"]`)
     ).toHaveCount(1);
+    // La ficha de Google y el perfil de Trustpilot siguen enlazados en la
+    // ficha de la traductora.
+    await expect(main.locator('dl a[href*="google.com/maps"]')).toHaveCount(1);
+    await expect(main.locator('dl a[href*="trustpilot.com"]')).toHaveCount(1);
 
     // JSON-LD de la página.
     const scripts = await main

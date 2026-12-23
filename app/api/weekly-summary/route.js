@@ -11,6 +11,10 @@
 // clave, WhatsApp y calculadora por separado y personas distintas; pagos
 // de Stripe de la semana con `ref`, por origen, en euros y en dólares; y
 // el número de pagos sin `ref`. Texto plano, sin datos de los clientes.
+// Desde el 09/12/2026 un pago cuenta como «con ref» si se casa con su
+// origen por la referencia JX (en cualquier campo de la sesión, el Payment
+// Link o el PaymentIntent) o por el correo de la calculadora
+// (app/lib/paymentOrigin.js); «sin ref» son solo los que no se casan.
 //
 // Seguridad: con CRON_SECRET en Vercel, Vercel Cron manda
 // «Authorization: Bearer <CRON_SECRET>» y solo se aceptan esas llamadas;
@@ -20,7 +24,8 @@
 // agente de Vercel Cron, y la marca semanal impide más de un correo.
 import Stripe from "stripe";
 import { resendConfig, sendResendEmail } from "../../lib/resend";
-import { listAll, readJson, putJson, blobExists, loadRef, hasBlob } from "../../lib/contactLog";
+import { listAll, readJson, putJson, blobExists, loadRef, hasBlob, findCalcOrigin } from "../../lib/contactLog";
+import { resolvePaymentOrigin } from "../../lib/paymentOrigin";
 import {
   madridNow,
   previousWeek,
@@ -55,30 +60,47 @@ async function loadPayments(from, to) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return { payments: [], error: "sin STRIPE_SECRET_KEY" };
   const stripe = new Stripe(key, { maxNetworkRetries: 1, timeout: 20000 });
-  const payments = [];
+  const sessions = [];
+  let error = "";
   try {
     for await (const s of stripe.checkout.sessions.list({
       created: { gte: Math.floor(from.getTime() / 1000), lt: Math.floor(to.getTime() / 1000) },
       status: "complete",
       limit: 100,
+      expand: ["data.payment_intent", "data.payment_link"],
     })) {
       if (s.payment_status !== "paid" && s.payment_status !== "no_payment_required") continue;
-      payments.push({
-        amount: s.amount_total || 0,
-        currency: s.currency || "eur",
-        ref: String((s.metadata && s.metadata.ref) || "").trim(),
-      });
+      sessions.push(s);
     }
   } catch (err) {
     console.error("[weekly-summary] stripe", err?.message);
-    return { payments, error: "no se pudieron leer todos los pagos de Stripe" };
+    error = "no se pudieron leer todos los pagos de Stripe";
   }
-  await Promise.all(
-    payments.map(async (p) => {
-      if (/^JX-/i.test(p.ref)) p.origin = await loadRef(p.ref.toUpperCase());
+  // Origen de cada pago: referencia JX o correo de la calculadora. Los días
+  // de contactos ya leídos se comparten entre pagos (cache).
+  const cache = new Map();
+  const io = { loadRef, findCalcOrigin: (email, opts) => findCalcOrigin(email, { ...opts, cache }) };
+  const payments = await Promise.all(
+    sessions.map(async (s) => {
+      const obj = (v) => (v && typeof v === "object" ? v : null);
+      const res = await resolvePaymentOrigin({
+        session: s,
+        paymentIntent: obj(s.payment_intent),
+        paymentLink: obj(s.payment_link),
+        email: (s.customer_details && s.customer_details.email) || s.customer_email || "",
+        when: new Date((s.created || 0) * 1000),
+        io,
+      });
+      return {
+        amount: s.amount_total || 0,
+        currency: s.currency || "eur",
+        ref: res.ref,
+        origin: res.record || res.calc,
+        via: res.via,
+      };
     })
   );
-  return { payments, error: "" };
+  return { payments, error };
 }
 
 export async function GET(req) {
