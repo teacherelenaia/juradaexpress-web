@@ -19,6 +19,7 @@ import { PRICE_PER_PAGE, FIXED_PRICE_MAX_PAGES, URGENCY_SURCHARGE } from "./pric
 import {
   FILE_PER_PAGE,
   FILE_MID_CAP,
+  FILE_MID_PER_PAGE,
   FILE_MID_MIN_PAGES,
   FILE_MID_MAX_PAGES,
   FILE_PER_PAGE_MIN,
@@ -1339,7 +1340,7 @@ export const postsEn = [
       <p>A typical case: a couple from Chicago with three accounts and a brokerage portfolio, 62 pages of statements in all. Their consulate confirmed by email that a translated bank certificate plus the statements in English would do. They ended up translating four pages.</p>
 
       <h2>What the necessary part costs</h2>
-      <p>An employment certificate or a payslip has a flat price: ${eur("certificado-empresa")}. Statements and tax returns go by the page at €${PRICE_PER_PAGE}. Once the set passes ten pages I quote it as a full file, which works out cheaper: never more than €${FILE_MID_CAP} up to ${FILE_MID_MAX_PAGES} pages, and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}. Examples are on the <a href="/en/full-visa-file-sworn-translation-spain">full visa file page</a> and the other rates on the <a href="/en/precios">prices page</a>.</p>
+      <p>An employment certificate or a payslip has a flat price: ${eur("certificado-empresa")}. Statements and tax returns go by the page at €${PRICE_PER_PAGE}. Once the set passes ten pages I quote it as a full file, at one closed price: €${FILE_MID_PER_PAGE} per page from ${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}. Examples are on the <a href="/en/full-visa-file-sworn-translation-spain">full visa file page</a> and the other rates on the <a href="/en/precios">prices page</a>.</p>
       <p><a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%20have%20bank%20statements%20and%20financial%20documents%20for%20a%20Spanish%20visa%20and%20I%27m%20not%20sure%20what%20needs%20translating">Send me the documents on WhatsApp</a> and name your consulate. I will tell you what I would translate and what I would leave, with a closed price for each option, before you decide. You can also upload them on the <a href="/en/documentos">documents page</a>.</p>
     `,
     faq: [
@@ -1361,7 +1362,7 @@ export const postsEn = [
       },
       {
         q: "What does it cost to translate bank statements?",
-        a: `€${PRICE_PER_PAGE} per page as a single document. Inside a full file of ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages, €${FILE_PER_PAGE} per page; for ${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages, a closed price that never exceeds €${FILE_MID_CAP}.`,
+        a: `€${PRICE_PER_PAGE} per page as a single document. Inside a full file of ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages, €${FILE_PER_PAGE} per page; for ${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages, €${FILE_MID_PER_PAGE} per page.`,
       },
     ],
   },
@@ -1635,7 +1636,7 @@ export const postsEn = [
         <li>sometimes marriage or birth certificates proving how the heirs are related.</li>
       </ul>
       <p>I have not found an official page listing the requirements for each of these. They fall under the general rule for any foreign public document used in Spain: an apostille from the country of origin and a translation into Spanish. Exactly which documents are needed is decided by the notary handling the estate, and it varies from case to case, so ask before ordering copies and apostilles. If the estate includes a home, my post on <a href="/en/blog/buying-property-in-spain-documents-translation">property documents in Spain</a> explains the deeds and registry extracts you will meet.</p>
-      <p>A typical case: two brothers from Leeds inherit their mother's apartment on the Costa Blanca. The notary asked for the death certificate, the English will and the grant of probate, all three apostilled. Fourteen pages in total, which falls in the full-file band with a capped price.</p>
+      <p>A typical case: two brothers from Leeds inherit their mother's apartment on the Costa Blanca. The notary asked for the death certificate, the English will and the grant of probate, all three apostilled. Fourteen pages in total: €${filePrice(14)} for everything, with one price and one delivery date.</p>
 
       <h2>A Spaniard dies leaving assets or heirs abroad</h2>
       <p>In the other direction I translate into English the death certificate, the last wills certificate, the authorised copy of the will, the declaration of heirs and, once signed, the deed of acceptance and distribution of the estate. Notarial documents are apostilled by the regional notaries' association, and civil registry or Ministry certificates follow their own apostille route. I go through that in <a href="/en/blog/spanish-notarial-deeds-powers-of-attorney-us-uk">Spanish notarial deeds for use in the US or UK</a>.</p>
@@ -1645,7 +1646,7 @@ export const postsEn = [
       <p>Tax does not wait for translations. For non-residents, the Spanish Tax Agency sets the deadline for inheritance tax form 650 at six months from the death. If the estate is taxed by one of Spain's regions, check its deadline with your lawyer or adviser. With foreign apostilles involved, six months go quickly. I would order certificates and apostilles the same week the notary confirms the list.</p>
 
       <h2>What it costs</h2>
-      <p>A death certificate with its apostille is one or two pages and costs the per-document minimum, €${MIN_DOC_PRICE}. Wills, grants and deeds go by the page at €${PRICE_PER_PAGE}, and once the set passes ten pages full-file pricing applies: never more than €${FILE_MID_CAP} up to ${FILE_MID_MAX_PAGES} pages, and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}. All rates are on the <a href="/en/precios">prices page</a>, and British families will find more on the page for <a href="/en/sworn-translation-british-residents-spain">British residents in Spain</a>.</p>
+      <p>A death certificate with its apostille is one or two pages and costs the per-document minimum, €${MIN_DOC_PRICE}. Wills, grants and deeds go by the page at €${PRICE_PER_PAGE}, and once the set passes ten pages I quote it as a full file, at one closed price: €${FILE_MID_PER_PAGE} per page from ${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}. All rates are on the <a href="/en/precios">prices page</a>, and British families will find more on the page for <a href="/en/sworn-translation-british-residents-spain">British residents in Spain</a>.</p>
       <p><a href="https://wa.me/34685891214?text=Hi%20Elena%2C%20I%20need%20inheritance%20documents%20translated%20for%20Spain">Send me the documents on WhatsApp</a>, or forward the list the notary gave you, and I will reply with a closed price and a delivery date. You can also upload everything on the <a href="/en/documentos">documents page</a>.</p>
     `,
     faq: [
@@ -1667,7 +1668,7 @@ export const postsEn = [
       },
       {
         q: "What does it cost to translate inheritance documents?",
-        a: `A death certificate is €${MIN_DOC_PRICE}. Wills and deeds are €${PRICE_PER_PAGE} per page, with full-file pricing from ${FILE_MID_MIN_PAGES} pages (capped at €${FILE_MID_CAP} up to ${FILE_MID_MAX_PAGES} pages).`,
+        a: `A death certificate is €${MIN_DOC_PRICE}. Wills and deeds are €${PRICE_PER_PAGE} per page. As a full file, €${FILE_MID_PER_PAGE} per page from ${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages and €${FILE_PER_PAGE} per page from ${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX}.`,
       },
     ],
   },
@@ -1739,7 +1740,7 @@ export const postsEn = [
   },
   {
     slug: "sworn-english-translation-cost-spain-2027",
-    metaDescription: `What a sworn translation costs in Spain in 2027: from €${MIN_PRICE} per document, visa packs from €${pack("visa").price} and full files at €${FILE_PER_PAGE} a page. No per-word fees.`,
+    metaDescription: `What a sworn translation costs in Spain in 2027: from €${MIN_PRICE} per document, visa packs from €${pack("visa").price} and full files at one closed price. No per-word fees.`,
     translationOf: "cuanto-cuesta-traduccion-jurada-ingles-2027",
     title: "How much does a sworn translation cost in Spain in 2027? Per-document prices, packs and full visa files",
     excerpt:
@@ -1791,7 +1792,7 @@ export const postsEn = [
       <h2>Full visa files</h2>
       <p>Some files are too big for a pack. A digital nomad application with a contract, three months of statements and a degree is a typical one. Those are priced as a whole file:</p>
       <ul>
-        <li>${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages: a closed price, never more than €${FILE_MID_CAP}.</li>
+        <li>${FILE_MID_MIN_PAGES} to ${FILE_MID_MAX_PAGES} pages: €${FILE_MID_PER_PAGE} per page, never more than €${FILE_MID_CAP}.</li>
         <li>${FILE_PER_PAGE_MIN} to ${FILE_PER_PAGE_MAX} pages: €${FILE_PER_PAGE} per page. That is €${filePrice(20)} for 20 pages, €${filePrice(25)} for 25 and €${filePrice(30)} for 30.</li>
         <li>Over ${FILE_PER_PAGE_MAX} pages: a closed price for the whole file, quoted within 2 hours.</li>
       </ul>
