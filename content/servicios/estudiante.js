@@ -9,6 +9,7 @@
 import {
   FILE_UPLOAD,
   FILE_PER_PAGE,
+  FILE_MID_PER_PAGE,
   FILE_ROUTE,
   FILE_EXAMPLES,
   PROCEDURES_CHECKED,
@@ -36,9 +37,9 @@ export const es = {
   alternates: { es: PATH_ES, en: PATH_EN },
   crumb: "Visado de estudiante",
   metaTitle: "Traducción jurada para el visado de estudiante en España",
-  metaDescription: `Traductora jurada nº 7310. Qué documentos del visado de estudiante llevan traducción jurada y precio del expediente: ${FILE_PER_PAGE} €/pág. de 20 a 30 páginas.`,
+  metaDescription: `Traductora jurada nº 7310. Qué documentos del visado de estudiante llevan traducción jurada y precio cerrado del expediente: unas ${EX.pages} páginas, ${EX.price} €.`,
   h1: "Traducción jurada para el visado de estudiante en España",
-  lead: `Para el visado de estudiante (estancia por estudios), todo documento extranjero que no esté en español se presenta con traducción jurada: antecedentes penales, certificado médico, medios económicos y la carta de quien te mantiene. Soy Elena Peñaranda Ortega, traductora jurada nº 7310, y traduzco tu expediente entero con un solo precio cerrado: un expediente típico de ${EX.pages} páginas cuesta ${EX.price} €, con entrega en 24 horas.`,
+  lead: `Para el visado de estudiante (estancia por estudios), todo documento extranjero que no esté en español se presenta con traducción jurada: antecedentes penales, certificado médico, medios económicos y la carta de quien te mantiene. Soy Elena Peñaranda Ortega, traductora jurada nº 7310, y traduzco tu expediente entero con un solo precio cerrado: un expediente típico de unas ${EX.pages} páginas cuesta ${EX.price} €, con entrega en 24 horas.`,
   image: {
     src: "/fotos/expediente-documentos.jpg",
     alt: "Carpeta con los documentos de un expediente de visado de estudiante sobre una mesa",
@@ -87,7 +88,7 @@ export const es = {
       id: "precios",
       title: "¿Cuánto cuesta traducir el expediente de estudiante?",
       body: [
-        `Un expediente típico (admisión, medios económicos, antecedentes penales, título) suma ${EX.pages} páginas: ${EX.price} € en vez de ${EX.single} € como documentos sueltos, entrega en 24 horas.`,
+        `Un expediente típico (admisión y matrícula, carta de quien te mantiene, antecedentes penales, título y expediente académico) suma unas ${EX.pages} páginas: ${EX.price} €, entrega en 24 horas.`,
         ...filePriceBlocks("es"),
         { cta: { id: "precios" } },
       ],
@@ -116,7 +117,7 @@ export const es = {
   faq: [
     {
       q: "¿Cuánto cuesta traducir el expediente del visado de estudiante?",
-      a: `Hasta 4 documentos y 8 páginas, ${packPrice("visa")} € (Spain Visa Pack). De 11 a 19 páginas, nunca más de 300 €. De 20 a 30 páginas, ${FILE_PER_PAGE} € por página: un expediente de ${EX.pages} páginas, ${EX.price} €.`,
+      a: `Hasta 4 documentos y 8 páginas, ${packPrice("visa")} € (Spain Visa Pack). De 11 a 19 páginas, ${FILE_MID_PER_PAGE} € por página: un expediente de unas ${EX.pages} páginas, ${EX.price} €. Si pasas de 20 páginas, ${FILE_PER_PAGE} € por página.`,
     },
     {
       q: "¿El certificado de antecedentes penales necesita traducción jurada?",
@@ -152,9 +153,9 @@ export const en = {
   alternates: { es: PATH_ES, en: PATH_EN },
   crumb: "Student visa",
   metaTitle: "Sworn translation for a Spanish student visa",
-  metaDescription: `Sworn translator no. 7310. Which Spanish student visa documents need a sworn translation, and the full file price: €${FILE_PER_PAGE}/page for 20–30 pages.`,
+  metaDescription: `Sworn translator no. 7310. Which Spanish student visa documents need a sworn translation, and the closed price of the file: about ${EX.pages} pages, €${EX.price}.`,
   h1: "Sworn translation for a Spanish student visa",
-  lead: `For a Spanish student visa (student stay), every foreign document not in Spanish is submitted with a sworn translation: criminal record, medical certificate, proof of means and your sponsor's letter. I'm Elena Peñaranda Ortega, sworn translator no. 7310, and I translate your whole file at one closed price: a typical ${EX.pages}-page file costs €${EX.price}, delivered within 24 hours.`,
+  lead: `For a Spanish student visa (student stay), every foreign document not in Spanish is submitted with a sworn translation: criminal record, medical certificate, proof of means and your sponsor's letter. I'm Elena Peñaranda Ortega, sworn translator no. 7310, and I translate your whole file at one closed price: a typical file of about ${EX.pages} pages costs €${EX.price}, delivered within 24 hours.`,
   image: {
     src: "/fotos/expediente-documentos.jpg",
     alt: "Folder with the documents of a student visa file on a desk",
@@ -203,7 +204,7 @@ export const en = {
       id: "prices",
       title: "How much does a student visa file cost?",
       body: [
-        `A typical file (admission, proof of means, criminal record, degree) comes to ${EX.pages} pages: €${EX.price} instead of €${EX.single} as single documents, delivered within 24 hours.`,
+        `A typical file (admission and enrolment, sponsor letter, criminal record, degree and transcript) comes to about ${EX.pages} pages: €${EX.price}, delivered within 24 hours.`,
         ...filePriceBlocks("en"),
         { cta: { id: "prices" } },
       ],
@@ -232,7 +233,7 @@ export const en = {
   faq: [
     {
       q: "How much does it cost to translate a student visa file?",
-      a: `Up to 4 documents and 8 pages, €${packPrice("visa")} (Spain Visa Pack). 11 to 19 pages, never more than €300. 20 to 30 pages, €${FILE_PER_PAGE} per page: a ${EX.pages}-page file, €${EX.price}.`,
+      a: `Up to 4 documents and 8 pages, €${packPrice("visa")} (Spain Visa Pack). 11 to 19 pages, €${FILE_MID_PER_PAGE} per page: a file of about ${EX.pages} pages, €${EX.price}. If you go over 20 pages, €${FILE_PER_PAGE} per page.`,
     },
     {
       q: "Does the criminal record check need a sworn translation?",
