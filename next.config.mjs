@@ -17,7 +17,7 @@
 // Orígenes externos, por qué está cada uno:
 //   Google Tag / GA4 ...... www.googletagmanager.com (gtag.js),
 //                           *.google-analytics.com, *.analytics.google.com
-//   Google Ads ............ www.googleadservices.com, *.g.doubleclick.net,
+//   Google Ads ............ www.googleadservices.com, *.doubleclick.net,
 //                           td.doubleclick.net (iframe), www.google.com y
 //                           dominios regionales, pagead2.googlesyndication.com
 //   Formulario de pedido .. api.web3forms.com (DocumentCatalog)
@@ -62,7 +62,7 @@ const CSP = [
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
     "https://www.googleadservices.com",
-    "https://*.g.doubleclick.net",
+    "https://*.doubleclick.net",
     "https://pagead2.googlesyndication.com",
     ...GOOGLE_REGIONAL,
     "https://api.web3forms.com",
