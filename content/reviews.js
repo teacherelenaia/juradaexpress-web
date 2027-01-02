@@ -7,14 +7,14 @@
 // con «N reseñas» leen de aquí. Ni Google ni Trustpilot ofrecen API
 // gratuita: ACTUALIZAR A MANO (y cambiar `updated`).
 //
-// Cifras comprobadas el 20/12/2026: Google 5,0 con 130 reseñas;
-// Trustpilot, TrustScore 4,9 («Excelente») con 65 opiniones; 195 entre las
+// Cifras a 02/01/2027: Google 5,0 con 150 reseñas;
+// Trustpilot, TrustScore 4,9 («Excelente») con 74 opiniones; 224 entre las
 // dos. El historial de cifras anteriores está en el historial de git de
 // este archivo.
 //
 // La puntuación de Trustpilot se muestra SIEMPRE con su TrustScore real,
 // nunca redondeada a 5: el TrustScore no es la media de estrellas (hoy las
-// 65 opiniones son de cinco estrellas y el TrustScore es 4,9). `fiveStarPct`
+// 74 opiniones son de cinco estrellas y el TrustScore es 4,9). `fiveStarPct`
 // es el porcentaje de opiniones de Trustpilot con cinco estrellas.
 //
 // Las reseñas de REVIEWS se copian literalmente de la ficha de Google
@@ -58,9 +58,9 @@
 //   [[COMPLETAR opcional: día exacto de cada reseña de Google]]
 
 export const REVIEW_STATS = {
-  google: { rating: 5.0, count: 130, url: 'https://www.google.com/maps/place/?q=place_id:ChIJPXZn2WGBYw0ROKmS0IqD-rk' },
-  trustpilot: { trustScore: 4.9, count: 65, fiveStarPct: 100, url: 'https://es.trustpilot.com/review/juradaexpress.es' },
-  updated: '2026-12-20',
+  google: { rating: 5.0, count: 150, url: 'https://www.google.com/maps/place/?q=place_id:ChIJPXZn2WGBYw0ROKmS0IqD-rk' },
+  trustpilot: { trustScore: 4.9, count: 74, fiveStarPct: 100, url: 'https://es.trustpilot.com/review/juradaexpress.es' },
+  updated: '2027-01-02',
 };
 export const TOTAL_REVIEWS = REVIEW_STATS.google.count + REVIEW_STATS.trustpilot.count;
 
